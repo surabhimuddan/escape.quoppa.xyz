@@ -5,6 +5,7 @@ import type { AssetStore } from '../../engine/assets';
 import { rightlyPlaced } from '../../engine/logic';
 import type { PlacePuzzle } from '../../types/level.schema';
 import { usePhone } from '../../ui/phone';
+import { SpiralSheet } from '../../ui/Spiral';
 import { stains } from '../../ui/stains';
 
 type Piece = PlacePuzzle['pieces'][number];
@@ -49,7 +50,11 @@ export function Place({ puzzle, assets, placed, onPlace, onSolve }: Props) {
             </div>
           );
         }} /></motion.div>
-        {puzzle.notes.length > 0 && <aside style={stains(`${puzzle.id}-notes`, false)} className={`paper tall:sticky tall:left-0 tall:w-[calc(100vw-40px)] phone:!max-h-none ${puzzle.pieces.length > 10 ? 'max-h-[calc(100vh-400px)]' : 'max-h-[calc(100vh-250px)]'} overflow-y-auto rounded-md px-5 py-4 font-hand text-[18px] leading-[1.25] text-[#40281a]`}><ul className="space-y-2.5">{puzzle.notes.map((n, i) => <li key={i}>{n}</li>)}</ul></aside>}
+        {puzzle.notes.length > 0 && (puzzle.paper === 'spiral' ? (
+          <aside className={`tall:sticky tall:left-0 tall:w-[calc(100vw-40px)] phone:!max-h-none ${puzzle.pieces.length > 10 ? 'max-h-[calc(100vh-400px)]' : 'max-h-[calc(100vh-250px)]'} overflow-y-auto`}>
+            <SpiralSheet small rule={26} className="py-[14px] pr-4 pl-11 font-hand text-[18px] text-[#2b2a33]"><ul className="space-y-[26px] phone:space-y-0">{puzzle.notes.map((n, i) => <li key={i}>{n}</li>)}</ul></SpiralSheet>
+          </aside>
+        ) : <aside style={stains(`${puzzle.id}-notes`, false)} className={`paper tall:sticky tall:left-0 tall:w-[calc(100vw-40px)] phone:!max-h-none ${puzzle.pieces.length > 10 ? 'max-h-[calc(100vh-400px)]' : 'max-h-[calc(100vh-250px)]'} overflow-y-auto rounded-md px-5 py-4 font-hand text-[18px] leading-[1.25] text-[#40281a]`}><ul className="space-y-2.5">{puzzle.notes.map((n, i) => <li key={i}>{n}</li>)}</ul></aside>)}
       </div>
       <footer className="mt-3 wide:col-start-2 wide:row-span-2 wide:row-start-1 wide:mt-11 wide:flex wide:min-h-0 wide:flex-col">
         <p role="status" className={`min-h-6 text-center text-[15px] ${done ? 'text-verdigris' : 'text-brass-lit'}`} data-testid="verdict">{verdict}</p>
@@ -64,8 +69,10 @@ export function Place({ puzzle, assets, placed, onPlace, onSolve }: Props) {
 
 /** The table, timeline or shelf the pieces go on. The editor uses it too. */
 export function Board({ puzzle, assets, render }: { puzzle: PlacePuzzle; assets: AssetStore; render: (s: PlacePuzzle['places'][number]) => React.ReactNode }) {
+  const spiral = puzzle.paper === 'spiral' && !puzzle.image;
   return (
-    <div style={stains(puzzle.id)} className="paper relative aspect-video rounded-md" data-testid="board">
+    <div style={spiral ? undefined : stains(puzzle.id)} className={`relative aspect-video rounded-md ${spiral ? '' : 'paper'}`} data-testid="board">
+      {spiral && <SpiralSheet>{null}</SpiralSheet>}
       {puzzle.image && <img src={assets.resolve(puzzle.image)} alt="" draggable={false} className="absolute inset-0 size-full rounded-md object-cover" />}
       {puzzle.places.map((s) => (
         <div key={s.id} className="absolute flex -translate-1/2 flex-col items-center" style={{ left: `${s.x}%`, top: `${s.y}%` }}>

@@ -6,12 +6,14 @@ import { useGameStore } from '../store/useGameStore';
 import type { Clue, Person } from '../types/level.schema';
 import { Modal } from '../ui/Modal';
 import { stains } from '../ui/stains';
+import { CaseFile } from './CaseFile';
+import { Face, Scrawl } from './journalParts';
 
 type Tab = 'clues' | 'people';
 
 export function Journal() {
-  const { journalOpen, closeJournal } = useGameStore();
-  return <AnimatePresence>{journalOpen && <Modal key="journal" label="Journal" bare onClose={closeJournal}><Notebook /></Modal>}</AnimatePresence>;
+  const { journalOpen, closeJournal, level } = useGameStore();
+  return <AnimatePresence>{journalOpen && <Modal key="journal" label="Journal" bare onClose={closeJournal}>{level?.journal.look === 'casefile' ? <CaseFile /> : <Notebook />}</Modal>}</AnimatePresence>;
 }
 
 function Notebook() {
@@ -73,14 +75,6 @@ function CluePage({ clue, by, image }: { clue: Clue; by?: Person; image?: string
     </>
   );
 }
-/** Big, uneven and leaning: not your writing. */
-function Scrawl({ text }: { text: string }) {
-  return (
-    <p className="mt-10 text-center text-[44px] leading-[1.25] text-[#23303a] phone:mt-4 phone:text-[34px]" aria-label={text} data-testid="scrawl">
-      {text.split(' ').map((w, i) => <span key={i} aria-hidden className="mr-[.35em] inline-block">{[...w].map((c, k) => { const n = (c.charCodeAt(0) * 7 + i * 5 + k * 11) % 9 - 4; return <span key={k} className="inline-block" style={{ transform: `translateY(${n}px) rotate(${n * 2.4}deg) scale(${1 + n * 0.035})` }}>{c}</span>; })}</span>)}
-    </p>
-  );
-}
 function PersonPage({ person, src, clues, onClue }: { person: Person; src?: string; clues: Clue[]; onClue: (id: string) => void }) {
   const said = clues.filter((c) => c.said), about = clues.filter((c) => !c.said);
   const link = 'text-left underline decoration-[#8a4f1c]/40 underline-offset-4 hover:decoration-[#8a4f1c]';
@@ -92,8 +86,4 @@ function PersonPage({ person, src, clues, onClue }: { person: Person; src?: stri
       {about.length > 0 && <><h3 className="mt-5 mb-1.5 text-[22px] text-[#3b2110]">What you know</h3><ul className="space-y-1.5 text-[20px] leading-[1.3]">{about.map((c) => <li key={c.id}><button className={link} onClick={() => onClue(c.id)}>{c.title}</button></li>)}</ul></>}
     </>
   );
-}
-function Face({ person, src, size }: { person: Person; src?: string; size: string }) {
-  return src ? <img src={src} alt="" className={`${size} shrink-0 rounded-full border-2 border-[#8a4f1c]/50 object-cover sepia-[.35]`} />
-    : <span aria-hidden className={`${size} grid shrink-0 place-items-center rounded-full border-2 border-[#8a4f1c]/50 bg-[#cbab72] text-[24px] text-[#3b2110]`}>{person.name.trim()[0]?.toUpperCase()}</span>;
 }

@@ -29,10 +29,10 @@ export function InventoryDock() {
     }
   };
   return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-3 z-30 flex flex-col items-center gap-2 tall:bottom-2 wide:inset-y-2 wide:right-1 wide:left-auto wide:w-[60px] wide:justify-center">
+    <div className={`pointer-events-none absolute z-30 flex flex-col items-center gap-2 tall:inset-x-0 tall:bottom-2 wide:inset-y-2 wide:right-1 wide:left-auto wide:w-[60px] wide:justify-center ${phone ? '' : 'right-2 bottom-3'}`}>
       {/* No hover on a phone, so what you hold is named here, and a tap looks at it closely. */}
       {held && phone && <button onClick={() => inspect(held.id)} aria-label={`Inspect ${held.name}`} className="glass pointer-events-auto fixed top-[66px] right-2 flex h-11 max-w-[60vw] items-center gap-2 rounded-lg px-3 text-[13px] text-ivory wide:top-2 wide:right-[72px]"><Search size={16} className="shrink-0 text-brass" /><span className="truncate">Holding <b className="font-medium text-brass-lit">{held.name}</b></span></button>}
-      <div className="glass pointer-events-auto flex min-h-[74px] items-center gap-2 rounded-xl p-2 tall:min-h-[66px] tall:max-w-[calc(100vw-16px)] tall:overflow-x-auto wide:max-h-full wide:min-h-0 wide:w-full wide:flex-col wide:overflow-y-auto wide:p-1.5" data-testid="dock" role="toolbar" aria-label="Inventory">
+      <div className={`pointer-events-auto flex items-center gap-2 rounded-xl p-2 ${phone || items.length ? 'glass' : 'sr-only'} ${phone ? '' : 'max-h-[calc(50dvh-70px)] flex-col-reverse flex-wrap-reverse !p-[5px]'} tall:min-h-[66px] tall:max-w-[calc(100vw-16px)] tall:overflow-x-auto wide:max-h-full wide:min-h-0 wide:w-full wide:flex-col wide:overflow-y-auto wide:p-1.5`} data-testid="dock" role="toolbar" aria-label="Inventory">
         <AnimatePresence mode="popLayout" initial={false}>
           {items.map((it) => {
             const on = play.equipped === it.id;
@@ -50,13 +50,12 @@ export function InventoryDock() {
                 </motion.button>
                 <button onClick={() => inspect(it.id)} aria-label={`Inspect ${it.name}`}
                   className={`absolute -top-1.5 -right-1.5 grid size-6 place-items-center rounded-full border border-line bg-panel text-mist opacity-0 transition-opacity group-hover:opacity-100 hover:text-brass-lit focus-visible:opacity-100 phone:hidden ${on ? 'pointer-coarse:size-8 pointer-coarse:opacity-100' : ''}`}><Search size={12} /></button>
-                <span className="glass pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 rounded-md px-2 py-1 text-xs whitespace-nowrap opacity-0 transition-opacity group-hover:opacity-100 phone:hidden">{it.name}</span>
+                <span className={`glass pointer-events-none absolute top-1/2 right-full mr-3 -translate-y-1/2 rounded-md px-2.5 py-1 text-[13px] whitespace-nowrap transition-opacity group-hover:opacity-100 phone:hidden ${on ? 'text-brass-lit' : 'opacity-0'}`}>{on ? `Holding ${it.name}` : it.name}</span>
               </motion.div>
             );
           })}
         </AnimatePresence>
         {items.length === 0 && <span className="px-5 text-[13px] text-mist wide:px-0 wide:py-1 wide:text-center wide:text-[11px] wide:leading-tight">Things you pick up are kept here</span>}
-        {held && !phone && <span className="border-l border-line pr-3 pl-4 text-[13px] text-mist">Holding <b className="font-medium text-brass-lit">{held.name}</b></span>}
       </div>
     </div>
   );

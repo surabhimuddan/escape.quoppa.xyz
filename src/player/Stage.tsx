@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform, type MotionValue } from 'framer-motion';
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import type { Hotspot, Layer, View } from '../types/level.schema';
 import { isHotspotActive, resolveLayer, type PlayState } from '../engine/logic';
 import type { AssetStore } from '../engine/assets';
@@ -24,6 +24,8 @@ export interface StageProps {
   frozen?: boolean;
   /** Fill the container and crop, instead of fitting inside it. For backdrops only. */
   cover?: boolean;
+  /** The screen around the scene is drawn by whoever shows it. */
+  framed?: boolean;
   /** Make the scene wider than the container and swipe to look around. For phones held upright. */
   pan?: boolean;
   lantern?: boolean;
@@ -59,7 +61,7 @@ const variants = {
   exit: (z: Zoom) => ({ opacity: 0, x: z.dir === 'pan-left' ? '7%' : z.dir === 'pan-right' ? '-7%' : 0, scale: z.dir === 'in' ? 1.7 : z.dir === 'out' ? 0.88 : 1 }),
 };
 
-export function Stage({ view, play, assets, zoom = { x: 50, y: 50, dir: 'turn' }, onHotspot, frozen, cover, pan, lantern, equippedIcon, hiddenLayers, children }: StageProps) {
+export function Stage({ view, play, assets, zoom = { x: 50, y: 50, dir: 'turn' }, onHotspot, frozen, cover, framed, pan, lantern, equippedIcon, hiddenLayers, children }: StageProps) {
   const { ref, box } = useStageBox(cover, pan);
   const px = useMotionValue(0), py = useMotionValue(0);
   const sx = useSpring(px, { stiffness: 60, damping: 18, mass: 0.6 }), sy = useSpring(py, { stiffness: 60, damping: 18, mass: 0.6 });
@@ -92,9 +94,9 @@ export function Stage({ view, play, assets, zoom = { x: 50, y: 50, dir: 'turn' }
         const near = nearest(e.currentTarget.querySelectorAll('[data-hotspot]'), e.clientX, e.clientY, 18);
         if (near) near.dispatchEvent(new MouseEvent('click', { bubbles: true }));
       }}
-      className={`absolute inset-0 flex items-center bg-black select-none ${pan ? 'overflow-x-auto overflow-y-hidden [scrollbar-width:none]' : 'justify-center overflow-hidden'} ${lantern && !pan ? 'touch-none' : ''} ${frozen ? '' : 'stage-cursor'}`}>
-      {!pan && <img src={assets.picture(resolveLayer(backdrop, play).src)} alt="" aria-hidden className="absolute inset-0 size-full scale-110 object-cover opacity-35 blur-3xl" />}
-      <div className="relative shrink-0 overflow-hidden" style={{ width: box.w, height: box.h }}>
+      className={`absolute inset-0 flex items-center select-none ${framed ? '' : 'bg-black'} ${pan ? 'overflow-x-auto overflow-y-hidden [scrollbar-width:none]' : 'justify-center overflow-hidden'} ${lantern && !pan ? 'touch-none' : ''} ${frozen ? '' : 'stage-cursor'}`}>
+      {!pan && !framed && <img src={assets.picture(resolveLayer(backdrop, play).src)} alt="" aria-hidden className="absolute inset-0 size-full scale-110 object-cover opacity-35 blur-3xl" />}
+      <div data-testid="scene" className={`relative shrink-0 overflow-hidden ${framed ? 'rounded-[3px] bg-black shadow-[0_0_0_1px_rgb(255_226_170/.10),0_30px_80px_-20px_#000]' : ''}`} style={{ width: box.w, height: box.h }}>
         <AnimatePresence custom={zoom} initial={false}>
           <motion.div key={view.id} custom={zoom} variants={variants} initial="enter" animate="show" exit="exit" transition={transition}
             className="absolute inset-0" style={{ transformOrigin: `${zoom.x}% ${zoom.y}%` }}>
@@ -132,12 +134,15 @@ function ViewContents({ view, play, assets, box, sx, sy, frozen, hiddenLayers, h
         const layer = view.layers.find((l) => l.id === h.layerId) ?? layers[0];
         const act = (origin: { x: number; y: number }) => { audio.unlock(); onHotspot?.(h.id, origin); };
         const cx = h.polygon.reduce((s, p) => s + p.x, 0) / h.polygon.length, cy = h.polygon.reduce((s, p) => s + p.y, 0) / h.polygon.length;
+        // A big shape filled with light turns into a grey ghost, so the bigger it is, the fainter it glows.
+        const size = Math.abs(h.polygon.reduce((s, p, i) => { const q = h.polygon[(i + 1) % h.polygon.length]; return s + p.x * q.y - q.x * p.y; }, 0)) / 2;
+        const glow = Math.min(0.17, Math.max(0.05, 0.17 * Math.sqrt(120 / size))).toFixed(3);
         return (
           <ParallaxGroup key={h.id} amount={layer.parallax * scale} sx={sx} sy={sy} passThrough>
-            <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 size-full overflow-visible">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="hotspot-glow pointer-events-none absolute inset-0 size-full overflow-visible">
               <polygon
                 data-hotspot={h.id} role="button" tabIndex={0} aria-label={h.label}
-                points={h.polygon.map((p) => `${p.x},${p.y}`).join(' ')} vectorEffect="non-scaling-stroke"
+                points={h.polygon.map((p) => `${p.x},${p.y}`).join(' ')} vectorEffect="non-scaling-stroke" style={{ '--glow': glow } as CSSProperties}
                 className={`hotspot ${hoverId === h.id ? 'is-hover' : ''}`}
                 onPointerEnter={() => { onHover(h); audio.ui('hover'); }} onPointerLeave={() => onHover(null)}
                 onClick={() => act({ x: cx, y: cy })}

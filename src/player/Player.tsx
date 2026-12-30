@@ -2,11 +2,12 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, DoorOpen, NotebookPen, Undo2 } from 'lucide-react';
 import { forwardRef, useEffect, useRef, type ReactNode } from 'react';
 import { audio } from '../audio/AudioManager';
-import { doorTotal, hasJournal, hasScares } from '../engine/logic';
+import { doorTotal, hasJournal, hasScares, resolveLayer } from '../engine/logic';
 import { useGameStore } from '../store/useGameStore';
 import { Modal } from '../ui/Modal';
 import { usePhone, useTall } from '../ui/phone';
 import { TopBar } from '../ui/TopBar';
+import { Caption } from './Caption';
 import { ChapterCard } from './ChapterCard';
 import { HintPanel } from './HintPanel';
 import { HouseMap } from './HouseMap';
@@ -17,6 +18,7 @@ import { PuzzleHost } from './puzzles/PuzzleHost';
 import { Scare } from './Scare';
 import { Scorecard } from './Scorecard';
 import { Stage } from './Stage';
+import { Tasks } from './Tasks';
 
 export function Player() {
   const g = useGameStore();
@@ -73,7 +75,7 @@ export function Player() {
 
   if (!level || !view) return null;
   const held = level.items.find((i) => i.id === play.equipped);
-  const line = g.dialogue[0];
+  const line = g.dialogue[0], listing = !phone && g.tasksOpen && level.tasks.length > 0;
   const face = line?.speaker && level.journal.people.find((p) => p.name === line.speaker)?.portrait;
   const toasts = g.toasts.map((t) => {
     if (t.kind === 'item') return <ItemToast key={t.id} id={t.id} itemId={t.of} />;
@@ -83,33 +85,28 @@ export function Player() {
   });
   return (
     <div className="relative h-full overflow-hidden">
-      {/* On a phone the scene sits between the controls, so nothing covers it. */}
-      <div className="absolute inset-0 wide:right-[66px] wide:left-[58px] tall:top-[60px] tall:bottom-[82px]">
-      <Stage pan={tall} view={view} play={play} assets={assets} zoom={g.zoom} lantern={g.lantern} equippedIcon={held && assets.resolve(held.icon)} onHotspot={g.clickHotspot} />
+      <img src={assets.picture(resolveLayer(view.layers.find((l) => l.depth === 'background') ?? view.layers[0], play).src)} alt="" aria-hidden className="absolute inset-0 size-full scale-110 object-cover opacity-30 blur-3xl" />
+      {/* The scene sits between the controls, so nothing covers it. The checklist makes room for itself. */}
+      <div className={`absolute wide:inset-y-0 wide:right-[66px] wide:left-[58px] tall:inset-x-0 tall:top-[60px] tall:bottom-[82px] ${phone ? '' : `top-[66px] right-[84px] bottom-3 ${listing ? 'left-[322px]' : 'left-[84px]'}`}`}>
+      <Stage framed={!tall} pan={tall} view={view} play={play} assets={assets} zoom={g.zoom} lantern={g.lantern} equippedIcon={held && assets.resolve(held.icon)} onHotspot={g.clickHotspot} />
+        <div className={`pointer-events-none absolute inset-x-0 z-20 flex justify-center px-6 phone:px-2 ${g.captionHigh ? 'top-5 phone:top-2' : 'bottom-5 phone:bottom-2'}`} aria-live="polite">
+          <AnimatePresence mode="popLayout">{line && <Caption key={line.text} text={line.text} speaker={line.speaker} face={face ? assets.resolve(face) : undefined} more={g.dialogue.length > 1} high={g.captionHigh} />}</AnimatePresence>
+        </div>
       </div>
+      <Tasks />
       <TopBar />
-      {view.nav.left && <Arrow side="left" label={nameOf(view.nav.left)!} onClick={() => g.navigate(view.nav.left!, 'pan-left')} />}
+      {view.nav.left && <Arrow side="left" beside={listing} label={nameOf(view.nav.left)!} onClick={() => g.navigate(view.nav.left!, 'pan-left')} />}
       {view.nav.right && <Arrow side="right" label={nameOf(view.nav.right)!} onClick={() => g.navigate(view.nav.right!, 'pan-right')} />}
       <AnimatePresence>
         {back && (
           <motion.button key={back} initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} onClick={() => g.navigate(back, 'out')} data-testid="step-back"
-            className="glass btn absolute bottom-4 left-4 z-30 h-11 px-4 hover:text-brass-lit wide:bottom-2 wide:left-[7px] wide:w-11 wide:px-0 tall:top-[66px] tall:bottom-auto tall:left-2"><Undo2 size={16} /><span className="wide:sr-only">Step back</span><span className={`text-mist wide:sr-only ${g.play.equipped ? 'tall:sr-only' : 'tall:max-w-[52vw] tall:truncate'}`}>to {nameOf(back)}</span></motion.button>
+            className={`group glass btn absolute bottom-4 left-3 z-30 h-11 hover:text-brass-lit ${listing ? 'max-w-[290px] px-4' : 'w-[62px] px-0 phone:w-auto phone:px-4'} wide:bottom-2 wide:left-[7px] wide:w-11 wide:px-0 tall:top-[66px] tall:bottom-auto tall:left-2`}><Undo2 size={18} className="shrink-0" />{listing || phone ? <><span className="wide:sr-only">Step back</span><span className={`truncate text-mist wide:sr-only ${g.play.equipped ? 'tall:sr-only' : 'tall:max-w-[52vw]'}`}>to {nameOf(back)}</span></>
+            : <span className="glass pointer-events-none absolute left-full ml-2 rounded-md px-2.5 py-1 text-[13px] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">Step back to {nameOf(back)}</span>}</motion.button>
         )}
       </AnimatePresence>
       {/* On a phone news arrives at the top, clear of the floor and of what people say. */}
       {phone && <div className="pointer-events-none absolute inset-x-0 z-30 flex flex-col items-center gap-2 px-2 wide:top-2 wide:right-[66px] wide:left-[58px] tall:top-[118px]" aria-live="polite"><AnimatePresence mode="popLayout">{toasts}</AnimatePresence></div>}
-      <div className="pointer-events-none absolute inset-x-0 bottom-[100px] z-30 flex flex-col items-center gap-3 px-6 wide:right-[66px] wide:bottom-2 wide:left-[58px] wide:gap-2 wide:px-3 tall:bottom-[90px] tall:px-2" aria-live="polite">
-        <AnimatePresence mode="popLayout">
-          {!phone && toasts}
-          {line && (
-            <motion.button key={line.text} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }} onClick={g.dismissDialogue} data-testid="dialogue"
-              className={`glass pointer-events-auto flex max-w-2xl items-center gap-4 rounded-lg py-3.5 font-note text-[19px] leading-snug text-ivory phone:gap-3 phone:py-2.5 phone:text-[17px] ${face ? 'pr-6 pl-4 text-left' : 'px-6 text-center'}`}>
-              {face && <img src={assets.resolve(face)} alt="" className="size-20 phone:size-14 shrink-0 rounded-md border border-brass/50 object-cover" />}
-              <span>{line.speaker && <b className="mr-2 text-brass-lit">{line.speaker}:</b>}{line.text}</span>
-            </motion.button>
-          )}
-        </AnimatePresence>
-      </div>
+      {!phone && <div className="pointer-events-none absolute top-[78px] right-[100px] z-30 flex flex-col items-end gap-2" aria-live="polite"><AnimatePresence mode="popLayout">{toasts}</AnimatePresence></div>}
       <InventoryDock />
       <HintPanel />
       <PuzzleHost />
@@ -133,11 +130,11 @@ export function Player() {
   );
 }
 
-function Arrow({ side, label, onClick }: { side: 'left' | 'right'; label: string; onClick: () => void }) {
+function Arrow({ side, label, beside, onClick }: { side: 'left' | 'right'; label: string; /** The checklist is open, so stand to the right of it. */ beside?: boolean; onClick: () => void }) {
   const Icon = side === 'left' ? ChevronLeft : ChevronRight;
   return (
     <button onClick={onClick} aria-label={`Go to ${label}`} data-testid={`nav-${side}`}
-      className={`group absolute top-1/2 z-30 -translate-y-1/2 ${side === 'left' ? 'left-3 tall:left-1 wide:left-[62px]' : 'right-3 tall:right-1 wide:right-[70px]'}`}>
+      className={`group absolute top-1/2 z-30 -translate-y-1/2 ${side === 'left' ? `${beside ? 'left-[272px]' : 'left-5'} tall:left-1 wide:left-[62px]` : 'right-5 tall:right-1 wide:right-[70px]'}`}>
       <span className="glass grid h-16 w-11 place-items-center rounded-lg text-ivory wide:h-14 wide:w-9 transition-colors group-hover:text-brass-lit"><Icon size={24} /></span>
       {/* Out of the layout, so the hidden label never blocks hotspots beside the arrow. */}
       <span className={`glass pointer-events-none absolute top-1/2 -translate-y-1/2 rounded-md px-2.5 py-1 text-[13px] whitespace-nowrap opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 ${side === 'left' ? 'left-full ml-2' : 'right-full mr-2'}`}>{label}</span>

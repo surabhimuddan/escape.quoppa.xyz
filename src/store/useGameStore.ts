@@ -23,6 +23,10 @@ interface GameStore {
   showTimer: boolean;
   hintsUsed: Record<string, 1 | 2>;
   hintOpen: boolean;
+  /** The checklist is unfolded. */
+  tasksOpen: boolean;
+  /** Captions go to the top when the player looked at something low down, so they never cover it. */
+  captionHigh: boolean;
   won: boolean;
   introOpen: boolean;
   // Transient UI
@@ -69,6 +73,7 @@ interface GameStore {
   closeJournal: () => void;
   readClue: (clueId: string) => void;
   toggleHint: () => void;
+  toggleTasks: () => void;
   revealHint: () => void;
   tick: (ms: number) => void;
   toggleTimer: () => void;
@@ -78,7 +83,10 @@ interface GameStore {
 }
 
 const readCalm = () => { try { const v = localStorage.getItem('quoppa-calm'); return v ? v === '1' : matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } };
+/** On a big screen the checklist has room beside the scene, so it starts unfolded. */
+const roomForTasks = () => matchMedia('(min-width: 1180px) and (min-height: 501px)').matches;
 const session = {
+  captionHigh: false,
   elapsed: 0, scare: null, hintsUsed: {}, hintOpen: false, won: false, activePuzzle: null, inspecting: null,
   dialogue: [], toasts: [], journalOpen: false, mapOpen: false, chapterOpen: null, unread: [], zoom: { x: 50, y: 50, dir: 'turn' as const },
 };
@@ -87,7 +95,7 @@ let toastId = 0;
 let winTimer = 0;
 
 export const useGameStore = create<GameStore>((set, get) => ({
-  level: null, assets: new AssetStore(), roomId: null, progressKey: null, play: emptyPlay, mode: 'hub', showTimer: true, lantern: false, calm: readCalm(), introOpen: false, ...session,
+  level: null, assets: new AssetStore(), roomId: null, progressKey: null, play: emptyPlay, mode: 'hub', showTimer: true, tasksOpen: roomForTasks(), lantern: false, calm: readCalm(), introOpen: false, ...session,
 
   loadLevel: (level, assets, mode = 'play', roomId = null, resume) => {
     clearTimeout(winTimer);
@@ -150,12 +158,12 @@ export const useGameStore = create<GameStore>((set, get) => ({
     if (!h) return;
     const rule = matchRule(h.rules, play);
     if (!rule) return set({ dialogue: [{ text: 'Nothing happens.' }] });
-    set({ dialogue: [] });
+    set({ dialogue: [], captionHigh: origin.y > 52 });
     run(rule.then, origin);
   },
   navigate: (viewId, dir) => {
     audio.ui('drawer');
-    set({ dialogue: [], mapOpen: false });
+    set({ dialogue: [], mapOpen: false, captionHigh: false });
     get().run([{ type: 'navigateToView', viewId }]);
     set({ zoom: { x: 50, y: 50, dir } });
   },
@@ -202,6 +210,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const h = currentHint(level, play);
     set({ hintOpen: !hintOpen, hintsUsed: !hintOpen && h && !hintsUsed[h.id] ? { ...hintsUsed, [h.id]: 1 } : hintsUsed });
   },
+  toggleTasks: () => { audio.ui('page', 0.3); set((g) => ({ tasksOpen: !g.tasksOpen })); },
   revealHint: () => {
     const { level, play, hintsUsed } = get();
     const h = level && currentHint(level, play);

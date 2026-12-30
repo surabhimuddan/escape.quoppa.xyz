@@ -1,4 +1,4 @@
-import { ArrowLeft, Ellipsis, Flashlight, Ghost, Lightbulb, Map as MapIcon, Maximize, NotebookPen, Pencil, Play, RotateCcw, Timer, Volume2, VolumeX } from 'lucide-react';
+import { ArrowLeft, Ellipsis, Flashlight, Ghost, Lightbulb, ListChecks, Map as MapIcon, Maximize, NotebookPen, Pencil, Play, RotateCcw, Timer, Volume2, VolumeX } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { formatTime, hasJournal, hasScares } from '../engine/logic';
 import { hasStarted } from '../engine/progress';
@@ -32,6 +32,7 @@ export function TopBar({ children }: { children?: ReactNode }) {
           <p className="truncate font-display text-[14px] font-bold text-ivory wide:sr-only">{g.level?.title}</p>
           <p className="flex gap-2 text-xs text-mist"><span className="truncate wide:sr-only">{view?.name}</span>{g.showTimer && <time className="font-mono font-semibold text-ivory tabular-nums wide:text-[11px]" data-testid="timer">{formatTime(g.elapsed)}</time>}</p>
         </div>
+        {!!g.level?.tasks.length && <button className={`${main} ${g.tasksOpen ? '!text-brass-lit' : ''}`} aria-expanded={g.tasksOpen} onClick={g.toggleTasks} aria-label="Checklist"><ListChecks size={20} /></button>}
         {g.level && hasJournal(g.level) && <button className={`${main} relative`} onClick={g.openJournal} aria-label={newClues ? `Journal, ${g.unread.length} new` : 'Journal'}><NotebookPen size={20} />{newClues && <span className="absolute top-1.5 right-1.5 size-3 rounded-full border-2 border-obsidian bg-brass-lit" data-testid="journal-new" />}</button>}
         {g.level?.map && <button className={main} onClick={g.openMap} aria-label="Map"><MapIcon size={20} /></button>}
         <button className={`${main} ${g.hintOpen ? '!text-brass-lit' : ''}`} aria-expanded={g.hintOpen} onClick={g.toggleHint} aria-label="Hint"><Lightbulb size={20} /></button>
