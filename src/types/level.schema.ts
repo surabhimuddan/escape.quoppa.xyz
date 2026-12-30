@@ -122,6 +122,9 @@ export const noteSchema = z.object({
   ...puzzleBase,
   type: z.literal('note'),
   style: z.enum(['parchment', 'typewriter']).default('parchment'),
+  /** What it is written on: old parchment, or pages torn out of a spiral notebook. */
+  paper: z.enum(['aged', 'spiral']).default('aged'),
+  ink: z.enum(['brown', 'black', 'blue', 'green', 'red']).default('brown'),
   pages: z
     .array(z.object({ heading: z.string().max(120).default(''), body: z.string().max(3000), image: asset.optional(), glyph: z.string().max(24).optional() }))
     .min(1)
@@ -140,6 +143,8 @@ export const placeSchema = z.object({
   prompt: z.string().max(200).default(''),
   /** The table, timeline or shelf. Plain paper without one. */
   image: asset.optional(),
+  /** What the notes, and a board without a picture, are written on. */
+  paper: z.enum(['aged', 'spiral']).default('aged'),
   /** Things to go on, listed beside the board. */
   notes: z.array(z.string().min(1).max(240)).max(12).default([]),
   /** Tell the player how many are right after a wrong check. */
@@ -213,6 +218,8 @@ export const hintSchema = z.object({
   requiredFlagNotSet: id,
   /** Extra conditions that must hold before this hint is offered. */
   when: z.array(conditionSchema).default([]),
+  /** Where this step is done. A hint for the place the player is standing in comes before the others. */
+  viewIds: z.array(id).max(12).default([]),
   nudgeText: z.string().min(1).max(400),
   explicitSolutionText: z.string().min(1).max(600),
 });
@@ -239,6 +246,18 @@ export const clueSchema = z.object({
   image: asset.optional(),
   /** Written by somebody other than the player. */
   hand: z.enum(['child']).optional(),
+});
+
+/** One line of the checklist. It ticks itself off, so the player always knows what is left to do in this place. */
+export const taskSchema = z.object({
+  id,
+  text: z.string().min(1).max(120),
+  /** The places where it is listed. */
+  viewIds: z.array(id).min(1).max(12),
+  /** Listed once all of these pass. Say what to do without giving the answer away. */
+  when: z.array(conditionSchema).default([]),
+  /** Ticked once all of these pass. */
+  done: z.array(conditionSchema).min(1),
 });
 
 export const mapSchema = z.object({
@@ -278,8 +297,12 @@ const levelShape = z.object({
   puzzles: z.array(puzzleSchema).default([]),
   views: z.array(viewSchema).min(1, 'A room needs at least one view').max(40),
   hints: z.array(hintSchema).default([]),
+  /** What there is to do in each place, in order. Without any, no checklist is shown. */
+  tasks: z.array(taskSchema).max(200).default([]),
   /** The player's notebook. It is only shown in rooms that use it. */
-  journal: z.object({ people: z.array(personSchema).max(30).default([]), clues: z.array(clueSchema).max(200).default([]) }).default({ people: [], clues: [] }),
+  journal: z.object({ /** A notebook, or a case file that also shows how much is still missing. */ look: z.enum(['notebook', 'casefile']).default('notebook'), people: z.array(personSchema).max(30).default([]), clues: z.array(clueSchema).max(200).default([]) }).default({ look: 'notebook', people: [], clues: [] }),
+  /** Views the home screen drifts between while the room is on display, with the flags that light them. The start view comes first by itself. */
+  showcase: z.array(z.object({ viewId: id, flags: z.record(z.string(), flagValueSchema).default({}) })).max(6).default([]),
   /** Long rooms can be split up. The first one is where the room begins. */
   chapters: z.array(z.object({ id, title: z.string().min(1).max(80), text: z.string().max(1200).default(''), image: asset.optional() })).max(20).default([]),
   /** A plan the player can open. It is only offered in rooms that have one. */
@@ -392,7 +415,13 @@ export const levelSchema = levelShape.superRefine((level, ctx) => {
     [...c.ingredients, c.result].forEach((i) => !items.has(i) && bad(['combinations', ci], `No item called "${i}"`));
     acts(c.actions, ['combinations', ci, 'actions']);
   });
-  level.hints.forEach((h, hi) => conds(h.when, ['hints', hi, 'when']));
+  level.hints.forEach((h, hi) => { conds(h.when, ['hints', hi, 'when']); h.viewIds.forEach((v, k) => !views.has(v) && bad(['hints', hi, 'viewIds', k], `No view called "${v}"`)); });
+  unique(level.tasks, ['tasks'], 'task');
+  level.tasks.forEach((t, i) => {
+    conds(t.when, ['tasks', i, 'when']); conds(t.done, ['tasks', i, 'done']);
+    t.viewIds.forEach((v, k) => !views.has(v) && bad(['tasks', i, 'viewIds', k], `No view called "${v}"`));
+  });
+  level.showcase.forEach((s, i) => !views.has(s.viewId) && bad(['showcase', i, 'viewId'], `No view called "${s.viewId}"`));
   level.journal.people.forEach((p, i) => p.later.forEach((x, k) => conds(x.when, ['journal', 'people', i, 'later', k, 'when'])));
   unique(level.victory.endings, ['victory', 'endings'], 'ending');
   level.victory.endings.forEach((e, i) => conds(e.when, ['victory', 'endings', i, 'when']));
@@ -415,6 +444,7 @@ export type Item = z.infer<typeof itemSchema>;
 export type Combination = z.infer<typeof combinationSchema>;
 export type Person = z.infer<typeof personSchema>;
 export type Clue = z.infer<typeof clueSchema>;
+export type Task = z.infer<typeof taskSchema>;
 export type HousePlan = z.infer<typeof mapSchema>;
 export type MapRoom = HousePlan['rooms'][number];
 export type Door = HousePlan['doors'][number];

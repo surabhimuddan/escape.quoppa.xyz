@@ -40,7 +40,9 @@ DESIGN RULES
 - Build one chain of 6 to 10 steps that can always be finished. Every code or symbol order must be discoverable inside the room.
 - Include at least one combination of two items and at least three of the eight puzzle types.
 - One hotspot must end the game with {"type":"winGame"}.
-- Write one hint per step, in order. requiredFlagNotSet names the flag that step sets. The nudge points at an idea. The explicit text gives the exact action.
+- tasks is a checklist for each place: { id, text, viewIds, when, done }. A line is listed in viewIds once "when" passes and ticks itself off once "done" passes. Say what to do there in plain words, without giving the answer away.
+- Notes can be written on torn spiral notebook pages with "paper": "spiral" and an "ink". Placing puzzles take the same "paper". journal.look can be "casefile" for a mystery.
+- Write one hint per step, in order. viewIds says where the step is done. requiredFlagNotSet names the flag that step sets. The nudge points at an idea. The explicit text gives the exact action.
 - Leave out audio unless you were given files.
 - Write short, concrete lines with a dry sense of humour. Avoid purple prose.
 

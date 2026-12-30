@@ -1,4 +1,4 @@
-import type { Action, Condition, FlagValue, Hint, Hotspot, HousePlan, Layer, LevelDefinition, Person, PlacePuzzle, Rule } from '../types/level.schema';
+import type { Action, Condition, FlagValue, Hint, Hotspot, HousePlan, Layer, LevelDefinition, Person, PlacePuzzle, Rule, Task } from '../types/level.schema';
 
 /** Everything a playthrough changes. The level definition itself is never mutated. */
 export interface PlayState {
@@ -111,8 +111,19 @@ export const rightlyPlaced = (puzzle: PlacePuzzle, board: Record<string, string>
 export const findCombination = (level: LevelDefinition, a: string, b: string) =>
   level.combinations.find(({ ingredients: [x, y] }) => (x === a && y === b) || (x === b && y === a));
 
-export const currentHint = (level: LevelDefinition, s: PlayState): Hint | undefined =>
-  level.hints.find((h) => !s.flags[h.requiredFlagNotSet] && checkAll(h.when, s));
+/** The first step that is still open, and one that can be done right here before any other. */
+export function currentHint(level: LevelDefinition, s: PlayState): Hint | undefined {
+  const open = level.hints.filter((h) => !s.flags[h.requiredFlagNotSet] && checkAll(h.when, s));
+  return open.find((h) => h.viewIds.includes(s.viewId)) ?? open[0];
+}
+
+export interface TaskLine { task: Task; done: boolean }
+/** What there is to do in this place, and the next place with something left to do. */
+export function taskList(level: LevelDefinition, s: PlayState): { here: TaskLine[]; next?: string } {
+  const listed = level.tasks.filter((t) => checkAll(t.when, s)).map((task) => ({ task, done: checkAll(task.done, s) }));
+  const here = listed.filter((l) => l.task.viewIds.includes(s.viewId));
+  return { here, next: listed.find((l) => !l.done && !l.task.viewIds.includes(s.viewId))?.task.viewIds[0] };
+}
 
 /** Everyone the journal should list by now. */
 export const knownPeople = (level: LevelDefinition, s: PlayState): Person[] =>

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { AudioLines, Combine, Crosshair, KeyRound, LayoutGrid, LockKeyhole, ScanSearch, ScrollText, X, FlipHorizontal2, Waves } from 'lucide-react';
 import { mirrorAnswer, sluiceMoves, traceLight } from '../engine/solve';
-import type { Chapter, Hint, Item, LevelDefinition, MirrorsPuzzle, PlacePuzzle, Puzzle, SluicePuzzle, TonesPuzzle } from '../types/level.schema';
+import type { Chapter, Hint, Item, LevelDefinition, MirrorsPuzzle, PlacePuzzle, Puzzle, SluicePuzzle, Task, TonesPuzzle, View } from '../types/level.schema';
 import { allFlags, uniqueId } from '../engine/edit';
 import { itemIconSvg } from '../engine/placeholders';
 import { Board } from '../player/puzzles/Place';
@@ -88,8 +88,8 @@ export function PuzzlesList() {
     const view = level.views.find((v) => v.id === useGameStore.getState().play.viewId) ?? level.views[0];
     const p: Puzzle = type === 'keypad' ? { ...base, type, title: 'New keypad', mode: 'numeric', finish: 'brass', solution: '1234', prompt: '' }
       : type === 'dial' ? { ...base, type, title: 'New dial', rings: [0, 1, 2].map(() => ['sun', 'moon', 'star', 'key', 'eye', 'gear']), solution: ['sun', 'moon', 'star'], prompt: '' }
-      : type === 'note' ? { ...base, type, title: 'New note', style: 'parchment', pages: [{ heading: 'A note', body: 'Write something worth finding.' }] }
-      : type === 'place' ? { ...base, type, title: 'New placing puzzle', prompt: '', notes: ['The first one goes on the left.'], showScore: true, bigPictures: false, wrongText: '', pieces: [1, 2, 3].map((n) => ({ id: `piece-${n}`, label: `Piece ${n}` })), places: [1, 2, 3].map((n) => ({ id: `place-${n}`, label: '', x: n * 25, y: 50, answer: `piece-${n}`, accepts: [] })) }
+      : type === 'note' ? { ...base, type, title: 'New note', style: 'parchment', paper: 'aged', ink: 'brown', pages: [{ heading: 'A note', body: 'Write something worth finding.' }] }
+      : type === 'place' ? { ...base, type, title: 'New placing puzzle', prompt: '', paper: 'aged', notes: ['The first one goes on the left.'], showScore: true, bigPictures: false, wrongText: '', pieces: [1, 2, 3].map((n) => ({ id: `piece-${n}`, label: `Piece ${n}` })), places: [1, 2, 3].map((n) => ({ id: `place-${n}`, label: '', x: n * 25, y: 50, answer: `piece-${n}`, accepts: [] })) }
       : type === 'sluice' ? { ...base, type, title: 'New water gates', prompt: 'Bring the water to the door.', start: 10, max: 10, goal: 4, gates: [{ id: 'gate-1', label: 'Fish', glyph: 'fish', change: -3 }, { id: 'gate-2', label: 'Turtle', glyph: 'turtle', change: -2 }, { id: 'gate-3', label: 'Crocodile', glyph: 'crocodile', change: 2 }] }
       : type === 'mirrors' ? { ...base, type, title: 'New mirrors', prompt: 'Bring the light to the lamp.', cols: 6, rows: 4, source: { col: 0, row: 3, dir: 'right' }, target: { col: 5, row: 0, label: '' }, mirrors: [{ id: 'mirror-1', col: 3, row: 3, turned: true }, { id: 'mirror-2', col: 3, row: 0, turned: true }], walls: [] }
       : type === 'tones' ? { ...base, type, title: 'New musical stones', prompt: 'Strike them from the lowest to the highest.', pillars: [[1, 392], [2, 196], [3, 294]].map(([n, hz]) => ({ id: `stone-${n}`, label: `Stone ${n}`, hz, size: 1 - (hz - 196) / 220 })), solution: ['stone-2', 'stone-3', 'stone-1'] }
@@ -131,7 +131,9 @@ export function PuzzlesInspector() {
             <p className="text-xs text-mist">Engraved symbols: {GLYPH_NAMES.join(', ')}. Anything else is shown as text.</p>
           </>}
           {p.type === 'note' && <>
-            <Field label="Paper"><Select value={p.style} options={[['parchment', 'Parchment'], ['typewriter', 'Typewritten']]} onChange={(s) => set((d) => { if (d.type === 'note') d.style = s; })} /></Field>
+            <Field label="Writing"><Select value={p.style} options={[['parchment', 'By hand'], ['typewriter', 'Typewritten']]} onChange={(s) => set((d) => { if (d.type === 'note') d.style = s; })} /></Field>
+            <Field label="Paper"><Select value={p.paper} options={[['aged', 'Old parchment'], ['spiral', 'Torn from a spiral notebook']]} onChange={(s) => set((d) => { if (d.type === 'note') d.paper = s; })} /></Field>
+            {p.paper === 'spiral' && <Field label="Ink"><Select value={p.ink} options={[['brown', 'Brown'], ['black', 'Black'], ['blue', 'Blue'], ['green', 'Green'], ['red', 'Red']]} onChange={(s) => set((d) => { if (d.type === 'note') d.ink = s; })} /></Field>}
             {p.pages.map((g, i) => { const page = (fn: (x: typeof g) => void, k?: string) => set((d) => { if (d.type === 'note') fn(d.pages[i]); }, k && `${k}-${i}`); return (
               <div key={i} className="space-y-2 rounded-lg border border-line bg-raised/60 p-2.5">
                 <Field label={`Page ${i + 1} heading`}><Text value={g.heading} maxLength={120} onChange={(v) => page((x) => { x.heading = v; }, 'h')} /></Field>
@@ -140,6 +142,7 @@ export function PuzzlesInspector() {
               </div>); })}
             <button className="btn-line w-full" disabled={p.pages.length >= 20} onClick={() => set((d) => { if (d.type === 'note') d.pages.push({ heading: '', body: '' }); })}>Add page</button>
           </>}
+          {p.type === 'place' && <Field label="Paper"><Select value={p.paper} options={[['aged', 'Old parchment'], ['spiral', 'Torn from a spiral notebook']]} onChange={(s) => set((d) => { if (d.type === 'place') d.paper = s; })} /></Field>}
           {p.type === 'place' && <PlaceFields p={p} set={(fn, k) => set((d) => { if (d.type === 'place') fn(d); }, k)} />}
           {p.type === 'sluice' && <SluiceFields p={p} set={(fn, k) => set((d) => { if (d.type === 'sluice') fn(d); }, k)} />}
           {p.type === 'mirrors' && <MirrorsFields p={p} set={(fn, k) => set((d) => { if (d.type === 'mirrors') fn(d); }, k)} />}
@@ -296,17 +299,30 @@ export function RoomInspector() {
         <div className="grid grid-cols-2 gap-2"><Field label="Difficulty"><Select value={level.difficulty} options={[['easy', 'Easy'], ['medium', 'Medium'], ['hard', 'Hard']]} onChange={(d) => edit((l) => { l.difficulty = d; })} /></Field><Num label="Minutes" min={1} max={240} value={level.estimatedMinutes} onChange={(n) => edit((l) => { l.estimatedMinutes = Math.round(n); }, 'mins')} /></div>
         {level.cover ? <ImageField label="Cover" src={level.cover} onChange={(p) => edit((l) => { l.cover = p; })} /> : <UploadButton kind="image" label="Add a cover" onUploaded={(p) => edit((l) => { l.cover = p; })} />}
       </div></Section>
-      <Section title="Hints" action={<AddButton label="Hint" onClick={() => edit((l) => { l.hints.push({ id: uniqueId('hint', l.hints.map((h) => h.id)), requiredFlagNotSet: flags[0] ?? 'new_flag', when: [], nudgeText: 'Look again.', explicitSolutionText: 'Do this.' }); })} />}>
-        <p className="mb-2 text-[13px] text-mist">Players see the first hint whose flag is still off.</p>
+      <Section title="Hints" action={<AddButton label="Hint" onClick={() => edit((l) => { l.hints.push({ id: uniqueId('hint', l.hints.map((h) => h.id)), requiredFlagNotSet: flags[0] ?? 'new_flag', when: [], viewIds: [], nudgeText: 'Look again.', explicitSolutionText: 'Do this.' }); })} />}>
+        <p className="mb-2 text-[13px] text-mist">Players see the first hint whose flag is still off. One for the place they are in comes first.</p>
         <div className="space-y-3">{level.hints.map((h, i) => (
           <div key={h.id} className="space-y-2 rounded-lg border border-line bg-raised/60 p-2.5">
             <Field label="Until this flag is on"><FlagInput flags={flags} value={h.requiredFlagNotSet} onChange={(v) => hint(i, (x) => { x.requiredFlagNotSet = v; }, 'flag')} /></Field>
             <Field label="Nudge"><Text area rows={2} value={h.nudgeText} maxLength={400} onChange={(v) => hint(i, (x) => { x.nudgeText = v; }, 'n')} /></Field>
             <Field label="Answer"><Text area rows={2} value={h.explicitSolutionText} maxLength={600} onChange={(v) => hint(i, (x) => { x.explicitSolutionText = v; }, 'a')} /></Field>
+            <Places all={level.views} value={h.viewIds} onChange={(v) => hint(i, (x) => { x.viewIds = v; }, 'v')} />
             <ConditionList empty="No other conditions" value={h.when} onChange={(c) => hint(i, (x) => { x.when = c; }, 'w')} />
             <div className="flex justify-between text-xs text-mist"><button className="hover:text-ivory" disabled={i === 0} onClick={() => edit((l) => { [l.hints[i - 1], l.hints[i]] = [l.hints[i], l.hints[i - 1]]; })}>Move earlier</button><button className="hover:text-oxblood" onClick={() => edit((l) => { l.hints.splice(i, 1); })}>Remove hint</button></div>
           </div>
         ))}</div>
+      </Section>
+      <Section title="Checklist" action={<AddButton label="Line" onClick={() => edit((l) => { l.tasks.push({ id: uniqueId('task', l.tasks.map((t) => t.id)), text: 'Something to do', viewIds: [l.startView], when: [], done: [{ type: 'flagEquals', flag: flags[0] ?? 'new_flag', value: true }] }); })} />}>
+        <p className="mb-2 text-[13px] text-mist">What there is to do in each place. It ticks itself off. Say what to do, not how.</p>
+        <div className="space-y-3">{level.tasks.map((t, i) => { const set = (fn: (x: Task) => void, k: string) => edit((l) => fn(l.tasks[i]), `task-${i}-${k}`); return (
+          <div key={t.id} className="space-y-2 rounded-lg border border-line bg-raised/60 p-2.5">
+            <Field label="Line"><Text value={t.text} maxLength={120} onChange={(v) => set((x) => { x.text = v; }, 't')} /></Field>
+            <Places all={level.views} value={t.viewIds} onChange={(v) => { if (v.length) set((x) => { x.viewIds = v; }, 'v'); }} />
+            <ConditionList empty="Listed from the start" value={t.when} onChange={(c) => set((x) => { x.when = c; }, 'w')} />
+            <p className="text-xs text-mist">Ticked when</p>
+            <ConditionList empty="Choose at least one condition" value={t.done} onChange={(c) => { if (c.length) set((x) => { x.done = c; }, 'd'); }} />
+            <button className="text-xs text-mist hover:text-oxblood" onClick={() => edit((l) => { l.tasks.splice(i, 1); })}>Remove line</button>
+          </div>); })}</div>
       </Section>
       <Section title="Chapters" action={<AddButton label="Chapter" onClick={() => edit((l) => { l.chapters.push({ id: uniqueId('chapter', l.chapters.map((c) => c.id)), title: 'New chapter', text: '' }); })} />}>
         <p className="mb-2 text-[13px] text-mist">For long rooms. The first is where the room begins. Open the others with the action "Start chapter".</p>
@@ -321,4 +337,9 @@ export function RoomInspector() {
     </>
   );
 }
+/** The places something belongs to. */
+const Places = ({ all, value, onChange }: { all: View[]; value: string[]; onChange: (v: string[]) => void }) => (
+  <div className="flex flex-wrap gap-1" role="group" aria-label="Places">{all.map((v) => { const on = value.includes(v.id); return (
+    <button key={v.id} aria-pressed={on} onClick={() => onChange(on ? value.filter((x) => x !== v.id) : [...value, v.id])} className={`rounded-full border px-2 py-0.5 text-xs ${on ? 'border-brass text-brass-lit' : 'border-line text-mist hover:text-ivory'}`}>{v.name}</button>); })}</div>
+);
 const Empty = ({ text }: { text: string }) => <p className="p-6 text-center text-[13px] text-mist">{text}</p>;
