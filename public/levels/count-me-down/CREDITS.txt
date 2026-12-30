@@ -1,0 +1,17 @@
+Count Me Down, by Ren
+
+Story by Ren, developed with an AI tool: Claude Code, by Anthropic. The puzzles, scenes, icons,
+music and sounds were made for this room with the same tool. Everything is released under CC0:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The family, the house and everybody in the story are invented.
+
+Images made for this room: everything in assets/images
+  The scenes were modelled and rendered in Blender, then turned into flat prints by a script.
+
+Models used in the renders, all CC0, from Poly Haven (https://polyhaven.com):
+  painted_wooden_chair_01, painted_wooden_cabinet, wall_clock, brass_pot_01, brass_pot_02,
+  brass_vase_02, brass_diya_lantern, metal_jug, pot_enamel_01, wooden_stool_01, side_table_01,
+  Television_01, desk_lamp_arm_01, modern_arm_chair_01, potted_plant_02
+
+Sounds made for this room, computed from sine waves and noise: everything in assets/audio

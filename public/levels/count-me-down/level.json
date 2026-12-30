@@ -1,0 +1,3287 @@
+{
+ "schemaVersion": 1,
+ "id": "count-me-down",
+ "title": "Count Me Down",
+ "subtitle": "She remembers the night perfectly. That is the problem.",
+ "description": "Twelve years ago, in a house with no lights, Tara's brother vanished. You are the hypnotist who takes her back there. The house is just as she left it, except that the shadows do not agree with the furniture.",
+ "author": "Ren",
+ "difficulty": "medium",
+ "estimatedMinutes": 12,
+ "cover": "assets/images/cover.webp",
+ "startView": "clinic",
+ "intro": "Your clinic, a wet evening in July 2010.\n\nTara wants to remember one night properly. Somebody else is paying for it, and would rather you did not ask who.\n\nYou will count her down from ten. Then you will walk through her memory of the house, and look at everything twice.",
+ "contentNote": "A quiet mystery about a missing brother, family secrets and a memory that has been tampered with. Eerie, with a hooded figure who comes closer. No gore and no sudden scares.",
+ "audio": {
+  "music": {
+   "src": "assets/audio/music.mp3",
+   "volume": 0.3
+  },
+  "ambience": [
+   {
+    "src": "assets/audio/rain.mp3",
+    "volume": 0.32
+   }
+  ]
+ },
+ "flags": {
+  "lamp": "off",
+  "lamp_lit": false
+ },
+ "items": [
+  {
+   "id": "cassette",
+   "name": "Cassette",
+   "description": "Ninety minutes. The label says \"Tara, session one\".",
+   "lore": "You always write the label first. It is a promise that there will be something worth keeping.",
+   "icon": "assets/images/items/cassette.svg"
+  },
+  {
+   "id": "matches",
+   "name": "Matchbox",
+   "description": "A flame on the label. Nearly full.",
+   "lore": "Tara remembers the picture on this box better than she remembers her brother's face.",
+   "icon": "assets/images/items/matches.svg"
+  }
+ ],
+ "combinations": [],
+ "puzzles": [
+  {
+   "id": "case-file",
+   "type": "note",
+   "title": "Case file: Tara",
+   "style": "typewriter",
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "read_file",
+     "value": true
+    },
+    {
+     "type": "addClue",
+     "clueId": "official"
+    }
+   ],
+   "pages": [
+    {
+     "heading": "Tara, aged 31",
+     "body": "Asks for help remembering the night of 14 July 1998, when her brother Vikram, 24, left the family home. She was 19.\n\nReferred by: a relative, who does not wish to be named. Fees paid in cash, in advance."
+    },
+    {
+     "heading": "What the family told the police",
+     "body": "The four of them had dinner. At nine the power failed in the storm. In the dark, Vikram broke open his father's cash box, took the money and ran for the 9.40 bus.\n\nHe has sent a postcard every July since. Nobody has seen him."
+    },
+    {
+     "heading": "Your own note",
+     "body": "She tells it very well. The same words, in the same order, every time.\n\nPeople do not remember like that. People recite like that."
+    }
+   ]
+  },
+  {
+   "id": "dinner-list",
+   "type": "note",
+   "title": "Her mother's list",
+   "style": "parchment",
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "read_list",
+     "value": true
+    },
+    {
+     "type": "addClue",
+     "clueId": "list"
+    }
+   ],
+   "pages": [
+    {
+     "heading": "Tuesday, dinner",
+     "body": "Raghav: two rotis, no rice.\n\nVikram: some of everything. Left-handed, so his tumbler goes on his LEFT.\n\nTara: rice, but she will not touch dal. Leave the little bowl empty.\n\nMe: after everybody. Clean plate.\n\nAnd put out a spoon for him. He never eats with his hands."
+    }
+   ]
+  },
+  {
+   "id": "height-marks",
+   "type": "note",
+   "title": "Marks on the door frame",
+   "style": "parchment",
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "read_heights",
+     "value": true
+    },
+    {
+     "type": "addClue",
+     "clueId": "heights"
+    }
+   ],
+   "pages": [
+    {
+     "heading": "Cut with a kitchen knife",
+     "body": "VIKRAM, born 1974. His marks climb all the way to the top.\n\nTARA, born 1979. Hers stop a long way below his. She never did catch up."
+    }
+   ]
+  },
+  {
+   "id": "seats",
+   "type": "place",
+   "title": "Dinner, before nine",
+   "prompt": "Five people ate here. Put each of them at their own plate.",
+   "image": "assets/images/tabletop-x.webp",
+   "notes": [
+    "Seen from above. Look at what is on each plate, and where the tumbler stands.",
+    "Somebody in this house wrote down what everyone eats."
+   ],
+   "wrongText": "Somebody has the wrong dinner.",
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "seats_done",
+     "value": true
+    },
+    {
+     "type": "addClue",
+     "clueId": "fifth-guest"
+    },
+    {
+     "type": "showDialogue",
+     "text": "There was a fifth person at the table."
+    },
+    {
+     "type": "showDialogue",
+     "text": "No. No, it was just us. It was always just us.",
+     "speaker": "Tara"
+    },
+    {
+     "type": "showDialogue",
+     "text": "Her voice has not changed at all. That is what frightens you."
+    }
+   ],
+   "pieces": [
+    {
+     "id": "guest",
+     "label": "Somebody else"
+    },
+    {
+     "id": "tara",
+     "label": "Tara"
+    },
+    {
+     "id": "raghav",
+     "label": "Raghav, her father"
+    },
+    {
+     "id": "vikram",
+     "label": "Vikram, her brother"
+    },
+    {
+     "id": "meera",
+     "label": "Meera, her mother"
+    }
+   ],
+   "places": [
+    {
+     "id": "s-v",
+     "label": "",
+     "x": 32.8,
+     "y": 44,
+     "answer": "vikram"
+    },
+    {
+     "id": "s-g",
+     "label": "",
+     "x": 67.2,
+     "y": 44,
+     "answer": "guest"
+    },
+    {
+     "id": "s-r",
+     "label": "",
+     "x": 15.1,
+     "y": 83,
+     "answer": "raghav"
+    },
+    {
+     "id": "s-m",
+     "label": "",
+     "x": 84.9,
+     "y": 83,
+     "answer": "meera"
+    },
+    {
+     "id": "s-t",
+     "label": "",
+     "x": 69,
+     "y": 88,
+     "answer": "tara"
+    }
+   ]
+  },
+  {
+   "id": "cash-box",
+   "type": "keypad",
+   "mode": "numeric",
+   "finish": "steel",
+   "solution": "7479",
+   "title": "Raghav's cash box",
+   "prompt": "Four figures. \"Appa used the two of us,\" says Tara. \"My brother's year, then mine.\"",
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "box_done",
+     "value": true
+    },
+    {
+     "type": "playSound",
+     "src": "assets/audio/box-open.mp3",
+     "volume": 0.8
+    },
+    {
+     "type": "addClue",
+     "clueId": "empty-box"
+    },
+    {
+     "type": "showDialogue",
+     "text": "The box is empty, and the lock has been bent from the inside, by somebody who already had it open."
+    },
+    {
+     "type": "showDialogue",
+     "text": "Under the lining there is a strip of ledger paper: six names, each marked \"deceased\". Beside one of them, somebody has written in pencil: \"I met this man on Sunday.\""
+    },
+    {
+     "type": "addClue",
+     "clueId": "ledger"
+    }
+   ]
+  },
+  {
+   "id": "shadows",
+   "type": "clutter",
+   "title": "The hall table",
+   "image": "assets/images/hallclose-x.webp",
+   "prompt": "Light does not lie. Two of these things were never really here.",
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "shadows_done",
+     "value": true
+    },
+    {
+     "type": "addClue",
+     "clueId": "no-shadow"
+    },
+    {
+     "type": "showDialogue",
+     "text": "The bus ticket and the broken padlock. The candle shines straight through them, as if nobody had told it they were there."
+    },
+    {
+     "type": "showDialogue",
+     "text": "Somebody described these to her. He thought of everything, except the shadows."
+    }
+   ],
+   "targets": [
+    {
+     "id": "t-ticket",
+     "label": "Something with no shadow",
+     "polygon": [
+      {
+       "x": 73.45,
+       "y": 56.78
+      },
+      {
+       "x": 87.55,
+       "y": 56.78
+      },
+      {
+       "x": 87.55,
+       "y": 69.62
+      },
+      {
+       "x": 73.45,
+       "y": 69.62
+      }
+     ]
+    },
+    {
+     "id": "t-lock",
+     "label": "Something else with no shadow",
+     "polygon": [
+      {
+       "x": 10.92,
+       "y": 34.12
+      },
+      {
+       "x": 18.23,
+       "y": 34.12
+      },
+      {
+       "x": 18.23,
+       "y": 50.63
+      },
+      {
+       "x": 10.92,
+       "y": 50.63
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "board",
+   "type": "place",
+   "title": "What the first tape says",
+   "prompt": "Her memory has been changed. Pin down how.",
+   "notes": [
+    "A thing with no shadow was put into her memory.",
+    "A shadow with no thing was taken out of it.",
+    "Not every card belongs on the board."
+   ],
+   "wrongText": "That is not what the shadows said.",
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "board_done",
+     "value": true
+    },
+    {
+     "type": "showDialogue",
+     "text": "Two things put in. Two things taken out. Tara did not forget that night. Somebody edited it."
+    },
+    {
+     "type": "winGame"
+    }
+   ],
+   "pieces": [
+    {
+     "id": "p-ticket",
+     "label": "The bus ticket"
+    },
+    {
+     "id": "p-chair",
+     "label": "The fifth chair"
+    },
+    {
+     "id": "p-radio",
+     "label": "The red radio"
+    },
+    {
+     "id": "p-lock",
+     "label": "The broken padlock"
+    },
+    {
+     "id": "p-coat",
+     "label": "The long raincoat"
+    },
+    {
+     "id": "p-clock",
+     "label": "The stopped clock"
+    }
+   ],
+   "places": [
+    {
+     "id": "b1",
+     "label": "Put in",
+     "x": 25,
+     "y": 32,
+     "answer": "p-ticket",
+     "accepts": [
+      "p-lock"
+     ]
+    },
+    {
+     "id": "b2",
+     "label": "Put in",
+     "x": 25,
+     "y": 68,
+     "answer": "p-lock",
+     "accepts": [
+      "p-ticket"
+     ]
+    },
+    {
+     "id": "b3",
+     "label": "Taken out",
+     "x": 75,
+     "y": 32,
+     "answer": "p-chair",
+     "accepts": [
+      "p-coat"
+     ]
+    },
+    {
+     "id": "b4",
+     "label": "Taken out",
+     "x": 75,
+     "y": 68,
+     "answer": "p-coat",
+     "accepts": [
+      "p-chair"
+     ]
+    }
+   ]
+  }
+ ],
+ "views": [
+  {
+   "id": "clinic",
+   "name": "Your clinic, 2010",
+   "kind": "room",
+   "nav": {},
+   "layers": [
+    {
+     "id": "room",
+     "name": "Your clinic, 2010",
+     "depth": "background",
+     "src": "assets/images/clinic-out.webp",
+     "parallax": 7,
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "tape_in",
+         "value": true
+        }
+       ],
+       "src": "assets/images/clinic-in.webp"
+      },
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "has_tape",
+         "value": true
+        }
+       ],
+       "src": "assets/images/clinic-empty.webp"
+      }
+     ]
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "file",
+     "label": "Case file",
+     "polygon": [
+      {
+       "x": 23.47,
+       "y": 74.23
+      },
+      {
+       "x": 32.81,
+       "y": 74.23
+      },
+      {
+       "x": 32.81,
+       "y": 79.89
+      },
+      {
+       "x": 23.47,
+       "y": 79.89
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "case-file"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "cassette",
+     "label": "Cassette: \"14 July 1998\"",
+     "polygon": [
+      {
+       "x": 54.22,
+       "y": 74.33
+      },
+      {
+       "x": 60.94,
+       "y": 74.33
+      },
+      {
+       "x": 60.94,
+       "y": 80.92
+      },
+      {
+       "x": 54.22,
+       "y": 80.92
+      }
+     ],
+     "cursor": "grab",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "has_tape",
+       "value": false
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "giveItem",
+         "itemId": "cassette"
+        },
+        {
+         "type": "setFlag",
+         "flag": "has_tape",
+         "value": true
+        },
+        {
+         "type": "showDialogue",
+         "text": "A new cassette. You have written \"Tara, session one\" on the label, and left the rest of the line empty."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "deck",
+     "label": "Tape deck",
+     "polygon": [
+      {
+       "x": 35.57,
+       "y": 62.66
+      },
+      {
+       "x": 53.88,
+       "y": 62.66
+      },
+      {
+       "x": 53.88,
+       "y": 77.79
+      },
+      {
+       "x": 35.57,
+       "y": 77.79
+      }
+     ],
+     "cursor": "gear",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "session_done",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "board_done",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "board"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "itemEquipped",
+         "itemId": "cassette"
+        },
+        {
+         "type": "flagEquals",
+         "flag": "read_file",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "consumeItem",
+         "itemId": "cassette"
+        },
+        {
+         "type": "setFlag",
+         "flag": "tape_in",
+         "value": true
+        },
+        {
+         "type": "playSound",
+         "src": "assets/audio/tape.mp3",
+         "volume": 0.8
+        },
+        {
+         "type": "showDialogue",
+         "text": "The reels begin to turn."
+        },
+        {
+         "type": "showDialogue",
+         "text": "Listen to my voice, Tara. Ten. Nine. You can hear rain. Eight. Seven. You are walking down some steps, and you know this house.",
+         "speaker": "You"
+        },
+        {
+         "type": "showDialogue",
+         "text": "Three. Two. The power has just gone.",
+         "speaker": "Tara"
+        },
+        {
+         "type": "setFlag",
+         "flag": "went_down",
+         "value": true
+        },
+        {
+         "type": "playSound",
+         "src": "assets/audio/thunder.mp3",
+         "volume": 0.5
+        },
+        {
+         "type": "navigateToView",
+         "viewId": "dining"
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [
+        {
+         "type": "itemEquipped",
+         "itemId": "cassette"
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Read her file before you begin. You need to know what she has already been told."
+        }
+       ]
+      },
+      {
+       "id": "r4",
+       "when": [
+        {
+         "type": "hasItem",
+         "itemId": "cassette"
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "The deck is empty. Pick up the cassette from your things below, then use it here."
+        }
+       ]
+      },
+      {
+       "id": "r5",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Your tape deck. You record every session, so that nobody can argue later about what was said."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "postcards",
+     "label": "Twelve postcards",
+     "polygon": [
+      {
+       "x": 24.44,
+       "y": 17.67
+      },
+      {
+       "x": 53.71,
+       "y": 17.67
+      },
+      {
+       "x": 53.71,
+       "y": 50.01
+      },
+      {
+       "x": 24.44,
+       "y": 50.01
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "One card every July, for twelve years. All from Vikram. All with a different picture, and all saying the same thing: \"I am well, little sparrow. Do not look for me.\""
+        },
+        {
+         "type": "addClue",
+         "clueId": "postcards"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "armchair",
+     "label": "Armchair",
+     "polygon": [
+      {
+       "x": 74.86,
+       "y": 61.72
+      },
+      {
+       "x": 95.85,
+       "y": 61.72
+      },
+      {
+       "x": 95.85,
+       "y": 100
+      },
+      {
+       "x": 74.86,
+       "y": 100
+      }
+     ],
+     "cursor": "talk",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "session_done",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Did I say anything useful?",
+         "speaker": "Tara"
+        },
+        {
+         "type": "showDialogue",
+         "text": "You are not sure yet that \"useful\" is the word."
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Tara is thirty-one. She sits very straight, with her hands folded, like somebody waiting to be told off."
+        },
+        {
+         "type": "showDialogue",
+         "text": "I only want to remember it properly. Is that a strange thing to pay for?",
+         "speaker": "Tara"
+        },
+        {
+         "type": "showDialogue",
+         "text": "She isn't paying. Somebody else is, in cash, in an envelope with no name."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "window",
+     "label": "Window",
+     "polygon": [
+      {
+       "x": 69.51,
+       "y": 17.03
+      },
+      {
+       "x": 87.1,
+       "y": 17.03
+      },
+      {
+       "x": 87.1,
+       "y": 47.98
+      },
+      {
+       "x": 69.51,
+       "y": 47.98
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Rain here too. It was raining that night, she says."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "onEnter": [],
+   "lighting": {
+    "vignette": 0.25,
+    "warmth": 0,
+    "dust": 0.1
+   }
+  },
+  {
+   "id": "dining",
+   "name": "Dining room",
+   "kind": "room",
+   "nav": {
+    "left": "hall",
+    "right": "kitchen"
+   },
+   "layers": [
+    {
+     "id": "room",
+     "name": "Dining room",
+     "depth": "background",
+     "src": "assets/images/dining-off.webp",
+     "parallax": 7,
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "lamp",
+         "value": "left"
+        }
+       ],
+       "src": "assets/images/dining-left.webp"
+      },
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "lamp",
+         "value": "mid"
+        }
+       ],
+       "src": "assets/images/dining-mid.webp"
+      },
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "lamp",
+         "value": "right"
+        }
+       ],
+       "src": "assets/images/dining-right.webp"
+      }
+     ]
+    },
+    {
+     "id": "near",
+     "name": "Door frame",
+     "depth": "foreground",
+     "src": "assets/images/near-both.webp",
+     "parallax": 34,
+     "states": []
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "window",
+     "label": "Barred window",
+     "polygon": [
+      {
+       "x": 3.2,
+       "y": 12.72
+      },
+      {
+       "x": 27.8,
+       "y": 12.72
+      },
+      {
+       "x": 27.8,
+       "y": 54.78
+      },
+      {
+       "x": 3.2,
+       "y": 54.78
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Rain, bars, and the dark road. Nobody left this way. A cat could not leave this way."
+        },
+        {
+         "type": "addClue",
+         "clueId": "window"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "clock",
+     "label": "Wall clock",
+     "polygon": [
+      {
+       "x": 37.24,
+       "y": 17.03
+      },
+      {
+       "x": 44.71,
+       "y": 17.03
+      },
+      {
+       "x": 44.71,
+       "y": 29.97
+      },
+      {
+       "x": 37.24,
+       "y": 29.97
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "seats_done",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "box_done",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "shadows_done",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "session_done",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "That is enough for one night. Listen to my voice, Tara. One. Two. You are coming back up.",
+         "speaker": "You"
+        },
+        {
+         "type": "playSound",
+         "src": "assets/audio/rewind.mp3",
+         "volume": 0.6
+        },
+        {
+         "type": "setFlag",
+         "flag": "session_done",
+         "value": true
+        },
+        {
+         "type": "showDialogue",
+         "text": "There is somebody at the door. Do not let him turn round.",
+         "speaker": "Tara"
+        },
+        {
+         "type": "navigateToView",
+         "viewId": "clinic"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "session_done",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "The hands are moving. You follow them back up to the clinic."
+        },
+        {
+         "type": "navigateToView",
+         "viewId": "clinic"
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Nine exactly. It is electric, so it stopped when the lights did."
+        },
+        {
+         "type": "addClue",
+         "clueId": "nine"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "photo",
+     "label": "Family photograph",
+     "polygon": [
+      {
+       "x": 54.28,
+       "y": 16.0
+      },
+      {
+       "x": 66.65,
+       "y": 16.0
+      },
+      {
+       "x": 66.65,
+       "y": 32.53
+      },
+      {
+       "x": 54.28,
+       "y": 32.53
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Appa, Amma, my brother, and me at the end. Everybody. That is everybody.",
+         "speaker": "Tara"
+        },
+        {
+         "type": "addClue",
+         "clueId": "family"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "cashbox",
+     "label": "Cash box",
+     "polygon": [
+      {
+       "x": 82.3,
+       "y": 56.0
+      },
+      {
+       "x": 91.24,
+       "y": 56.0
+      },
+      {
+       "x": 91.24,
+       "y": 64.83
+      },
+      {
+       "x": 82.3,
+       "y": 64.83
+      }
+     ],
+     "cursor": "gear",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "lamp_lit",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "A metal box on the cabinet. It is too dark to make out more."
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "box_done",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Empty, and its lock was bent long before nine."
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "lamp",
+         "value": "right"
+        }
+       ],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "cash-box"
+        }
+       ]
+      },
+      {
+       "id": "r4",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "A shut box, and behind it the shadow of a box standing open. The figures on the lock are too dim to read from here. The lamp would have to come nearer."
+        },
+        {
+         "type": "addClue",
+         "clueId": "open-lid"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bag",
+     "label": "Black leather bag",
+     "polygon": [
+      {
+       "x": 88.37,
+       "y": 80.11
+      },
+      {
+       "x": 100.84,
+       "y": 80.11
+      },
+      {
+       "x": 100.84,
+       "y": 94.68
+      },
+      {
+       "x": 88.37,
+       "y": 94.68
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "A good leather bag, on a stool, close to the table. Whoever brought it did not want to leave it in the hall."
+        },
+        {
+         "type": "showDialogue",
+         "text": "I do not know whose that is.",
+         "speaker": "Tara"
+        },
+        {
+         "type": "addClue",
+         "clueId": "bag"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "table",
+     "label": "Dinner table",
+     "polygon": [
+      {
+       "x": 30.56,
+       "y": 74.85
+      },
+      {
+       "x": 69.44,
+       "y": 74.85
+      },
+      {
+       "x": 69.44,
+       "y": 84.67
+      },
+      {
+       "x": 30.56,
+       "y": 84.67
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "itemEquipped",
+         "itemId": "matches"
+        },
+        {
+         "type": "flagEquals",
+         "flag": "lamp_lit",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "lamp_lit",
+         "value": true
+        },
+        {
+         "type": "setFlag",
+         "flag": "lamp",
+         "value": "mid"
+        },
+        {
+         "type": "playSound",
+         "src": "assets/audio/match.mp3",
+         "volume": 0.8
+        },
+        {
+         "type": "showDialogue",
+         "text": "The flame climbs, and the room comes back to her: the table, the chairs, the shadows on the wall."
+        },
+        {
+         "type": "showDialogue",
+         "text": "Count them.",
+         "speaker": "You"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "lamp_lit",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Plates, shining a little in the light from the window. Without the lamp you could not say how many."
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "seats_done",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Five plates. Five tumblers. Four chairs."
+        }
+       ]
+      },
+      {
+       "id": "r4",
+       "when": [],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "seats"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lamp",
+     "label": "Hurricane lamp",
+     "polygon": [
+      {
+       "x": 46.94,
+       "y": 63.71
+      },
+      {
+       "x": 53.06,
+       "y": 63.71
+      },
+      {
+       "x": 53.06,
+       "y": 80.36
+      },
+      {
+       "x": 46.94,
+       "y": 80.36
+      }
+     ],
+     "cursor": "gear",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "lamp_lit",
+       "value": false
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "itemEquipped",
+         "itemId": "matches"
+        }
+       ],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "lamp_lit",
+         "value": true
+        },
+        {
+         "type": "setFlag",
+         "flag": "lamp",
+         "value": "mid"
+        },
+        {
+         "type": "playSound",
+         "src": "assets/audio/match.mp3",
+         "volume": 0.8
+        },
+        {
+         "type": "showDialogue",
+         "text": "The flame climbs, and the room comes back to her: the table, the chairs, the shadows on the wall."
+        },
+        {
+         "type": "showDialogue",
+         "text": "Count them.",
+         "speaker": "You"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "hasItem",
+         "itemId": "matches"
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "The wick is trimmed and there is oil. Pick up the matches from your things below, then use them here."
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "A hurricane lamp, full of oil. You need something to light it with."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lamp-mid-left",
+     "label": "Move the lamp to the left",
+     "polygon": [
+      {
+       "x": 31.56,
+       "y": 66.25
+      },
+      {
+       "x": 42.45,
+       "y": 66.25
+      },
+      {
+       "x": 42.45,
+       "y": 74.65
+      },
+      {
+       "x": 31.56,
+       "y": 74.65
+      }
+     ],
+     "cursor": "grab",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "lamp",
+       "value": "mid"
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "lamp",
+         "value": "left"
+        },
+        {
+         "type": "playSound",
+         "src": "assets/audio/lamp-slide.mp3",
+         "volume": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lamp-right-left",
+     "label": "Move the lamp to the left",
+     "polygon": [
+      {
+       "x": 31.56,
+       "y": 66.25
+      },
+      {
+       "x": 42.45,
+       "y": 66.25
+      },
+      {
+       "x": 42.45,
+       "y": 74.65
+      },
+      {
+       "x": 31.56,
+       "y": 74.65
+      }
+     ],
+     "cursor": "grab",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "lamp",
+       "value": "right"
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "lamp",
+         "value": "left"
+        },
+        {
+         "type": "playSound",
+         "src": "assets/audio/lamp-slide.mp3",
+         "volume": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lamp-left-mid",
+     "label": "Move the lamp to the middle",
+     "polygon": [
+      {
+       "x": 43.25,
+       "y": 66.25
+      },
+      {
+       "x": 56.75,
+       "y": 66.25
+      },
+      {
+       "x": 56.75,
+       "y": 74.65
+      },
+      {
+       "x": 43.25,
+       "y": 74.65
+      }
+     ],
+     "cursor": "grab",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "lamp",
+       "value": "left"
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "lamp",
+         "value": "mid"
+        },
+        {
+         "type": "playSound",
+         "src": "assets/audio/lamp-slide.mp3",
+         "volume": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lamp-right-mid",
+     "label": "Move the lamp to the middle",
+     "polygon": [
+      {
+       "x": 43.25,
+       "y": 66.25
+      },
+      {
+       "x": 56.75,
+       "y": 66.25
+      },
+      {
+       "x": 56.75,
+       "y": 74.65
+      },
+      {
+       "x": 43.25,
+       "y": 74.65
+      }
+     ],
+     "cursor": "grab",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "lamp",
+       "value": "right"
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "lamp",
+         "value": "mid"
+        },
+        {
+         "type": "playSound",
+         "src": "assets/audio/lamp-slide.mp3",
+         "volume": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lamp-left-right",
+     "label": "Move the lamp to the right",
+     "polygon": [
+      {
+       "x": 57.55,
+       "y": 66.25
+      },
+      {
+       "x": 68.44,
+       "y": 66.25
+      },
+      {
+       "x": 68.44,
+       "y": 74.65
+      },
+      {
+       "x": 57.55,
+       "y": 74.65
+      }
+     ],
+     "cursor": "grab",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "lamp",
+       "value": "left"
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "lamp",
+         "value": "right"
+        },
+        {
+         "type": "playSound",
+         "src": "assets/audio/lamp-slide.mp3",
+         "volume": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lamp-mid-right",
+     "label": "Move the lamp to the right",
+     "polygon": [
+      {
+       "x": 57.55,
+       "y": 66.25
+      },
+      {
+       "x": 68.44,
+       "y": 66.25
+      },
+      {
+       "x": 68.44,
+       "y": 74.65
+      },
+      {
+       "x": 57.55,
+       "y": 74.65
+      }
+     ],
+     "cursor": "grab",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "lamp",
+       "value": "mid"
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "lamp",
+         "value": "right"
+        },
+        {
+         "type": "playSound",
+         "src": "assets/audio/lamp-slide.mp3",
+         "volume": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "chair-shadow-left",
+     "label": "Shadow on the wall",
+     "polygon": [
+      {
+       "x": 66.64,
+       "y": 56.3
+      },
+      {
+       "x": 78.64,
+       "y": 56.3
+      },
+      {
+       "x": 78.64,
+       "y": 65.3
+      },
+      {
+       "x": 66.64,
+       "y": 65.3
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "lamp",
+       "value": "left"
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "The shadow of a chair, as clear as ink. You look for the chair. There is no chair."
+        },
+        {
+         "type": "showDialogue",
+         "text": "Four of us. There were four of us at dinner.",
+         "speaker": "Tara"
+        },
+        {
+         "type": "addClue",
+         "clueId": "fifth-chair"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "chair-shadow-mid",
+     "label": "Shadow on the wall",
+     "polygon": [
+      {
+       "x": 59.81,
+       "y": 56.3
+      },
+      {
+       "x": 71.81,
+       "y": 56.3
+      },
+      {
+       "x": 71.81,
+       "y": 65.3
+      },
+      {
+       "x": 59.81,
+       "y": 65.3
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "lamp",
+       "value": "mid"
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "The shadow of a chair, as clear as ink. You look for the chair. There is no chair."
+        },
+        {
+         "type": "showDialogue",
+         "text": "Four of us. There were four of us at dinner.",
+         "speaker": "Tara"
+        },
+        {
+         "type": "addClue",
+         "clueId": "fifth-chair"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "chair-shadow-right",
+     "label": "Shadow on the wall",
+     "polygon": [
+      {
+       "x": 52.54,
+       "y": 56.3
+      },
+      {
+       "x": 64.54,
+       "y": 56.3
+      },
+      {
+       "x": 64.54,
+       "y": 65.3
+      },
+      {
+       "x": 52.54,
+       "y": 65.3
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "lamp",
+       "value": "right"
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "The shadow of a chair, as clear as ink. You look for the chair. There is no chair."
+        },
+        {
+         "type": "showDialogue",
+         "text": "Four of us. There were four of us at dinner.",
+         "speaker": "Tara"
+        },
+        {
+         "type": "addClue",
+         "clueId": "fifth-chair"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "onEnter": [
+    {
+     "id": "e1",
+     "when": [
+      {
+       "type": "flagEquals",
+       "flag": "seats_done",
+       "value": true
+      },
+      {
+       "type": "flagEquals",
+       "flag": "box_done",
+       "value": true
+      },
+      {
+       "type": "flagEquals",
+       "flag": "shadows_done",
+       "value": true
+      },
+      {
+       "type": "flagEquals",
+       "flag": "session_done",
+       "value": false
+      },
+      {
+       "type": "flagEquals",
+       "flag": "told",
+       "value": false
+      }
+     ],
+     "then": [
+      {
+       "type": "setFlag",
+       "flag": "told",
+       "value": true
+      },
+      {
+       "type": "showDialogue",
+       "text": "The tape is almost finished. The clock in the dining room is ticking, though it has no power. It is time to bring her back."
+      }
+     ]
+    }
+   ],
+   "lighting": {
+    "vignette": 0.35,
+    "warmth": 0.05,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "hall",
+   "name": "Front hall",
+   "kind": "room",
+   "nav": {
+    "right": "dining"
+   },
+   "layers": [
+    {
+     "id": "room",
+     "name": "Front hall",
+     "depth": "background",
+     "src": "assets/images/hall-dark.webp",
+     "parallax": 7,
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "candle_lit",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "box_done",
+         "value": true
+        }
+       ],
+       "src": "assets/images/hall-near.webp"
+      },
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "candle_lit",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "seats_done",
+         "value": true
+        }
+       ],
+       "src": "assets/images/hall-far.webp"
+      },
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "candle_lit",
+         "value": true
+        }
+       ],
+       "src": "assets/images/hall-lit.webp"
+      }
+     ]
+    },
+    {
+     "id": "near",
+     "name": "Door frame",
+     "depth": "foreground",
+     "src": "assets/images/near-left.webp",
+     "parallax": 34,
+     "states": []
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "door",
+     "label": "Front door",
+     "polygon": [
+      {
+       "x": 13.1,
+       "y": 24.76
+      },
+      {
+       "x": 31.61,
+       "y": 24.76
+      },
+      {
+       "x": 31.61,
+       "y": 88.29
+      },
+      {
+       "x": 13.1,
+       "y": 88.29
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "candle_lit",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "box_done",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "playSound",
+         "src": "assets/audio/dread.mp3",
+         "volume": 0.6
+        },
+        {
+         "type": "showDialogue",
+         "text": "He is on the step now, close enough to breathe on the glass. A long raincoat, with the hood up. He has not knocked."
+        },
+        {
+         "type": "showDialogue",
+         "text": "He never knocks.",
+         "speaker": "Tara"
+        },
+        {
+         "type": "addClue",
+         "clueId": "raincoat-man"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "candle_lit",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "seats_done",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Somebody is standing on the road in the rain, in a long raincoat, facing the house."
+        },
+        {
+         "type": "showDialogue",
+         "text": "That is not in my memory. Who is that?",
+         "speaker": "Tara"
+        },
+        {
+         "type": "addClue",
+         "clueId": "raincoat-man"
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "The front door, bolted. Behind the glass there is only the road."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "coat-shadow",
+     "label": "Third hook",
+     "polygon": [
+      {
+       "x": 49.61,
+       "y": 37.92
+      },
+      {
+       "x": 55.62,
+       "y": 37.92
+      },
+      {
+       "x": 55.62,
+       "y": 69.07
+      },
+      {
+       "x": 49.61,
+       "y": 69.07
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "candle_lit",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "The hook is empty. The shadow under it is not: a long coat, with a hood."
+        },
+        {
+         "type": "showDialogue",
+         "text": "My brother had a red one. He must have taken it.",
+         "speaker": "Tara"
+        },
+        {
+         "type": "addClue",
+         "clueId": "coat"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "An empty hook."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "hooks",
+     "label": "Hooks by the door",
+     "polygon": [
+      {
+       "x": 38.43,
+       "y": 37.36
+      },
+      {
+       "x": 49.81,
+       "y": 37.36
+      },
+      {
+       "x": 49.81,
+       "y": 59.46
+      },
+      {
+       "x": 38.43,
+       "y": 59.46
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Tara's mother's shawl, and an old shirt for the garden. Both dry."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "fuse",
+     "label": "Fuse box",
+     "polygon": [
+      {
+       "x": 66.32,
+       "y": 23.99
+      },
+      {
+       "x": 73.41,
+       "y": 23.99
+      },
+      {
+       "x": 73.41,
+       "y": 38.59
+      },
+      {
+       "x": 66.32,
+       "y": 38.59
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Three fuses, and the middle one has been pulled out. The storm did not do that. A hand did."
+        },
+        {
+         "type": "addClue",
+         "clueId": "fuse"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "stool",
+     "label": "Stool",
+     "polygon": [
+      {
+       "x": 65.03,
+       "y": 73.62
+      },
+      {
+       "x": 77.33,
+       "y": 73.62
+      },
+      {
+       "x": 77.33,
+       "y": 94.83
+      },
+      {
+       "x": 65.03,
+       "y": 94.83
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "It belongs in the kitchen. Here it stands exactly under the fuse box, for somebody who could not reach."
+        },
+        {
+         "type": "addClue",
+         "clueId": "stool"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "calendar",
+     "label": "Calendar",
+     "polygon": [
+      {
+       "x": 75.89,
+       "y": 27.34
+      },
+      {
+       "x": 82.75,
+       "y": 27.34
+      },
+      {
+       "x": 82.75,
+       "y": 42.82
+      },
+      {
+       "x": 75.89,
+       "y": 42.82
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Tuesday 14 July 1998. The next pages have not been torn off. She does not have them."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tv",
+     "label": "Television",
+     "polygon": [
+      {
+       "x": 85.09,
+       "y": 57.82
+      },
+      {
+       "x": 99.7,
+       "y": 57.82
+      },
+      {
+       "x": 99.7,
+       "y": 78.47
+      },
+      {
+       "x": 85.09,
+       "y": 78.47
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "box_done",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "The dead screen holds a small reflection of the hall. You are not in it. The raincoat is."
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "A boxy television under a cloth of dust. Dead, like everything else since nine."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "hall-table",
+     "label": "Hall table",
+     "polygon": [
+      {
+       "x": 38.65,
+       "y": 68.22
+      },
+      {
+       "x": 62.05,
+       "y": 68.22
+      },
+      {
+       "x": 62.05,
+       "y": 78.18
+      },
+      {
+       "x": 38.65,
+       "y": 78.18
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "itemEquipped",
+         "itemId": "matches"
+        },
+        {
+         "type": "flagEquals",
+         "flag": "candle_lit",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "candle_lit",
+         "value": true
+        },
+        {
+         "type": "playSound",
+         "src": "assets/audio/match.mp3",
+         "volume": 0.8
+        },
+        {
+         "type": "showDialogue",
+         "text": "The candle catches. Things on the table grow shadows. Most of them."
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "hasItem",
+         "itemId": "matches"
+        },
+        {
+         "type": "flagEquals",
+         "flag": "candle_lit",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "A table with some small things on it, and a candle that has gone out."
+        },
+        {
+         "type": "showDialogue",
+         "text": "Hold the matches, then use them here."
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "candle_lit",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "A table with some small things on it, and a candle that has gone out."
+        }
+       ]
+      },
+      {
+       "id": "r4",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "shadows_done",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "A ticket and a padlock, lying there with no shadow, like stickers on a photograph."
+        }
+       ]
+      },
+      {
+       "id": "r5",
+       "when": [],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "shadows"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "onEnter": [
+    {
+     "id": "e1",
+     "when": [
+      {
+       "type": "flagEquals",
+       "flag": "candle_lit",
+       "value": true
+      },
+      {
+       "type": "flagEquals",
+       "flag": "box_done",
+       "value": true
+      },
+      {
+       "type": "flagEquals",
+       "flag": "seen_near",
+       "value": false
+      }
+     ],
+     "then": [
+      {
+       "type": "setFlag",
+       "flag": "seen_near",
+       "value": true
+      },
+      {
+       "type": "playSound",
+       "src": "assets/audio/dread.mp3",
+       "volume": 0.7
+      },
+      {
+       "type": "showDialogue",
+       "text": "He has moved."
+      }
+     ]
+    },
+    {
+     "id": "e2",
+     "when": [
+      {
+       "type": "flagEquals",
+       "flag": "candle_lit",
+       "value": true
+      },
+      {
+       "type": "flagEquals",
+       "flag": "seats_done",
+       "value": true
+      },
+      {
+       "type": "flagEquals",
+       "flag": "seen_far",
+       "value": false
+      }
+     ],
+     "then": [
+      {
+       "type": "setFlag",
+       "flag": "seen_far",
+       "value": true
+      },
+      {
+       "type": "playSound",
+       "src": "assets/audio/dread.mp3",
+       "volume": 0.45
+      },
+      {
+       "type": "showDialogue",
+       "text": "There was nobody behind that glass before."
+      }
+     ]
+    },
+    {
+     "id": "e3",
+     "when": [
+      {
+       "type": "flagEquals",
+       "flag": "seats_done",
+       "value": true
+      },
+      {
+       "type": "flagEquals",
+       "flag": "box_done",
+       "value": true
+      },
+      {
+       "type": "flagEquals",
+       "flag": "shadows_done",
+       "value": true
+      },
+      {
+       "type": "flagEquals",
+       "flag": "session_done",
+       "value": false
+      },
+      {
+       "type": "flagEquals",
+       "flag": "told",
+       "value": false
+      }
+     ],
+     "then": [
+      {
+       "type": "setFlag",
+       "flag": "told",
+       "value": true
+      },
+      {
+       "type": "showDialogue",
+       "text": "The tape is almost finished. The clock in the dining room is ticking, though it has no power. It is time to bring her back."
+      }
+     ]
+    }
+   ],
+   "lighting": {
+    "vignette": 0.35,
+    "warmth": 0.05,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "kitchen",
+   "name": "Kitchen",
+   "kind": "room",
+   "nav": {
+    "left": "dining"
+   },
+   "layers": [
+    {
+     "id": "room",
+     "name": "Kitchen",
+     "depth": "background",
+     "src": "assets/images/kitchen-full.webp",
+     "parallax": 7,
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "took_matches",
+         "value": true
+        }
+       ],
+       "src": "assets/images/kitchen-taken.webp"
+      }
+     ]
+    },
+    {
+     "id": "near",
+     "name": "Door frame",
+     "depth": "foreground",
+     "src": "assets/images/near-right.webp",
+     "parallax": 34,
+     "states": []
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "matches",
+     "label": "Matchbox",
+     "polygon": [
+      {
+       "x": 48.93,
+       "y": 63.08
+      },
+      {
+       "x": 54.79,
+       "y": 63.08
+      },
+      {
+       "x": 54.79,
+       "y": 70.46
+      },
+      {
+       "x": 48.93,
+       "y": 70.46
+      }
+     ],
+     "cursor": "grab",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "took_matches",
+       "value": false
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "giveItem",
+         "itemId": "matches"
+        },
+        {
+         "type": "setFlag",
+         "flag": "took_matches",
+         "value": true
+        },
+        {
+         "type": "showDialogue",
+         "text": "A matchbox, nearly full. It rattles in your hand as if this were real."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "list",
+     "label": "List on the wall",
+     "polygon": [
+      {
+       "x": 25.88,
+       "y": 34.71
+      },
+      {
+       "x": 32.03,
+       "y": 34.71
+      },
+      {
+       "x": 32.03,
+       "y": 48.35
+      },
+      {
+       "x": 25.88,
+       "y": 48.35
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "dinner-list"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "heights",
+     "label": "Marks on the door frame",
+     "polygon": [
+      {
+       "x": 20.46,
+       "y": 26.04
+      },
+      {
+       "x": 24.98,
+       "y": 26.04
+      },
+      {
+       "x": 24.98,
+       "y": 88.78
+      },
+      {
+       "x": 20.46,
+       "y": 88.78
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "height-marks"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "window",
+     "label": "Kitchen window",
+     "polygon": [
+      {
+       "x": 42.3,
+       "y": 22.18
+      },
+      {
+       "x": 62.05,
+       "y": 22.18
+      },
+      {
+       "x": 62.05,
+       "y": 50.56
+      },
+      {
+       "x": 42.3,
+       "y": 50.56
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "It looks out on the back yard. For a moment she will not look at it."
+        },
+        {
+         "type": "showDialogue",
+         "text": "Can we go somewhere else?",
+         "speaker": "Tara"
+        },
+        {
+         "type": "addClue",
+         "clueId": "kitchen-window"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tins",
+     "label": "Tins",
+     "polygon": [
+      {
+       "x": 64.85,
+       "y": 29.57
+      },
+      {
+       "x": 84.65,
+       "y": 29.57
+      },
+      {
+       "x": 84.65,
+       "y": 34.65
+      },
+      {
+       "x": 64.85,
+       "y": 34.65
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Rice, dal, sugar, tea, salt. Every label in the same careful hand, her mother's."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "stove",
+     "label": "Stove",
+     "polygon": [
+      {
+       "x": 35.83,
+       "y": 61.88
+      },
+      {
+       "x": 47.21,
+       "y": 61.88
+      },
+      {
+       "x": 47.21,
+       "y": 69.45
+      },
+      {
+       "x": 35.83,
+       "y": 69.45
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Still warm. There is ash on the slab beside it, and it is paper ash, not wood."
+        },
+        {
+         "type": "addClue",
+         "clueId": "ash"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "onEnter": [
+    {
+     "id": "e1",
+     "when": [
+      {
+       "type": "flagEquals",
+       "flag": "seats_done",
+       "value": true
+      },
+      {
+       "type": "flagEquals",
+       "flag": "box_done",
+       "value": true
+      },
+      {
+       "type": "flagEquals",
+       "flag": "shadows_done",
+       "value": true
+      },
+      {
+       "type": "flagEquals",
+       "flag": "session_done",
+       "value": false
+      },
+      {
+       "type": "flagEquals",
+       "flag": "told",
+       "value": false
+      }
+     ],
+     "then": [
+      {
+       "type": "setFlag",
+       "flag": "told",
+       "value": true
+      },
+      {
+       "type": "showDialogue",
+       "text": "The tape is almost finished. The clock in the dining room is ticking, though it has no power. It is time to bring her back."
+      }
+     ]
+    }
+   ],
+   "lighting": {
+    "vignette": 0.35,
+    "warmth": 0.05,
+    "dust": 0.25
+   }
+  }
+ ],
+ "journal": {
+  "people": [
+   {
+    "id": "tara",
+    "name": "Tara",
+    "role": "Your patient",
+    "about": "Thirty-one now, nineteen then. She tells the story in exactly the same words every time."
+   },
+   {
+    "id": "vikram",
+    "name": "Vikram",
+    "role": "Her brother",
+    "about": "Twenty-four when he vanished. Left-handed, tall, and by all accounts a thief."
+   },
+   {
+    "id": "raghav",
+    "name": "Raghav",
+    "role": "Her father",
+    "about": "He looked after the savings of half the town."
+   },
+   {
+    "id": "meera",
+    "name": "Meera",
+    "role": "Her mother",
+    "about": "She labels everything, and eats last."
+   },
+   {
+    "id": "guest",
+    "name": "The fifth guest",
+    "role": "Unknown",
+    "about": "He eats with a spoon. Somebody has taken him out of her memory.",
+    "known": false
+   }
+  ],
+  "clues": [
+   {
+    "id": "official",
+    "title": "The official story",
+    "text": "Four people had dinner. The power failed at nine. Vikram broke open the cash box and ran for the 9.40 bus."
+   },
+   {
+    "id": "postcards",
+    "title": "Twelve postcards",
+    "text": "One every July, signed Vikram. Each calls her \"little sparrow\"."
+   },
+   {
+    "id": "family",
+    "title": "The photograph",
+    "text": "Four people. Tara says that is everybody.",
+    "personId": "tara"
+   },
+   {
+    "id": "nine",
+    "title": "The clock",
+    "text": "An electric clock, stopped at nine."
+   },
+   {
+    "id": "window",
+    "title": "The barred window",
+    "text": "Nobody could have left through it."
+   },
+   {
+    "id": "fifth-chair",
+    "title": "A shadow with no chair",
+    "text": "By lamplight there are two chairs' shadows behind the table, and one chair."
+   },
+   {
+    "id": "open-lid",
+    "title": "The box and its shadow",
+    "text": "The cash box is shut. Its shadow is open."
+   },
+   {
+    "id": "bag",
+    "title": "A leather bag",
+    "text": "Somebody kept it close all through dinner. Tara does not know whose it is.",
+    "personId": "guest"
+   },
+   {
+    "id": "list",
+    "title": "Who eats what",
+    "text": "Raghav: rotis, no rice. Vikram: tumbler on the left. Tara: empty little bowl. Meera: a clean plate. And a spoon \"for him\".",
+    "personId": "meera"
+   },
+   {
+    "id": "heights",
+    "title": "The door frame",
+    "text": "Vikram was born in 1974 and Tara in 1979. She was always much the shorter."
+   },
+   {
+    "id": "fifth-guest",
+    "title": "Five for dinner",
+    "text": "A man who eats with a spoon sat at the table. He has been taken out of her memory.",
+    "personId": "guest"
+   },
+   {
+    "id": "empty-box",
+    "title": "Broken before nine",
+    "text": "The lock was bent by somebody who already had the box open.",
+    "personId": "raghav"
+   },
+   {
+    "id": "ledger",
+    "title": "Six dead depositors",
+    "text": "Names from Raghav's ledger, marked deceased. One of them was seen on Sunday.",
+    "personId": "raghav"
+   },
+   {
+    "id": "fuse",
+    "title": "The pulled fuse",
+    "text": "The storm did not cut the power. Somebody pulled the fuse."
+   },
+   {
+    "id": "stool",
+    "title": "The stool",
+    "text": "Whoever pulled the fuse needed something to stand on."
+   },
+   {
+    "id": "coat",
+    "title": "A shadow with no coat",
+    "text": "A long hooded raincoat has been taken out of the hall.",
+    "personId": "vikram"
+   },
+   {
+    "id": "no-shadow",
+    "title": "Two things with no shadow",
+    "text": "The bus ticket and the broken padlock were never there."
+   },
+   {
+    "id": "raincoat-man",
+    "title": "The one in the raincoat",
+    "text": "He stands outside the front door. Each time you look he is nearer."
+   },
+   {
+    "id": "kitchen-window",
+    "title": "The kitchen window",
+    "text": "Tara does not want to look at it.",
+    "personId": "tara"
+   },
+   {
+    "id": "ash",
+    "title": "Paper ash",
+    "text": "Somebody burnt papers on the stove that night."
+   }
+  ]
+ },
+ "map": {
+  "title": "The house, as she remembers it",
+  "travel": true,
+  "rooms": [
+   {
+    "id": "m-hall",
+    "name": "Front hall",
+    "polygon": [
+     {
+      "x": 10,
+      "y": 30.0
+     },
+     {
+      "x": 36,
+      "y": 30.0
+     },
+     {
+      "x": 36,
+      "y": 70.0
+     },
+     {
+      "x": 10,
+      "y": 70.0
+     }
+    ],
+    "viewIds": [
+     "hall"
+    ]
+   },
+   {
+    "id": "m-dining",
+    "name": "Dining room",
+    "polygon": [
+     {
+      "x": 36,
+      "y": 30.0
+     },
+     {
+      "x": 64,
+      "y": 30.0
+     },
+     {
+      "x": 64,
+      "y": 70.0
+     },
+     {
+      "x": 36,
+      "y": 70.0
+     }
+    ],
+    "viewIds": [
+     "dining"
+    ]
+   },
+   {
+    "id": "m-kitchen",
+    "name": "Kitchen",
+    "polygon": [
+     {
+      "x": 64,
+      "y": 30.0
+     },
+     {
+      "x": 90,
+      "y": 30.0
+     },
+     {
+      "x": 90,
+      "y": 70.0
+     },
+     {
+      "x": 64,
+      "y": 70.0
+     }
+    ],
+    "viewIds": [
+     "kitchen"
+    ]
+   }
+  ]
+ },
+ "hints": [
+  {
+   "id": "h-read-file",
+   "requiredFlagNotSet": "read_file",
+   "when": [],
+   "nudgeText": "You should know her story before you hear it.",
+   "explicitSolutionText": "Click the case file on the left of your desk."
+  },
+  {
+   "id": "h-has-tape",
+   "requiredFlagNotSet": "has_tape",
+   "when": [],
+   "nudgeText": "You record every session, and there is a blank tape within reach.",
+   "explicitSolutionText": "Click the small cassette on the right of your desk."
+  },
+  {
+   "id": "h-tape-in",
+   "requiredFlagNotSet": "tape_in",
+   "when": [],
+   "nudgeText": "The tape is no use in your hand.",
+   "explicitSolutionText": "Click the cassette in your things to hold it, then click the tape deck."
+  },
+  {
+   "id": "h-took-matches",
+   "requiredFlagNotSet": "took_matches",
+   "when": [],
+   "nudgeText": "You cannot study shadows in the dark. Somebody in this house cooks.",
+   "explicitSolutionText": "Go right from the dining room to the kitchen, and take the small red matchbox from the slab."
+  },
+  {
+   "id": "h-lamp-lit",
+   "requiredFlagNotSet": "lamp_lit",
+   "when": [],
+   "nudgeText": "There is a lamp on the dinner table.",
+   "explicitSolutionText": "Hold the matchbox, then click the lamp on the dining table."
+  },
+  {
+   "id": "h-read-list",
+   "requiredFlagNotSet": "read_list",
+   "when": [],
+   "nudgeText": "Before you seat anyone, find out what they like to eat.",
+   "explicitSolutionText": "Read the list on the kitchen wall, to the right of the door."
+  },
+  {
+   "id": "h-seats-done",
+   "requiredFlagNotSet": "seats_done",
+   "when": [],
+   "nudgeText": "Every plate is different. Look for a spoon, a tumbler on the wrong side, a missing bowl.",
+   "explicitSolutionText": "Click the dinner table. Top left is Vikram, top right is somebody else, far left is Raghav, far right is Meera, and the bottom plate is Tara."
+  },
+  {
+   "id": "h-read-heights",
+   "requiredFlagNotSet": "read_heights",
+   "when": [],
+   "nudgeText": "The cash box wants two years. The family cut them into the house.",
+   "explicitSolutionText": "In the kitchen, click the marks on the right side of the door frame."
+  },
+  {
+   "id": "h-box-done",
+   "requiredFlagNotSet": "box_done",
+   "when": [],
+   "nudgeText": "The box is on the cabinet, and it needs better light. The lamp can be moved.",
+   "explicitSolutionText": "Click the right end of the table to move the lamp there. Then click the cash box and enter 7479, for 1974 and 1979."
+  },
+  {
+   "id": "h-candle-lit",
+   "requiredFlagNotSet": "candle_lit",
+   "when": [],
+   "nudgeText": "There is another table, and another flame waiting to be lit.",
+   "explicitSolutionText": "Go to the front hall, hold the matchbox and click the hall table."
+  },
+  {
+   "id": "h-shadows-done",
+   "requiredFlagNotSet": "shadows_done",
+   "when": [],
+   "nudgeText": "Everything near a candle should throw a shadow away from it.",
+   "explicitSolutionText": "On the hall table, click the bus ticket at the lower right and the open padlock at the upper left."
+  },
+  {
+   "id": "h-session-done",
+   "requiredFlagNotSet": "session_done",
+   "when": [],
+   "nudgeText": "The tape is running out. Something in the dining room has started again.",
+   "explicitSolutionText": "In the dining room, click the wall clock."
+  },
+  {
+   "id": "h-board-done",
+   "requiredFlagNotSet": "board_done",
+   "when": [],
+   "nudgeText": "Go through the tape while it is fresh.",
+   "explicitSolutionText": "In the clinic, click the tape deck. (If you went back into the house, the dining room clock brings you out.) The bus ticket and the padlock were put in. The fifth chair and the raincoat were taken out."
+  }
+ ],
+ "victory": {
+  "title": "End of tape one",
+  "text": "You label the cassette and lock it away.\n\nIn the morning there is a postcard under the clinic door, with no stamp on it. \"Do not look for me, little sparrow.\" It is not addressed to Tara. It is addressed to you.\n\nSession two is on Thursday.",
+  "toBeContinued": true
+ }
+}
