@@ -3,14 +3,14 @@
  "id": "count-me-down",
  "title": "Count Me Down",
  "subtitle": "She remembers the night perfectly. That is the problem.",
- "description": "Twelve years ago, in a house with no lights, Tara's brother vanished. You are the hypnotist who counts her down, one number at a time, into her memory of that night. Everything is just as she left it, except that the shadows do not agree with the furniture.",
+ "description": "Twelve years ago, in a house with no lights, Tara's brother vanished. You are the hypnotist who counts her down, one number at a time, into her memory of that night. Then you go back an hour later, and things have moved. Everything is just as she left it, except that the shadows do not agree with the furniture.",
  "author": "Ren",
- "difficulty": "medium",
- "estimatedMinutes": 25,
+ "difficulty": "hard",
+ "estimatedMinutes": 45,
  "cover": "assets/images/cover.webp",
  "startView": "clinic",
  "intro": "Your clinic, a wet evening in July 2010.\n\nTara wants to remember one night properly. Somebody else is paying for it, and would rather you did not ask who.\n\nYou will count her down from ten. Every number is a place. Every place has one light. Look at what it shows you, and then look at the shadows.",
- "contentNote": "A slow, eerie mystery about a missing brother, family secrets and a memory that has been tampered with. A hooded figure appears once, standing still. No gore and no sudden scares.",
+ "contentNote": "A slow, eerie mystery about a missing brother. It deals with a death in the family, grief, and a doctor who misuses his patients' trust. A hooded figure and unexplained shadows appear, standing still. No gore, no flashing and no sudden scares.",
  "audio": {
   "music": {
    "src": "assets/audio/music.mp3",
@@ -57,6 +57,20 @@
    "description": "\"PLAY THIS IF I AM LATE.\"",
    "lore": "He was twelve years late when she found it.",
    "icon": "assets/images/items/mixtape.svg"
+  },
+  {
+   "id": "cassette-two",
+   "name": "Second cassette",
+   "description": "\"Tara, session two.\" And, very small: \"be careful\".",
+   "lore": "You have never written that on a label before.",
+   "icon": "assets/images/items/cassette.svg"
+  },
+  {
+   "id": "raincoat",
+   "name": "Raincoat",
+   "description": "Vikram's. Far too long.",
+   "lore": "From the back, in the rain, you could be anybody.",
+   "icon": "assets/images/items/raincoat.svg"
   }
  ],
  "combinations": [],
@@ -402,8 +416,8 @@
    ],
    "pages": [
     {
-     "heading": "To T, in green ink",
-     "body": "\"Little sparrow,\n\nI have seen Appa's book. The people in it are dead and somebody is still taking their money. It is not only Appa.\n\nI am telling them all at dinner. If it goes badly, we take the early bus. Pack nothing. I have your jumper.\n\nV.\""
+     "heading": "In green ink",
+     "body": "\"Torch,\n\nI have seen Appa's book. The people in it are dead, and somebody is still taking their money. It is not only Appa.\n\nI am telling them all at dinner. If it goes badly, we take the early bus. Pack nothing. I have your jumper.\n\nV.\""
     }
    ]
   },
@@ -724,7 +738,17 @@
      "text": "Two things put in. Two things taken out. Tara did not forget that night. Somebody edited it."
     },
     {
-     "type": "winGame"
+     "type": "showDialogue",
+     "text": "You label the cassette and lock it away."
+    },
+    {
+     "type": "setFlag",
+     "flag": "tape2",
+     "value": true
+    },
+    {
+     "type": "startChapter",
+     "chapterId": "tape-two"
     }
    ],
    "pieces": [
@@ -795,6 +819,652 @@
      ]
     }
    ]
+  },
+  {
+   "id": "card13",
+   "type": "note",
+   "title": "The thirteenth card",
+   "style": "parchment",
+   "onSolve": [],
+   "pages": [
+    {
+     "heading": "Pushed under the clinic door",
+     "body": "A picture of a hill station in the rain. No stamp.\n\n\"Let her be, Doctor. She was happy, not knowing. Do not look for me, little sparrow.\""
+    },
+    {
+     "heading": "Look again",
+     "body": "The first half is written to you. The second half is written to her, out of habit.\n\nWhoever writes these has written that line so often that the pen does it alone."
+    }
+   ]
+  },
+  {
+   "id": "case-two",
+   "type": "note",
+   "title": "Case file: your notes",
+   "style": "typewriter",
+   "onSolve": [],
+   "pages": [
+    {
+     "heading": "After tape one",
+     "body": "Vikram did not steal the money. The lock was broken by somebody who had the box open.\n\nThere was no 9.40 bus.\n\nSo whom did they all see, walking off into the rain in his coat?"
+    },
+    {
+     "heading": "To find out",
+     "body": "1. Who is the fifth guest?\n\n2. What happened between nine o'clock and half past?\n\n3. She was nineteen, and in the house. What did she do?"
+    }
+   ]
+  },
+  {
+   "id": "sketch",
+   "type": "note",
+   "title": "Drawn that week",
+   "style": "parchment",
+   "onSolve": [],
+   "pages": [
+    {
+     "heading": "Dinner, Sunday",
+     "body": "Five people at a table, in soft pencil. Four of them have faces.\n\nThe fifth has a beautifully drawn coat, and a bag, and no face. His hands have been scribbled over, hard enough to tear the paper.",
+     "image": "assets/images/sketch.webp"
+    }
+   ]
+  },
+  {
+   "id": "diary-lock",
+   "type": "keypad",
+   "mode": "alphanumeric",
+   "finish": "brass",
+   "solution": "TORCH",
+   "title": "Tara's diary",
+   "prompt": "Five letters. \"It is what he called me. Only him. Amma calls me something else.\"",
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "diary_done",
+     "value": true
+    },
+    {
+     "type": "playSound",
+     "src": "assets/audio/key.mp3",
+     "volume": 0.6
+    },
+    {
+     "type": "openPuzzle",
+     "puzzleId": "diary-note"
+    },
+    {
+     "type": "addClue",
+     "clueId": "diary"
+    }
+   ]
+  },
+  {
+   "id": "diary-note",
+   "type": "note",
+   "title": "Tara's diary",
+   "style": "parchment",
+   "onSolve": [],
+   "pages": [
+    {
+     "heading": "Sunday",
+     "body": "V. says we are leaving, and that I must not be frightened. The Doctor came again to help me sleep. He counts down from ten. I like it. I never remember the end."
+    },
+    {
+     "heading": "Tuesday",
+     "body": "V. says: at nine o'clock exactly, stand on the kitchen stool and pull out the middle fuse. He needs ten minutes of dark to carry the case down.\n\nI can do that. I am good in the dark."
+    },
+    {
+     "heading": "Wednesday, in different ink",
+     "body": "If I remember, they will find him.\n\nIf I remember, they will find him.\n\nIf I remember, they will find him.\n\n(It is her writing. It is somebody else's sentence.)"
+    }
+   ]
+  },
+  {
+   "id": "matchbox",
+   "type": "note",
+   "title": "The matchbox",
+   "style": "parchment",
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "read_matchbox",
+     "value": true
+    }
+   ],
+   "pages": [
+    {
+     "heading": "Inside the lid, in green ink",
+     "body": "\"TORCH.\n\nLights off at nine.\n\nV.\""
+    }
+   ]
+  },
+  {
+   "id": "coat-note",
+   "type": "note",
+   "title": "The raincoat",
+   "style": "parchment",
+   "onSolve": [],
+   "pages": [
+    {
+     "heading": "Vikram's coat",
+     "body": "Wet through. A man's coat, cut long, for somebody very tall.\n\nThe hem is thick with mud all the way round, as if it had been dragged. The cuffs have been folded back, twice.\n\nIt is buttoned to the neck, every button in the right hole, and the bow at the collar is tied the way you tie it on somebody else."
+    }
+   ]
+  },
+  {
+   "id": "ash-note",
+   "type": "note",
+   "title": "Half-burnt paper",
+   "style": "parchment",
+   "onSolve": [],
+   "pages": [
+    {
+     "heading": "What is left of a ledger",
+     "body": "\"...deceased, certified by Dr. A...\n\n...deceased, certified by Dr. A...\n\n...deceased, certified by Dr...\"\n\nSix names. One of them sold you your newspaper this morning."
+    }
+   ]
+  },
+  {
+   "id": "bag",
+   "type": "clutter",
+   "title": "What is in the bag",
+   "image": "assets/images/bagtop-x.webp",
+   "prompt": "Something added. Something taken out. And something used.",
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "bag_done",
+     "value": true
+    },
+    {
+     "type": "addClue",
+     "clueId": "needle"
+    },
+    {
+     "type": "showDialogue",
+     "text": "A stethoscope with no shadow: somebody made sure she would remember him listening for a heartbeat. He never did."
+    },
+    {
+     "type": "showDialogue",
+     "text": "The shadow of a needle, with no needle: somebody made sure she would not remember that."
+    },
+    {
+     "type": "showDialogue",
+     "text": "And three places for bottles, and two bottles."
+    }
+   ],
+   "targets": [
+    {
+     "id": "b-steth",
+     "label": "Never really there",
+     "polygon": [
+      {
+       "x": 51.96,
+       "y": 39.26
+      },
+      {
+       "x": 88.29,
+       "y": 39.26
+      },
+      {
+       "x": 88.29,
+       "y": 61.53
+      },
+      {
+       "x": 51.96,
+       "y": 61.53
+      }
+     ]
+    },
+    {
+     "id": "b-needle",
+     "label": "Taken out of her memory",
+     "polygon": [
+      {
+       "x": 43.5,
+       "y": 66.0
+      },
+      {
+       "x": 72.5,
+       "y": 66.0
+      },
+      {
+       "x": 72.5,
+       "y": 76.0
+      },
+      {
+       "x": 43.5,
+       "y": 76.0
+      }
+     ]
+    },
+    {
+     "id": "b-empty",
+     "label": "A missing bottle",
+     "polygon": [
+      {
+       "x": 20.5,
+       "y": 53.0
+      },
+      {
+       "x": 30.5,
+       "y": 53.0
+      },
+      {
+       "x": 30.5,
+       "y": 64.0
+      },
+      {
+       "x": 20.5,
+       "y": 64.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "timeline",
+   "type": "place",
+   "title": "Between nine and half past",
+   "prompt": "The clock will not move until you tell it what happened.",
+   "notes": [
+    "She pulled the fuse because he asked her to.",
+    "Her mother thought the case was full of her husband's money.",
+    "Glass broke on the stairs before anybody went out into the rain.",
+    "From the road, a coat is only a coat."
+   ],
+   "wrongText": "The hands twitch, and fall back to nine.",
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "timeline_done",
+     "value": true
+    },
+    {
+     "type": "addClue",
+     "clueId": "order"
+    },
+    {
+     "type": "playSound",
+     "src": "assets/audio/creak.mp3",
+     "volume": 0.4
+    },
+    {
+     "type": "showDialogue",
+     "text": "The hands begin to move. Five past. Ten past. Twenty past nine."
+    },
+    {
+     "type": "showDialogue",
+     "text": "Amma did up the buttons. She said: walk to the bus stop, and come back the other way, and do not turn round.",
+     "speaker": "Tara"
+    },
+    {
+     "type": "showDialogue",
+     "text": "Her mother thought he was dead. She thought that she had done it."
+    }
+   ],
+   "pieces": [
+    {
+     "id": "e-road",
+     "label": "Raghav sees \"Vikram\" leave"
+    },
+    {
+     "id": "e-grab",
+     "label": "Meera grabs the case"
+    },
+    {
+     "id": "e-coat",
+     "label": "Tara is buttoned into the coat"
+    },
+    {
+     "id": "e-fuse",
+     "label": "Tara pulls the fuse"
+    },
+    {
+     "id": "e-bag",
+     "label": "The guest opens his bag"
+    },
+    {
+     "id": "e-fall",
+     "label": "Vikram falls"
+    },
+    {
+     "id": "e-bus",
+     "label": "Vikram catches the bus"
+    }
+   ],
+   "places": [
+    {
+     "id": "o1",
+     "label": "First",
+     "x": 20,
+     "y": 28,
+     "answer": "e-fuse"
+    },
+    {
+     "id": "o2",
+     "label": "Second",
+     "x": 50,
+     "y": 28,
+     "answer": "e-grab"
+    },
+    {
+     "id": "o3",
+     "label": "Third",
+     "x": 80,
+     "y": 28,
+     "answer": "e-fall"
+    },
+    {
+     "id": "o4",
+     "label": "Fourth",
+     "x": 20,
+     "y": 70,
+     "answer": "e-bag"
+    },
+    {
+     "id": "o5",
+     "label": "Fifth",
+     "x": 50,
+     "y": 70,
+     "answer": "e-coat"
+    },
+    {
+     "id": "o6",
+     "label": "Last",
+     "x": 80,
+     "y": 70,
+     "answer": "e-road"
+    }
+   ]
+  },
+  {
+   "id": "tin-box",
+   "type": "note",
+   "title": "A biscuit tin, just under the earth",
+   "style": "typewriter",
+   "onSolve": [],
+   "pages": [
+    {
+     "heading": "Wrapped in a shirt",
+     "body": "A ledger, whole. Vikram must have buried it that afternoon, where he knew only one person would think to dig.\n\nSix death certificates are folded inside. Six different names. One signature:\n\n\"Dr. Anant.\""
+    },
+    {
+     "heading": "Underneath",
+     "body": "A pair of round spectacles, folded.\n\nYou do not need to dig any deeper. Neither does she."
+    }
+   ]
+  },
+  {
+   "id": "false-door",
+   "type": "dial",
+   "title": "The door that is too clean",
+   "prompt": "It has no keyhole. It wants to hear the story, the way he told it to her. Dinner for how many? Which bus? And who took the money?",
+   "rings": [
+    [
+     "5",
+     "3",
+     "4",
+     "6"
+    ],
+    [
+     "8.40",
+     "9.00",
+     "10.15",
+     "9.40"
+    ],
+    [
+     "Raghav",
+     "nobody",
+     "Vikram",
+     "Meera"
+    ]
+   ],
+   "solution": [
+    "4",
+    "9.40",
+    "Vikram"
+   ],
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "secret_open",
+     "value": true
+    },
+    {
+     "type": "playSound",
+     "src": "assets/audio/key.mp3",
+     "volume": 0.6
+    },
+    {
+     "type": "showDialogue",
+     "text": "Four people. The 9.40 bus. Vikram took it. Every word is a lie, and the door likes every one of them."
+    },
+    {
+     "type": "showDialogue",
+     "text": "Two.",
+     "speaker": "You"
+    },
+    {
+     "type": "playSound",
+     "src": "assets/audio/creak.mp3",
+     "volume": 0.5
+    },
+    {
+     "type": "navigateToView",
+     "viewId": "secret"
+    }
+   ]
+  },
+  {
+   "id": "real-thing",
+   "type": "clutter",
+   "title": "The room that is not there",
+   "image": "assets/images/secret-x.webp",
+   "prompt": "Nothing in here throws a shadow, except one thing. One thing is real.",
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "has_confession",
+     "value": true
+    },
+    {
+     "type": "openPuzzle",
+     "puzzleId": "confession"
+    }
+   ],
+   "targets": [
+    {
+     "id": "r-note",
+     "label": "The only real thing",
+     "polygon": [
+      {
+       "x": 49.78,
+       "y": 58.11
+      },
+      {
+       "x": 57.24,
+       "y": 58.11
+      },
+      {
+       "x": 57.24,
+       "y": 74.73
+      },
+      {
+       "x": 49.78,
+       "y": 74.73
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "confession",
+   "type": "note",
+   "title": "A letter",
+   "style": "typewriter",
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "false_done",
+     "value": true
+    },
+    {
+     "type": "addClue",
+     "clueId": "confession"
+    },
+    {
+     "type": "playSound",
+     "src": "assets/audio/rewind.mp3",
+     "volume": 0.7
+    },
+    {
+     "type": "showDialogue",
+     "text": "The tape runs backwards. The door is gone. You are still in the house, and it is still that night."
+    },
+    {
+     "type": "showDialogue",
+     "text": "One number left, Tara.",
+     "speaker": "You"
+    },
+    {
+     "type": "showDialogue",
+     "text": "I know where it is.",
+     "speaker": "Tara"
+    },
+    {
+     "type": "navigateToView",
+     "viewId": "stairs"
+    }
+   ],
+   "pages": [
+    {
+     "heading": "In the writing from the postcards",
+     "body": "\"I pulled the case out of his hand, and he fell. I killed my son.\n\nI put his coat on my daughter and sent her out so that people would see him go. I have written to her every July, so that she would have a brother.\n\nI pay for the doctor who asks her questions, because I cannot say this out loud. Let her find it.\n\nMeera.\""
+    },
+    {
+     "heading": "CASE CLOSED",
+     "body": "Meera is arrested on a Friday. She thanks the policeman. She does not ask for a lawyer.\n\nTara stops coming to see you.\n\nCOUNT ME DOWN\n\nThank you for playing."
+    },
+    {
+     "heading": "July, the next year",
+     "body": "You are locking up the clinic when you remember something.\n\nShe believes that she killed him. But she never went near him afterwards. Somebody else knelt down, and told her.\n\nAnd she has never once wondered why the doctor needed his bag."
+    }
+   ]
+  },
+  {
+   "id": "truth",
+   "type": "place",
+   "title": "One",
+   "prompt": "Say it, so that it stays said.",
+   "notes": [
+    "A coat is only a coat. Look at the hem.",
+    "The hands that tied the bow have turmeric on them.",
+    "He had an umbrella, and he stood on the road, and he believed it for twelve years.",
+    "Only one person in that kitchen knew that Vikram was alive. Two, if you count the window."
+   ],
+   "wrongText": "No. That is another version. There have been enough of those.",
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "truth_done",
+     "value": true
+    },
+    {
+     "type": "addClue",
+     "clueId": "truth"
+    },
+    {
+     "type": "consumeItem",
+     "itemId": "raincoat"
+    },
+    {
+     "type": "showDialogue",
+     "text": "I walked away.",
+     "speaker": "Tara"
+    },
+    {
+     "type": "showDialogue",
+     "text": "You were nineteen, and somebody had already decided that you would not remember. Listen to my voice. This time, you keep all of it.",
+     "speaker": "You"
+    },
+    {
+     "type": "showDialogue",
+     "text": "One. Two. Three. You are waking up, and you are wide awake.",
+     "speaker": "You"
+    },
+    {
+     "type": "playSound",
+     "src": "assets/audio/rewind.mp3",
+     "volume": 0.5
+    },
+    {
+     "type": "navigateToView",
+     "viewId": "clinic"
+    }
+   ],
+   "pieces": [
+    {
+     "id": "w-tara",
+     "label": "Tara"
+    },
+    {
+     "id": "w-meera",
+     "label": "Meera"
+    },
+    {
+     "id": "w-raghav",
+     "label": "Raghav"
+    },
+    {
+     "id": "w-anant",
+     "label": "Dr. Anant"
+    },
+    {
+     "id": "w-tree",
+     "label": "Under the smallest tree"
+    },
+    {
+     "id": "w-bus",
+     "label": "On the 9.40 bus"
+    }
+   ],
+   "places": [
+    {
+     "id": "u1",
+     "label": "Wore the coat",
+     "x": 20,
+     "y": 27,
+     "answer": "w-tara"
+    },
+    {
+     "id": "u2",
+     "label": "Buttoned it",
+     "x": 50,
+     "y": 27,
+     "answer": "w-meera"
+    },
+    {
+     "id": "u3",
+     "label": "Watched from the road",
+     "x": 80,
+     "y": 27,
+     "answer": "w-raghav"
+    },
+    {
+     "id": "u4",
+     "label": "Killed Vikram",
+     "x": 32,
+     "y": 70,
+     "answer": "w-anant"
+    },
+    {
+     "id": "u5",
+     "label": "Where Vikram is",
+     "x": 68,
+     "y": 70,
+     "answer": "w-tree"
+    }
+   ]
   }
  ],
  "views": [
@@ -811,6 +1481,16 @@
      "src": "assets/images/clinic-high.webp",
      "parallax": 9,
      "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "tape2",
+         "value": true
+        }
+       ],
+       "src": "assets/images/clinic-card.webp"
+      },
       {
        "when": [
         {
@@ -926,7 +1606,13 @@
      ],
      "cursor": "gear",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -979,7 +1665,13 @@
      ],
      "cursor": "inspect",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -1041,7 +1733,13 @@
      ],
      "cursor": "grab",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -1140,7 +1838,13 @@
      ],
      "cursor": "gear",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -1209,7 +1913,13 @@
      ],
      "cursor": "inspect",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -1246,7 +1956,13 @@
      ],
      "cursor": "inspect",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -1307,7 +2023,13 @@
      ],
      "cursor": "gear",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -1465,6 +2187,548 @@
        ]
       }
      ]
+    },
+    {
+     "id": "card13",
+     "label": "A thirteenth card",
+     "polygon": [
+      {
+       "x": 67.01,
+       "y": 85.07
+      },
+      {
+       "x": 80.53,
+       "y": 85.07
+      },
+      {
+       "x": 80.53,
+       "y": 92.68
+      },
+      {
+       "x": 67.01,
+       "y": 92.68
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "read_card13",
+         "value": true
+        },
+        {
+         "type": "openPuzzle",
+         "puzzleId": "card13"
+        },
+        {
+         "type": "addClue",
+         "clueId": "card13"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "file2",
+     "label": "Case file",
+     "polygon": [
+      {
+       "x": 21.66,
+       "y": 79.93
+      },
+      {
+       "x": 36.47,
+       "y": 79.93
+      },
+      {
+       "x": 36.47,
+       "y": 98.99
+      },
+      {
+       "x": 21.66,
+       "y": 98.99
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "truth_done",
+       "value": false
+      },
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "case-two"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "drawers2",
+     "label": "Six drawers",
+     "polygon": [
+      {
+       "x": 0.5,
+       "y": 51.67
+      },
+      {
+       "x": 31.76,
+       "y": 51.67
+      },
+      {
+       "x": 31.76,
+       "y": 90.77
+      },
+      {
+       "x": 0.5,
+       "y": 90.77
+      }
+     ],
+     "cursor": "gear",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "truth_done",
+       "value": false
+      },
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "has_tape2",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Blank tapes, and an envelope that smells of turmeric."
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "has_tape2",
+         "value": true
+        },
+        {
+         "type": "giveItem",
+         "itemId": "cassette-two"
+        },
+        {
+         "type": "playSound",
+         "src": "assets/audio/drawer.mp3",
+         "volume": 0.7
+        },
+        {
+         "type": "showDialogue",
+         "text": "A second tape. You write \"Tara, session two\", and then, underneath, very small: \"be careful\"."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "chair2",
+     "label": "Armchair",
+     "polygon": [
+      {
+       "x": 50.77,
+       "y": 51.05
+      },
+      {
+       "x": 75.74,
+       "y": 51.05
+      },
+      {
+       "x": 75.74,
+       "y": 100
+      },
+      {
+       "x": 50.77,
+       "y": 100
+      }
+     ],
+     "cursor": "talk",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "truth_done",
+       "value": false
+      },
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "I dreamed about the house again. There was mud on the floor of it.",
+         "speaker": "Tara"
+        },
+        {
+         "type": "showDialogue",
+         "text": "She has come in the rain without an umbrella. She does not seem to have noticed."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "deck2",
+     "label": "Cassette recorder",
+     "polygon": [
+      {
+       "x": 60.92,
+       "y": 67.29
+      },
+      {
+       "x": 68.11,
+       "y": 67.29
+      },
+      {
+       "x": 68.11,
+       "y": 82.46
+      },
+      {
+       "x": 60.92,
+       "y": 82.46
+      }
+     ],
+     "cursor": "gear",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "truth_done",
+       "value": false
+      },
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "itemEquipped",
+         "itemId": "cassette-two"
+        },
+        {
+         "type": "flagEquals",
+         "flag": "read_card13",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "consumeItem",
+         "itemId": "cassette-two"
+        },
+        {
+         "type": "setFlag",
+         "flag": "tape2_in",
+         "value": true
+        },
+        {
+         "type": "playSound",
+         "src": "assets/audio/tape.mp3",
+         "volume": 0.8
+        },
+        {
+         "type": "showDialogue",
+         "text": "Listen only to my voice, Tara. We go past ten. We go past five. It is an hour later now, and the rain has stopped.",
+         "speaker": "You"
+        },
+        {
+         "type": "showDialogue",
+         "text": "Four. You are in your own room.",
+         "speaker": "You"
+        },
+        {
+         "type": "showDialogue",
+         "text": "Somebody is sitting on my bed.",
+         "speaker": "Tara"
+        },
+        {
+         "type": "navigateToView",
+         "viewId": "tara"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "itemEquipped",
+         "itemId": "cassette-two"
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "There is a postcard on your desk that was not there last night. Read it first."
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [
+        {
+         "type": "hasItem",
+         "itemId": "cassette-two"
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Choose the new cassette from your things, then use it here."
+        }
+       ]
+      },
+      {
+       "id": "r4",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Empty. Fresh tapes are in the drawers behind it, on the left."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "give",
+     "label": "Tara, waiting to hear",
+     "polygon": [
+      {
+       "x": 50.77,
+       "y": 51.05
+      },
+      {
+       "x": 75.74,
+       "y": 51.05
+      },
+      {
+       "x": 75.74,
+       "y": 100
+      },
+      {
+       "x": 50.77,
+       "y": 100
+      }
+     ],
+     "cursor": "talk",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "truth_done",
+       "value": true
+      },
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "sure_give",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "gave",
+         "value": true
+        },
+        {
+         "type": "showDialogue",
+         "text": "You turn the recorder round to face her, and press play."
+        },
+        {
+         "type": "showDialogue",
+         "text": "She listens to all of it. She does not look away."
+        },
+        {
+         "type": "winGame"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "sure_give",
+         "value": true
+        },
+        {
+         "type": "showDialogue",
+         "text": "Did I say anything useful?",
+         "speaker": "Tara"
+        },
+        {
+         "type": "showDialogue",
+         "text": "You could play it to her. All of it: the window, the hand, the ten seconds she stood there. She would have to live with them. He could be charged with them."
+        },
+        {
+         "type": "showDialogue",
+         "text": "Choose her again if you are sure."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "cut",
+     "label": "The tape, and a pair of scissors",
+     "polygon": [
+      {
+       "x": 60.92,
+       "y": 67.29
+      },
+      {
+       "x": 68.11,
+       "y": 67.29
+      },
+      {
+       "x": 68.11,
+       "y": 82.46
+      },
+      {
+       "x": 60.92,
+       "y": 82.46
+      }
+     ],
+     "cursor": "grab",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "truth_done",
+       "value": true
+      },
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "sure_cut",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "cut",
+         "value": true
+        },
+        {
+         "type": "playSound",
+         "src": "assets/audio/rewind.mp3",
+         "volume": 0.6
+        },
+        {
+         "type": "showDialogue",
+         "text": "Ten seconds is about half a metre of tape. It is very light."
+        },
+        {
+         "type": "showDialogue",
+         "text": "You join the ends. You cannot hear where it was."
+        },
+        {
+         "type": "winGame"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "sure_cut",
+         "value": true
+        },
+        {
+         "type": "showDialogue",
+         "text": "You could cut the ten seconds out. She would sleep. She would never know that she saw his hand move, and walked away."
+        },
+        {
+         "type": "showDialogue",
+         "text": "It would be kind. You think about who else, that night, decided what it would be kind for her to forget."
+        },
+        {
+         "type": "showDialogue",
+         "text": "Choose the tape again if you are sure."
+        }
+       ]
+      }
+     ]
     }
    ],
    "onEnter": [],
@@ -1487,6 +2751,16 @@
      "src": "assets/images/veranda-dark.webp",
      "parallax": 9,
      "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "tape2",
+         "value": true
+        }
+       ],
+       "src": "assets/images/veranda-after.webp"
+      },
       {
        "when": [
         {
@@ -1524,7 +2798,13 @@
      ],
      "cursor": "inspect",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -1614,6 +2894,11 @@
        "type": "flagEquals",
        "flag": "bus",
        "value": true
+      },
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
       }
      ],
      "rules": [
@@ -1668,7 +2953,13 @@
      ],
      "cursor": "navigate",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -1830,7 +3121,13 @@
      ],
      "cursor": "inspect",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -1883,7 +3180,13 @@
      ],
      "cursor": "grab",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -2057,9 +3360,320 @@
        ]
       }
      ]
+    },
+    {
+     "id": "opening",
+     "label": "The open door",
+     "polygon": [
+      {
+       "x": 34,
+       "y": 24.0
+      },
+      {
+       "x": 50,
+       "y": 24.0
+      },
+      {
+       "x": 50,
+       "y": 82.0
+      },
+      {
+       "x": 34,
+       "y": 82.0
+      }
+     ],
+     "cursor": "navigate",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "navigateToView",
+         "viewId": "dining"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "umbrella",
+     "label": "Shadow on the wall",
+     "polygon": [
+      {
+       "x": 66,
+       "y": 9.0
+      },
+      {
+       "x": 100,
+       "y": 9.0
+      },
+      {
+       "x": 100,
+       "y": 58.0
+      },
+      {
+       "x": 66,
+       "y": 58.0
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "The umbrella again, but on the other side now, and out by the road. He has not come any nearer. He is standing still, watching the bus stop."
+        },
+        {
+         "type": "showDialogue",
+         "text": "Appa has an umbrella like that. He told the police he was in the dark, in the house, the whole time.",
+         "speaker": "Tara"
+        },
+        {
+         "type": "addClue",
+         "clueId": "umbrella-moved"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "prints",
+     "label": "Wet footprints",
+     "polygon": [
+      {
+       "x": 41,
+       "y": 83.0
+      },
+      {
+       "x": 49,
+       "y": 83.0
+      },
+      {
+       "x": 49,
+       "y": 96.0
+      },
+      {
+       "x": 41,
+       "y": 96.0
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Bare feet, small ones, going out. None coming back."
+        },
+        {
+         "type": "showDialogue",
+         "text": "Beside them, something has been dragged along the floor. A wet hem."
+        },
+        {
+         "type": "addClue",
+         "clueId": "prints"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "path",
+     "label": "The path round the house",
+     "polygon": [
+      {
+       "x": 0,
+       "y": 8.0
+      },
+      {
+       "x": 24,
+       "y": 8.0
+      },
+      {
+       "x": 24,
+       "y": 94.0
+      },
+      {
+       "x": 0,
+       "y": 94.0
+      }
+     ],
+     "cursor": "navigate",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "itemEquipped",
+         "itemId": "raincoat"
+        },
+        {
+         "type": "flagEquals",
+         "flag": "timeline_done",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "path_open",
+         "value": true
+        },
+        {
+         "type": "showDialogue",
+         "text": "You put it on. The sleeves come down over her hands."
+        },
+        {
+         "type": "showDialogue",
+         "text": "Three. You are walking round the house, in the dark, in your brother's coat.",
+         "speaker": "You"
+        },
+        {
+         "type": "playSound",
+         "src": "assets/audio/dread.mp3",
+         "volume": 0.5
+        },
+        {
+         "type": "navigateToView",
+         "viewId": "yard"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "path_open",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "navigateToView",
+         "viewId": "yard"
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [
+        {
+         "type": "itemEquipped",
+         "itemId": "raincoat"
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "You know what this is now, but not yet when she wore it. The clock in the dining room is waiting for somebody to put that hour in order."
+        }
+       ]
+      },
+      {
+       "id": "r4",
+       "when": [
+        {
+         "type": "hasItem",
+         "itemId": "raincoat"
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Choose the raincoat from your things, then use it here."
+        }
+       ]
+      },
+      {
+       "id": "r5",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "A path, going round to the back of the house. She will not take one step down it."
+        },
+        {
+         "type": "showDialogue",
+         "text": "Not dressed like this.",
+         "speaker": "Tara"
+        }
+       ]
+      }
+     ]
     }
    ],
-   "onEnter": [],
+   "onEnter": [
+    {
+     "id": "n1",
+     "when": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      },
+      {
+       "type": "flagEquals",
+       "flag": "tape2_in",
+       "value": false
+      }
+     ],
+     "then": [
+      {
+       "type": "setFlag",
+       "flag": "tape2_in",
+       "value": true
+      },
+      {
+       "type": "setFlag",
+       "flag": "has_tape2",
+       "value": true
+      },
+      {
+       "type": "showDialogue",
+       "text": "You are already half way down when you notice that you never started the tape."
+      }
+     ]
+    }
+   ],
    "lighting": {
     "vignette": 0.1,
     "warmth": 0,
@@ -2083,6 +3697,16 @@
      "src": "assets/images/dining-off.webp",
      "parallax": 9,
      "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "tape2",
+         "value": true
+        }
+       ],
+       "src": "assets/images/dining-after.webp"
+      },
       {
        "when": [
         {
@@ -2181,7 +3805,13 @@
      ],
      "cursor": "inspect",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -2303,7 +3933,13 @@
      ],
      "cursor": "inspect",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -2398,7 +4034,13 @@
      ],
      "cursor": "gear",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -2491,7 +4133,13 @@
      ],
      "cursor": "inspect",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -2553,7 +4201,13 @@
      ],
      "cursor": "inspect",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -2671,6 +4325,11 @@
        "type": "flagEquals",
        "flag": "lamp_lit",
        "value": false
+      },
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
       }
      ],
      "rules": [
@@ -2768,6 +4427,11 @@
        "type": "flagEquals",
        "flag": "lamp",
        "value": "mid"
+      },
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
       }
      ],
      "rules": [
@@ -2817,6 +4481,11 @@
        "type": "flagEquals",
        "flag": "lamp",
        "value": "right"
+      },
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
       }
      ],
      "rules": [
@@ -2866,6 +4535,11 @@
        "type": "flagEquals",
        "flag": "lamp",
        "value": "left"
+      },
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
       }
      ],
      "rules": [
@@ -2915,6 +4589,11 @@
        "type": "flagEquals",
        "flag": "lamp",
        "value": "right"
+      },
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
       }
      ],
      "rules": [
@@ -2964,6 +4643,11 @@
        "type": "flagEquals",
        "flag": "lamp",
        "value": "left"
+      },
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
       }
      ],
      "rules": [
@@ -3013,6 +4697,11 @@
        "type": "flagEquals",
        "flag": "lamp",
        "value": "mid"
+      },
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
       }
      ],
      "rules": [
@@ -3062,6 +4751,11 @@
        "type": "flagEquals",
        "flag": "lamp",
        "value": "left"
+      },
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
       }
      ],
      "rules": [
@@ -3114,6 +4808,11 @@
        "type": "flagEquals",
        "flag": "lamp",
        "value": "mid"
+      },
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
       }
      ],
      "rules": [
@@ -3166,6 +4865,11 @@
        "type": "flagEquals",
        "flag": "lamp",
        "value": "right"
+      },
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
       }
      ],
      "rules": [
@@ -3189,9 +4893,420 @@
        ]
       }
      ]
+    },
+    {
+     "id": "clock2",
+     "label": "Wall clock",
+     "polygon": [
+      {
+       "x": 30.6,
+       "y": 12.04
+      },
+      {
+       "x": 37.2,
+       "y": 12.04
+      },
+      {
+       "x": 37.2,
+       "y": 23.56
+      },
+      {
+       "x": 30.6,
+       "y": 23.56
+      }
+     ],
+     "cursor": "gear",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "truth_done",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Ten, says the clock. You follow it back up to the clinic."
+        },
+        {
+         "type": "navigateToView",
+         "viewId": "clinic"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "timeline_done",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "The hands have moved to twenty past nine. They stay there, looking pleased."
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "timeline"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "photo2",
+     "label": "Family photograph",
+     "polygon": [
+      {
+       "x": 42.7,
+       "y": 10.24
+      },
+      {
+       "x": 50.9,
+       "y": 10.24
+      },
+      {
+       "x": 50.9,
+       "y": 22.36
+      },
+      {
+       "x": 42.7,
+       "y": 22.36
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Appa, Amma, my brother, and me at the end. That is everybody.",
+         "speaker": "Tara"
+        },
+        {
+         "type": "showDialogue",
+         "text": "In the corner of the picture, very large and out of focus, is the edge of a thumb."
+        },
+        {
+         "type": "showDialogue",
+         "text": "Then who is holding the camera?",
+         "speaker": "You"
+        },
+        {
+         "type": "addClue",
+         "clueId": "thumb"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bag2",
+     "label": "The open bag",
+     "polygon": [
+      {
+       "x": 47.5,
+       "y": 41.0
+      },
+      {
+       "x": 54.5,
+       "y": 41.0
+      },
+      {
+       "x": 54.5,
+       "y": 56.5
+      },
+      {
+       "x": 47.5,
+       "y": 56.5
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "bag_done",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Two bottles, and a place for a third."
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "The bag has moved. It is on the table now, next to the lamp, and it is open."
+        },
+        {
+         "type": "openPuzzle",
+         "puzzleId": "bag"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "chair-back",
+     "label": "The fifth chair",
+     "polygon": [
+      {
+       "x": 53.5,
+       "y": 49.5
+      },
+      {
+       "x": 60,
+       "y": 49.5
+      },
+      {
+       "x": 60,
+       "y": 59.0
+      },
+      {
+       "x": 53.5,
+       "y": 59.0
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "It is there. An ordinary chair. It has always been there."
+        },
+        {
+         "type": "showDialogue",
+         "text": "He pulled it out for Amma. He always did that. Who did? Who did that?",
+         "speaker": "Tara"
+        },
+        {
+         "type": "addClue",
+         "clueId": "chair-back"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "gap",
+     "label": "An empty place",
+     "polygon": [
+      {
+       "x": 35,
+       "y": 47.0
+      },
+      {
+       "x": 46.5,
+       "y": 47.0
+      },
+      {
+       "x": 46.5,
+       "y": 58.0
+      },
+      {
+       "x": 35,
+       "y": 58.0
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Vikram's chair is gone from the table. It was pushed back hard: there are two fresh scratches on the floor."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "cashbox2",
+     "label": "Cash box",
+     "polygon": [
+      {
+       "x": 78.4,
+       "y": 39.84
+      },
+      {
+       "x": 86.6,
+       "y": 39.84
+      },
+      {
+       "x": 86.6,
+       "y": 47.56
+      },
+      {
+       "x": 78.4,
+       "y": 47.56
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Still empty. Still telling the same lie, to anybody who will listen."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "table2",
+     "label": "Dinner table",
+     "polygon": [
+      {
+       "x": 23,
+       "y": 60.0
+      },
+      {
+       "x": 70,
+       "y": 60.0
+      },
+      {
+       "x": 70,
+       "y": 71.0
+      },
+      {
+       "x": 23,
+       "y": 71.0
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Five plates. Nobody finished. His spoon is clean, and set down exactly straight."
+        }
+       ]
+      }
+     ]
     }
    ],
    "onEnter": [
+    {
+     "id": "n1",
+     "when": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      },
+      {
+       "type": "flagEquals",
+       "flag": "tape2_in",
+       "value": false
+      }
+     ],
+     "then": [
+      {
+       "type": "setFlag",
+       "flag": "tape2_in",
+       "value": true
+      },
+      {
+       "type": "setFlag",
+       "flag": "has_tape2",
+       "value": true
+      },
+      {
+       "type": "showDialogue",
+       "text": "You are already half way down when you notice that you never started the tape."
+      }
+     ]
+    },
     {
      "id": "e1",
      "when": [
@@ -3264,7 +5379,18 @@
      "depth": "background",
      "src": "assets/images/kitchen-x.webp",
      "parallax": 9,
-     "states": []
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "tape2",
+         "value": true
+        }
+       ],
+       "src": "assets/images/kitchen-after.webp"
+      }
+     ]
     }
    ],
    "hotspots": [
@@ -3291,7 +5417,13 @@
      ],
      "cursor": "inspect",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -3390,7 +5522,13 @@
      ],
      "cursor": "inspect",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -3435,7 +5573,13 @@
      ],
      "cursor": "grab",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -3512,7 +5656,13 @@
      ],
      "cursor": "inspect",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -3549,7 +5699,13 @@
      ],
      "cursor": "inspect",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -3595,7 +5751,13 @@
      ],
      "cursor": "inspect",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -3679,9 +5841,454 @@
        ]
       }
      ]
+    },
+    {
+     "id": "coat",
+     "label": "Raincoat on a hook",
+     "polygon": [
+      {
+       "x": 83.34,
+       "y": 24.12
+      },
+      {
+       "x": 99.17,
+       "y": 24.12
+      },
+      {
+       "x": 99.17,
+       "y": 77.76
+      },
+      {
+       "x": 83.34,
+       "y": 77.76
+      }
+     ],
+     "cursor": "grab",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "hasItem",
+         "itemId": "raincoat"
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "It is still on the hook, and it is also over your arm. Memory does not mind."
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "path_open",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "The hook is empty now. There is a small pool of water under it."
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "coat-note"
+        },
+        {
+         "type": "giveItem",
+         "itemId": "raincoat"
+        },
+        {
+         "type": "addClue",
+         "clueId": "coat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ash",
+     "label": "Ash by the fire",
+     "polygon": [
+      {
+       "x": 40.67,
+       "y": 63.23
+      },
+      {
+       "x": 52.23,
+       "y": 63.23
+      },
+      {
+       "x": 52.23,
+       "y": 70.52
+      },
+      {
+       "x": 40.67,
+       "y": 70.52
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "ash-note"
+        },
+        {
+         "type": "addClue",
+         "clueId": "ash"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "fire2",
+     "label": "Dying fire",
+     "polygon": [
+      {
+       "x": 19,
+       "y": 59.8
+      },
+      {
+       "x": 37.5,
+       "y": 59.8
+      },
+      {
+       "x": 37.5,
+       "y": 72.0
+      },
+      {
+       "x": 19,
+       "y": 72.0
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "It has been fed with paper, and paper does not last."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "pot2",
+     "label": "Pot",
+     "polygon": [
+      {
+       "x": 25.3,
+       "y": 47.0
+      },
+      {
+       "x": 36,
+       "y": 47.0
+      },
+      {
+       "x": 36,
+       "y": 59.5
+      },
+      {
+       "x": 25.3,
+       "y": 59.5
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Off the boil, and empty. Whatever was being cleaned in it has been taken out, and used."
+        },
+        {
+         "type": "addClue",
+         "clueId": "pot-empty"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "window2",
+     "label": "Kitchen window",
+     "polygon": [
+      {
+       "x": 59.51,
+       "y": 6.67
+      },
+      {
+       "x": 81.34,
+       "y": 6.67
+      },
+      {
+       "x": 81.34,
+       "y": 43.58
+      },
+      {
+       "x": 59.51,
+       "y": 43.58
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "A lantern, out in the yard. It goes down, and up, and down, the way a light does when somebody is digging next to it."
+        },
+        {
+         "type": "showDialogue",
+         "text": "That is only Appa, fixing the drain.",
+         "speaker": "Tara"
+        },
+        {
+         "type": "showDialogue",
+         "text": "Who told you that?",
+         "speaker": "You"
+        },
+        {
+         "type": "addClue",
+         "clueId": "lantern"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tins2",
+     "label": "Shelf of tins",
+     "polygon": [
+      {
+       "x": 5.11,
+       "y": 16.6
+      },
+      {
+       "x": 43.79,
+       "y": 16.6
+      },
+      {
+       "x": 43.79,
+       "y": 29.86
+      },
+      {
+       "x": 5.11,
+       "y": 29.86
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Rice. Sugar. Tea. Salt. You have been looking at this handwriting for twelve years. It is on every postcard."
+        },
+        {
+         "type": "showDialogue",
+         "text": "Amma does the labels.",
+         "speaker": "Tara"
+        },
+        {
+         "type": "addClue",
+         "clueId": "labels"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "list2",
+     "label": "List on the wall",
+     "polygon": [
+      {
+       "x": 50.27,
+       "y": 26.44
+      },
+      {
+       "x": 56.86,
+       "y": 26.44
+      },
+      {
+       "x": 56.86,
+       "y": 41.57
+      },
+      {
+       "x": 50.27,
+       "y": 41.57
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "dinner-list"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "spice2",
+     "label": "Spice box",
+     "polygon": [
+      {
+       "x": 73.0,
+       "y": 69.73
+      },
+      {
+       "x": 84.02,
+       "y": 69.73
+      },
+      {
+       "x": 84.02,
+       "y": 77.59
+      },
+      {
+       "x": 73.0,
+       "y": 77.59
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "The turmeric has been levelled off again."
+        }
+       ]
+      }
+     ]
     }
    ],
    "onEnter": [
+    {
+     "id": "n1",
+     "when": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      },
+      {
+       "type": "flagEquals",
+       "flag": "tape2_in",
+       "value": false
+      }
+     ],
+     "then": [
+      {
+       "type": "setFlag",
+       "flag": "tape2_in",
+       "value": true
+      },
+      {
+       "type": "setFlag",
+       "flag": "has_tape2",
+       "value": true
+      },
+      {
+       "type": "showDialogue",
+       "text": "You are already half way down when you notice that you never started the tape."
+      }
+     ]
+    },
     {
      "id": "e1",
      "when": [
@@ -3759,6 +6366,31 @@
        "when": [
         {
          "type": "flagEquals",
+         "flag": "tape2",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "false_done",
+         "value": true
+        }
+       ],
+       "src": "assets/images/stairs-empty.webp"
+      },
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "tape2",
+         "value": true
+        }
+       ],
+       "src": "assets/images/stairs-after.webp"
+      },
+      {
+       "when": [
+        {
+         "type": "flagEquals",
          "flag": "desk_done",
          "value": true
         }
@@ -3774,19 +6406,19 @@
      "label": "Marks cut in the wall",
      "polygon": [
       {
-       "x": 17.94,
-       "y": 42.43
+       "x": 28.05,
+       "y": 42.75
       },
       {
-       "x": 25.14,
-       "y": 42.43
+       "x": 34.48,
+       "y": 42.75
       },
       {
-       "x": 25.14,
+       "x": 34.48,
        "y": 97.0
       },
       {
-       "x": 17.94,
+       "x": 28.05,
        "y": 97.0
       }
      ],
@@ -3811,25 +6443,31 @@
      "label": "Old football",
      "polygon": [
       {
-       "x": 32.19,
-       "y": 81.66
+       "x": 40.77,
+       "y": 81.52
       },
       {
-       "x": 38.79,
-       "y": 81.66
+       "x": 47.32,
+       "y": 81.52
       },
       {
-       "x": 38.79,
-       "y": 92.87
+       "x": 47.32,
+       "y": 92.61
       },
       {
-       "x": 32.19,
-       "y": 92.87
+       "x": 40.77,
+       "y": 92.61
       }
      ],
      "cursor": "grab",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -3853,25 +6491,31 @@
      "label": "Knob on the banister",
      "polygon": [
       {
-       "x": 69.29,
-       "y": 75.69
+       "x": 78.92,
+       "y": 75.94
       },
       {
-       "x": 76.81,
-       "y": 75.69
+       "x": 86.93,
+       "y": 75.94
       },
       {
-       "x": 76.81,
-       "y": 87.55
+       "x": 86.93,
+       "y": 88.1
       },
       {
-       "x": 69.29,
-       "y": 87.55
+       "x": 78.92,
+       "y": 88.1
       }
      ],
      "cursor": "grab",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -3895,25 +6539,31 @@
      "label": "Door at the top",
      "polygon": [
       {
-       "x": 41.41,
-       "y": 15.99
+       "x": 49.0,
+       "y": 15.81
       },
       {
-       "x": 53.09,
-       "y": 15.99
+       "x": 60.7,
+       "y": 15.81
       },
       {
-       "x": 53.09,
-       "y": 61.32
+       "x": 60.7,
+       "y": 61.31
       },
       {
-       "x": 41.41,
-       "y": 61.32
+       "x": 49.0,
+       "y": 61.31
       }
      ],
      "cursor": "navigate",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -3982,25 +6632,31 @@
      "label": "The steps",
      "polygon": [
       {
-       "x": 39.42,
-       "y": 63.62
+       "x": 47.8,
+       "y": 63.59
       },
       {
-       "x": 62.36,
-       "y": 63.62
+       "x": 70.91,
+       "y": 63.59
       },
       {
-       "x": 62.36,
+       "x": 70.91,
        "y": 96.0
       },
       {
-       "x": 39.42,
+       "x": 47.8,
        "y": 96.0
       }
      ],
      "cursor": "inspect",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -4043,6 +6699,11 @@
         {
          "type": "addClue",
          "clueId": "letter"
+        },
+        {
+         "type": "showDialogue",
+         "text": "Torch. Nobody has called me that for twelve years.",
+         "speaker": "Tara"
         }
        ]
       }
@@ -4084,9 +6745,302 @@
        ]
       }
      ]
+    },
+    {
+     "id": "bangles",
+     "label": "Something broken on the steps",
+     "polygon": [
+      {
+       "x": 47.79,
+       "y": 68.78
+      },
+      {
+       "x": 63.73,
+       "y": 68.78
+      },
+      {
+       "x": 63.73,
+       "y": 77.7
+      },
+      {
+       "x": 47.79,
+       "y": 77.7
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "false_done",
+       "value": false
+      },
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Glass bangles, red and green, in pieces, and one long scratch where a suitcase went down past them."
+        },
+        {
+         "type": "showDialogue",
+         "text": "Amma said she broke them washing up.",
+         "speaker": "Tara"
+        },
+        {
+         "type": "addClue",
+         "clueId": "bangles"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "up2",
+     "label": "Vikram's door",
+     "polygon": [
+      {
+       "x": 49.0,
+       "y": 15.81
+      },
+      {
+       "x": 60.7,
+       "y": 15.81
+      },
+      {
+       "x": 60.7,
+       "y": 61.31
+      },
+      {
+       "x": 49.0,
+       "y": 61.31
+      }
+     ],
+     "cursor": "navigate",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "navigateToView",
+         "viewId": "vikram"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "to-tara",
+     "label": "Along the passage: Tara's room",
+     "polygon": [
+      {
+       "x": 0,
+       "y": 62.0
+      },
+      {
+       "x": 10,
+       "y": 62.0
+      },
+      {
+       "x": 10,
+       "y": 98.0
+      },
+      {
+       "x": 0,
+       "y": 98.0
+      }
+     ],
+     "cursor": "navigate",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "navigateToView",
+         "viewId": "tara"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "newdoor",
+     "label": "A door under the stairs",
+     "polygon": [
+      {
+       "x": 75.53,
+       "y": 45.93
+      },
+      {
+       "x": 92.15,
+       "y": 45.93
+      },
+      {
+       "x": 92.15,
+       "y": 99.86
+      },
+      {
+       "x": 75.53,
+       "y": 99.86
+      }
+     ],
+     "cursor": "gear",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "false_done",
+       "value": false
+      },
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "secret_open",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "navigateToView",
+         "viewId": "secret"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "yard_done",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "false-door"
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "There was no door here. It is very clean. The moonlight falls across the wall, and leaves the door out."
+        },
+        {
+         "type": "showDialogue",
+         "text": "That is just the cupboard. There were four of us at dinner.",
+         "speaker": "Tara"
+        },
+        {
+         "type": "showDialogue",
+         "text": "You asked her nothing about dinner. Something in this house does not want to be opened yet. Go and find out what is behind the house first."
+        },
+        {
+         "type": "addClue",
+         "clueId": "newdoor"
+        }
+       ]
+      }
+     ]
     }
    ],
    "onEnter": [
+    {
+     "id": "n1",
+     "when": [
+      {
+       "type": "flagEquals",
+       "flag": "false_done",
+       "value": true
+      },
+      {
+       "type": "flagEquals",
+       "flag": "seen_gone",
+       "value": false
+      }
+     ],
+     "then": [
+      {
+       "type": "setFlag",
+       "flag": "seen_gone",
+       "value": true
+      },
+      {
+       "type": "showDialogue",
+       "text": "You look back. There is no door under the stairs. There is not even a mark."
+      }
+     ]
+    },
+    {
+     "id": "n2",
+     "when": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      },
+      {
+       "type": "flagEquals",
+       "flag": "tape2_in",
+       "value": false
+      }
+     ],
+     "then": [
+      {
+       "type": "setFlag",
+       "flag": "tape2_in",
+       "value": true
+      },
+      {
+       "type": "setFlag",
+       "flag": "has_tape2",
+       "value": true
+      },
+      {
+       "type": "showDialogue",
+       "text": "You are already half way down when you notice that you never started the tape."
+      }
+     ]
+    },
     {
      "id": "e1",
      "when": [
@@ -4191,7 +7145,18 @@
      "depth": "background",
      "src": "assets/images/vikram-x.webp",
      "parallax": 9,
-     "states": []
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "tape2",
+         "value": true
+        }
+       ],
+       "src": "assets/images/vikram-after.webp"
+      }
+     ]
     }
    ],
    "hotspots": [
@@ -4218,7 +7183,13 @@
      ],
      "cursor": "inspect",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -4268,7 +7239,13 @@
      ],
      "cursor": "inspect",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -4321,7 +7298,13 @@
      ],
      "cursor": "inspect",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -4358,7 +7341,13 @@
      ],
      "cursor": "grab",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -4487,7 +7476,13 @@
      ],
      "cursor": "gear",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -4638,7 +7633,13 @@
      ],
      "cursor": "inspect",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -4725,7 +7726,13 @@
      ],
      "cursor": "inspect",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -4738,9 +7745,277 @@
        ]
       }
      ]
+    },
+    {
+     "id": "glasses",
+     "label": "Shadow on the wall",
+     "polygon": [
+      {
+       "x": 35.5,
+       "y": 56.5
+      },
+      {
+       "x": 46.5,
+       "y": 56.5
+      },
+      {
+       "x": 46.5,
+       "y": 66.0
+      },
+      {
+       "x": 35.5,
+       "y": 66.0
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "A pair of round spectacles, folded out, in black on the wall. On the desk there is nothing."
+        },
+        {
+         "type": "showDialogue",
+         "text": "He could not see his own hand without them.",
+         "speaker": "Tara"
+        },
+        {
+         "type": "showDialogue",
+         "text": "Then he did not walk to any bus.",
+         "speaker": "You"
+        },
+        {
+         "type": "addClue",
+         "clueId": "glasses"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "matchbox",
+     "label": "Matchbox",
+     "polygon": [
+      {
+       "x": 35.83,
+       "y": 66.31
+      },
+      {
+       "x": 41.62,
+       "y": 66.31
+      },
+      {
+       "x": 41.62,
+       "y": 73.59
+      },
+      {
+       "x": 35.83,
+       "y": 73.59
+      }
+     ],
+     "cursor": "grab",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "matchbox"
+        },
+        {
+         "type": "addClue",
+         "clueId": "torch"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "torch2",
+     "label": "Torch",
+     "polygon": [
+      {
+       "x": 13.94,
+       "y": 66.24
+      },
+      {
+       "x": 19.5,
+       "y": 66.24
+      },
+      {
+       "x": 19.5,
+       "y": 71.3
+      },
+      {
+       "x": 13.94,
+       "y": 71.3
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Yellow now, and going brown. It has been burning for an hour, or for twelve years."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bed2",
+     "label": "The bed",
+     "polygon": [
+      {
+       "x": 72,
+       "y": 75.0
+      },
+      {
+       "x": 86,
+       "y": 75.0
+      },
+      {
+       "x": 86,
+       "y": 97.0
+      },
+      {
+       "x": 72,
+       "y": 97.0
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "The case is gone. There is a dent in the blanket, the shape of it, still going down."
+        },
+        {
+         "type": "addClue",
+         "clueId": "case-gone"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "boombox2",
+     "label": "Cassette player",
+     "polygon": [
+      {
+       "x": 63.01,
+       "y": 46.67
+      },
+      {
+       "x": 73.86,
+       "y": 46.67
+      },
+      {
+       "x": 73.86,
+       "y": 59.6
+      },
+      {
+       "x": 63.01,
+       "y": 59.6
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Rain, and under the rain, very faintly, somebody counting."
+        }
+       ]
+      }
+     ]
     }
    ],
    "onEnter": [
+    {
+     "id": "n1",
+     "when": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      },
+      {
+       "type": "flagEquals",
+       "flag": "tape2_in",
+       "value": false
+      }
+     ],
+     "then": [
+      {
+       "type": "setFlag",
+       "flag": "tape2_in",
+       "value": true
+      },
+      {
+       "type": "setFlag",
+       "flag": "has_tape2",
+       "value": true
+      },
+      {
+       "type": "showDialogue",
+       "text": "You are already half way down when you notice that you never started the tape."
+      }
+     ]
+    },
     {
      "id": "e1",
      "when": [
@@ -4798,6 +8073,1587 @@
     "warmth": 0,
     "dust": 0.2
    }
+  },
+  {
+   "id": "tara",
+   "name": "Four: Tara's room",
+   "kind": "room",
+   "nav": {
+    "back": "stairs"
+   },
+   "layers": [
+    {
+     "id": "room",
+     "name": "Four: Tara's room",
+     "depth": "background",
+     "src": "assets/images/tara-x.webp",
+     "parallax": 9,
+     "states": []
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "visitor",
+     "label": "Shadow over the bed",
+     "polygon": [
+      {
+       "x": 19.5,
+       "y": 31.5
+      },
+      {
+       "x": 50,
+       "y": 31.5
+      },
+      {
+       "x": 50,
+       "y": 80.0
+      },
+      {
+       "x": 19.5,
+       "y": 80.0
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "A man, sitting beside the bed, leaning in, with one hand held out over the pillow. There is no man. There is no chair."
+        },
+        {
+         "type": "showDialogue",
+         "text": "He only came to help me sleep.",
+         "speaker": "Tara"
+        },
+        {
+         "type": "showDialogue",
+         "text": "She has gone very still. \"Who did?\" you ask. She says a word, and the tape hisses, exactly as long as a name."
+        },
+        {
+         "type": "addClue",
+         "clueId": "visitor"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "birds",
+     "label": "Paper birds",
+     "polygon": [
+      {
+       "x": 0.53,
+       "y": 5.64
+      },
+      {
+       "x": 55.39,
+       "y": 5.64
+      },
+      {
+       "x": 55.39,
+       "y": 24.47
+      },
+      {
+       "x": 0.53,
+       "y": 24.47
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Sparrows, folded out of school paper. One for every person she liked. There are seven."
+        },
+        {
+         "type": "showDialogue",
+         "text": "One of them is me. I was allowed.",
+         "speaker": "Tara"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sketch",
+     "label": "Drawings on the wall",
+     "polygon": [
+      {
+       "x": 53.88,
+       "y": 32.1
+      },
+      {
+       "x": 69.9,
+       "y": 32.1
+      },
+      {
+       "x": 69.9,
+       "y": 57.64
+      },
+      {
+       "x": 53.88,
+       "y": 57.64
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "sketch"
+        },
+        {
+         "type": "addClue",
+         "clueId": "sketch"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mirror",
+     "label": "Mirror",
+     "polygon": [
+      {
+       "x": 76.07,
+       "y": 33.53
+      },
+      {
+       "x": 89.1,
+       "y": 33.53
+      },
+      {
+       "x": 89.1,
+       "y": 67.5
+      },
+      {
+       "x": 76.07,
+       "y": 67.5
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "You see the candle, and the room, and the bed. In the mirror, nobody is sitting beside it."
+        },
+        {
+         "type": "showDialogue",
+         "text": "In the mirror, Tara is nineteen, and there is mud up to her knees."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "diary",
+     "label": "Diary",
+     "polygon": [
+      {
+       "x": 58.01,
+       "y": 72.43
+      },
+      {
+       "x": 70.14,
+       "y": 72.43
+      },
+      {
+       "x": 70.14,
+       "y": 81.71
+      },
+      {
+       "x": 58.01,
+       "y": 81.71
+      }
+     ],
+     "cursor": "gear",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "diary_done",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "diary-note"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "diary-lock"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bed",
+     "label": "Bed",
+     "polygon": [
+      {
+       "x": 1,
+       "y": 76.0
+      },
+      {
+       "x": 41,
+       "y": 76.0
+      },
+      {
+       "x": 41,
+       "y": 97.0
+      },
+      {
+       "x": 1,
+       "y": 97.0
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Made, with the corners tucked in. Nobody makes their own bed like that."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "candle",
+     "label": "Candle",
+     "polygon": [
+      {
+       "x": 73,
+       "y": 63.0
+      },
+      {
+       "x": 77.5,
+       "y": 63.0
+      },
+      {
+       "x": 77.5,
+       "y": 73.0
+      },
+      {
+       "x": 73,
+       "y": 73.0
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "It burns straight up. In this whole house there is no wind at all."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ukulele",
+     "label": "Ukulele",
+     "polygon": [
+      {
+       "x": 95.5,
+       "y": 69.0
+      },
+      {
+       "x": 100,
+       "y": 69.0
+      },
+      {
+       "x": 100,
+       "y": 99.0
+      },
+      {
+       "x": 95.5,
+       "y": 99.0
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Three strings. The fourth is holding a drawer shut somewhere."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "onEnter": [
+    {
+     "id": "e1",
+     "when": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      },
+      {
+       "type": "flagEquals",
+       "flag": "tape2_in",
+       "value": false
+      }
+     ],
+     "then": [
+      {
+       "type": "setFlag",
+       "flag": "tape2_in",
+       "value": true
+      },
+      {
+       "type": "setFlag",
+       "flag": "has_tape2",
+       "value": true
+      },
+      {
+       "type": "showDialogue",
+       "text": "You are already half way down when you notice that you never started the tape."
+      }
+     ]
+    }
+   ],
+   "lighting": {
+    "vignette": 0.1,
+    "warmth": 0,
+    "dust": 0.2
+   }
+  },
+  {
+   "id": "yard",
+   "name": "Three: behind the house",
+   "kind": "room",
+   "nav": {
+    "back": "veranda"
+   },
+   "layers": [
+    {
+     "id": "room",
+     "name": "Three: behind the house",
+     "depth": "background",
+     "src": "assets/images/yard-left.webp",
+     "parallax": 9,
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "lantern_right",
+         "value": true
+        }
+       ],
+       "src": "assets/images/yard-right.webp"
+      }
+     ]
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "kitchen-light",
+     "label": "The kitchen window",
+     "polygon": [
+      {
+       "x": 22,
+       "y": 3.0
+      },
+      {
+       "x": 39,
+       "y": 3.0
+      },
+      {
+       "x": 39,
+       "y": 30.0
+      },
+      {
+       "x": 22,
+       "y": 30.0
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "false_done",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Two people counted her down past this window. Neither of them let her look in."
+        },
+        {
+         "type": "startChapter",
+         "chapterId": "tape-three"
+        },
+        {
+         "type": "navigateToView",
+         "viewId": "window"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "It is the only light on. She keeps her back to it."
+        },
+        {
+         "type": "showDialogue",
+         "text": "Not that way. Please. Not yet.",
+         "speaker": "Tara"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sheet",
+     "label": "A sheet on the line",
+     "polygon": [
+      {
+       "x": 66.5,
+       "y": 10.0
+      },
+      {
+       "x": 92,
+       "y": 10.0
+      },
+      {
+       "x": 92,
+       "y": 41.0
+      },
+      {
+       "x": 66.5,
+       "y": 41.0
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "White, and still dripping. It is the one from Vikram's bed."
+        },
+        {
+         "type": "addClue",
+         "clueId": "sheet"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bucket",
+     "label": "Bucket",
+     "polygon": [
+      {
+       "x": 9,
+       "y": 60.0
+      },
+      {
+       "x": 14.5,
+       "y": 60.0
+      },
+      {
+       "x": 14.5,
+       "y": 72.0
+      },
+      {
+       "x": 9,
+       "y": 72.0
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Muddy water. Somebody has washed their hands in it, and then washed them again."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tree0",
+     "label": "Young tree",
+     "polygon": [
+      {
+       "x": 16.84,
+       "y": 60.42
+      },
+      {
+       "x": 30.29,
+       "y": 60.42
+      },
+      {
+       "x": 30.29,
+       "y": 89.14
+      },
+      {
+       "x": 16.84,
+       "y": 89.14
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Grass has grown up round it. The roots have been here for years. No shadow begins here."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tree2",
+     "label": "Young tree",
+     "polygon": [
+      {
+       "x": 74.54,
+       "y": 59.91
+      },
+      {
+       "x": 91.78,
+       "y": 59.91
+      },
+      {
+       "x": 91.78,
+       "y": 91.32
+      },
+      {
+       "x": 74.54,
+       "y": 91.32
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Somebody's old rakhi is tied round it, faded almost white. This one was planted for her, when she was born."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tree1",
+     "label": "Young tree",
+     "polygon": [
+      {
+       "x": 46.42,
+       "y": 59.29
+      },
+      {
+       "x": 59.3,
+       "y": 59.29
+      },
+      {
+       "x": 59.3,
+       "y": 82.98
+      },
+      {
+       "x": 46.42,
+       "y": 82.98
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "yard_done",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "You leave the tree alone. You both do. The tin is still in your hands."
+        },
+        {
+         "type": "openPuzzle",
+         "puzzleId": "tin-box"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "moved_lantern",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "yard_done",
+         "value": true
+        },
+        {
+         "type": "playSound",
+         "src": "assets/audio/drawer.mp3",
+         "volume": 0.5
+        },
+        {
+         "type": "showDialogue",
+         "text": "Both shadows begin in the same place: a spade, standing up in fresh earth, beside the smallest tree. She has put the tree back into her memory. She was never allowed to keep the spade."
+        },
+        {
+         "type": "openPuzzle",
+         "puzzleId": "tin-box"
+        },
+        {
+         "type": "addClue",
+         "clueId": "tin-box"
+        },
+        {
+         "type": "addClue",
+         "clueId": "grave"
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "The shadow of a spade lies across the grass, and starts somewhere near here. From one side you cannot be sure where. Carry the lantern across, and look again."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lantern-left",
+     "label": "Lantern",
+     "polygon": [
+      {
+       "x": 22,
+       "y": 68.0
+      },
+      {
+       "x": 32.5,
+       "y": 68.0
+      },
+      {
+       "x": 32.5,
+       "y": 99.0
+      },
+      {
+       "x": 22,
+       "y": 99.0
+      }
+     ],
+     "cursor": "grab",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "lantern_right",
+       "value": false
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "lantern_right",
+         "value": true
+        },
+        {
+         "type": "setFlag",
+         "flag": "moved_lantern",
+         "value": true
+        },
+        {
+         "type": "playSound",
+         "src": "assets/audio/lamp-slide.mp3",
+         "volume": 0.5
+        },
+        {
+         "type": "showDialogue",
+         "text": "You carry it across the yard. All the shadows swing round to look at you."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lantern-right",
+     "label": "Lantern",
+     "polygon": [
+      {
+       "x": 86.5,
+       "y": 66.0
+      },
+      {
+       "x": 98.5,
+       "y": 66.0
+      },
+      {
+       "x": 98.5,
+       "y": 98.0
+      },
+      {
+       "x": 86.5,
+       "y": 98.0
+      }
+     ],
+     "cursor": "grab",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "lantern_right",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "lantern_right",
+         "value": false
+        },
+        {
+         "type": "playSound",
+         "src": "assets/audio/lamp-slide.mp3",
+         "volume": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "spade-l",
+     "label": "Shadow on the grass",
+     "polygon": [
+      {
+       "x": 58,
+       "y": 81.0
+      },
+      {
+       "x": 75,
+       "y": 81.0
+      },
+      {
+       "x": 75,
+       "y": 89.0
+      },
+      {
+       "x": 58,
+       "y": 89.0
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "lantern_right",
+       "value": false
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "A long shadow, with a square end. It begins in the middle of the yard, with nothing standing there."
+        },
+        {
+         "type": "addClue",
+         "clueId": "spade"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "spade-r",
+     "label": "Shadow on the grass",
+     "polygon": [
+      {
+       "x": 27,
+       "y": 77.0
+      },
+      {
+       "x": 60,
+       "y": 77.0
+      },
+      {
+       "x": 60,
+       "y": 88.5
+      },
+      {
+       "x": 27,
+       "y": 88.5
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "lantern_right",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "The same shadow, thrown the other way. It begins in the same place."
+        },
+        {
+         "type": "addClue",
+         "clueId": "spade"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "onEnter": [
+    {
+     "id": "e1",
+     "when": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      },
+      {
+       "type": "flagEquals",
+       "flag": "tape2_in",
+       "value": false
+      }
+     ],
+     "then": [
+      {
+       "type": "setFlag",
+       "flag": "tape2_in",
+       "value": true
+      },
+      {
+       "type": "setFlag",
+       "flag": "has_tape2",
+       "value": true
+      },
+      {
+       "type": "showDialogue",
+       "text": "You are already half way down when you notice that you never started the tape."
+      }
+     ]
+    }
+   ],
+   "lighting": {
+    "vignette": 0.1,
+    "warmth": 0,
+    "dust": 0
+   }
+  },
+  {
+   "id": "secret",
+   "name": "Two: the room that is not there",
+   "kind": "room",
+   "nav": {
+    "back": "stairs"
+   },
+   "layers": [
+    {
+     "id": "room",
+     "name": "Two: the room that is not there",
+     "depth": "background",
+     "src": "assets/images/secret-x.webp",
+     "parallax": 9,
+     "states": []
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "desk",
+     "label": "The desk",
+     "polygon": [
+      {
+       "x": 19,
+       "y": 57.0
+      },
+      {
+       "x": 81,
+       "y": 57.0
+      },
+      {
+       "x": 81,
+       "y": 82.0
+      },
+      {
+       "x": 19,
+       "y": 82.0
+      }
+     ],
+     "cursor": "gear",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "false_done",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "A clean rectangle in the dust, where a letter was."
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "has_confession",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "confession"
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "real-thing"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "frames",
+     "label": "Framed certificates",
+     "polygon": [
+      {
+       "x": 34,
+       "y": 11.0
+      },
+      {
+       "x": 67,
+       "y": 11.0
+      },
+      {
+       "x": 67,
+       "y": 28.0
+      },
+      {
+       "x": 34,
+       "y": 28.0
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Lines, where writing should be. Whoever built this room could not be bothered to think of the words."
+        },
+        {
+         "type": "addClue",
+         "clueId": "unfinished"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "phone",
+     "label": "Telephone",
+     "polygon": [
+      {
+       "x": 11.43,
+       "y": 18.56
+      },
+      {
+       "x": 23.68,
+       "y": 18.56
+      },
+      {
+       "x": 23.68,
+       "y": 45.72
+      },
+      {
+       "x": 11.43,
+       "y": 45.72
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "No wire. When you lift it, your own voice says: \"Listen only to my voice.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "shelf",
+     "label": "Shelf of bottles",
+     "polygon": [
+      {
+       "x": 80,
+       "y": 14.0
+      },
+      {
+       "x": 100,
+       "y": 14.0
+      },
+      {
+       "x": 100,
+       "y": 99.0
+      },
+      {
+       "x": 80,
+       "y": 99.0
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Forty brown bottles. All the same bottle."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "plant",
+     "label": "Pot plant",
+     "polygon": [
+      {
+       "x": 0,
+       "y": 75.0
+      },
+      {
+       "x": 8,
+       "y": 75.0
+      },
+      {
+       "x": 8,
+       "y": 100
+      },
+      {
+       "x": 0,
+       "y": 100
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Plastic. So is the earth."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "onEnter": [
+    {
+     "id": "e1",
+     "when": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      },
+      {
+       "type": "flagEquals",
+       "flag": "tape2_in",
+       "value": false
+      }
+     ],
+     "then": [
+      {
+       "type": "setFlag",
+       "flag": "tape2_in",
+       "value": true
+      },
+      {
+       "type": "setFlag",
+       "flag": "has_tape2",
+       "value": true
+      },
+      {
+       "type": "showDialogue",
+       "text": "You are already half way down when you notice that you never started the tape."
+      }
+     ]
+    }
+   ],
+   "lighting": {
+    "vignette": 0.1,
+    "warmth": 0,
+    "dust": 0
+   }
+  },
+  {
+   "id": "window",
+   "name": "One: the window",
+   "kind": "room",
+   "nav": {
+    "back": "yard"
+   },
+   "layers": [
+    {
+     "id": "room",
+     "name": "One: the window",
+     "depth": "background",
+     "src": "assets/images/window-far.webp",
+     "parallax": 9,
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "hand_closed",
+         "value": true
+        }
+       ],
+       "src": "assets/images/window-closed.webp"
+      },
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "turned",
+         "value": true
+        }
+       ],
+       "src": "assets/images/window-open.webp"
+      }
+     ]
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "figure",
+     "label": "The one in the raincoat",
+     "polygon": [
+      {
+       "x": 37,
+       "y": 28.0
+      },
+      {
+       "x": 68,
+       "y": 28.0
+      },
+      {
+       "x": 68,
+       "y": 100
+      },
+      {
+       "x": 37,
+       "y": 100
+      }
+     ],
+     "cursor": "talk",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "turned",
+       "value": false
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "turned",
+         "value": true
+        },
+        {
+         "type": "playSound",
+         "src": "assets/audio/dread.mp3",
+         "volume": 0.8
+        },
+        {
+         "type": "showDialogue",
+         "text": "He has been at the edge of every number. Now you are standing close enough to touch his sleeve."
+        },
+        {
+         "type": "showDialogue",
+         "text": "The hem is dragging on the ground. The cuffs have been folded back twice. He is not very tall."
+        },
+        {
+         "type": "showDialogue",
+         "text": "Turn round, Tara.",
+         "speaker": "You"
+        },
+        {
+         "type": "showDialogue",
+         "text": "She turns round. And then there is nobody in front of you, and you are looking through the window."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "hand",
+     "label": "A hand, on the wall",
+     "polygon": [
+      {
+       "x": 23,
+       "y": 54.0
+      },
+      {
+       "x": 41,
+       "y": 54.0
+      },
+      {
+       "x": 41,
+       "y": 96.0
+      },
+      {
+       "x": 23,
+       "y": 96.0
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "turned",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "hand_closed",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "It stays closed. It is holding on to something. It may only be the light."
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "hand_closed",
+         "value": true
+        },
+        {
+         "type": "showDialogue",
+         "text": "A hand, open, on the kitchen floor. They told you he was gone. Amma is crying so loudly that nobody is listening for anything else."
+        },
+        {
+         "type": "showDialogue",
+         "text": "You count, because that is what you do when you are frightened. Ten. Nine. Eight."
+        },
+        {
+         "type": "showDialogue",
+         "text": "On three, the fingers close."
+        },
+        {
+         "type": "showDialogue",
+         "text": "He moved.",
+         "speaker": "Tara"
+        },
+        {
+         "type": "addClue",
+         "clueId": "hand"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "man",
+     "label": "A man, on the wall",
+     "polygon": [
+      {
+       "x": 57,
+       "y": 12.0
+      },
+      {
+       "x": 92,
+       "y": 12.0
+      },
+      {
+       "x": 92,
+       "y": 96.0
+      },
+      {
+       "x": 57,
+       "y": 96.0
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "turned",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "hand_closed",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "truth_done",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "seen_doctor",
+         "value": true
+        },
+        {
+         "type": "showDialogue",
+         "text": "He has seen it too. He looks at the hand. Then he looks up, straight at the glass, straight at you, and puts one finger to his lips."
+        },
+        {
+         "type": "showDialogue",
+         "text": "And then he goes on with what he was doing."
+        },
+        {
+         "type": "showDialogue",
+         "text": "Dr. Anant.",
+         "speaker": "Tara"
+        },
+        {
+         "type": "addClue",
+         "clueId": "doctor"
+        },
+        {
+         "type": "openPuzzle",
+         "puzzleId": "truth"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "He kneels very neatly. There is something thin and bright in his hand. He has told everybody that there is nothing more to be done."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tins",
+     "label": "Tins",
+     "polygon": [
+      {
+       "x": 14,
+       "y": 12.0
+      },
+      {
+       "x": 43,
+       "y": 12.0
+      },
+      {
+       "x": 43,
+       "y": 28.0
+      },
+      {
+       "x": 14,
+       "y": 28.0
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "turned",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Rice, sugar, tea, salt. The most ordinary things in the world."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "onEnter": [],
+   "lighting": {
+    "vignette": 0.15,
+    "warmth": 0,
+    "dust": 0
+   }
   }
  ],
  "journal": {
@@ -4831,7 +9687,20 @@
     "name": "The fifth guest",
     "role": "Unknown",
     "about": "He carries a leather bag and eats with a spoon. Somebody has taken him out of her memory.",
-    "known": false
+    "known": false,
+    "later": [
+     {
+      "when": [
+       {
+        "type": "clueFound",
+        "clueId": "tin-box"
+       }
+      ],
+      "name": "Dr. Anant",
+      "role": "The family doctor",
+      "about": "He signed for the dead, and he sat by Tara's bed and counted. He is old now. He still sees patients on Sundays."
+     }
+    ]
    }
   ],
   "clues": [
@@ -4992,6 +9861,168 @@
     "title": "The other voice",
     "text": "A man counted Tara down from ten in 1998, in the same words you use.",
     "personId": "guest"
+   },
+   {
+    "id": "card13",
+    "title": "The thirteenth card",
+    "text": "Pushed under your door by hand. Whoever writes the postcards knows that Tara comes to you."
+   },
+   {
+    "id": "visitor",
+    "title": "The man by the bed",
+    "text": "A shadow leaning over Tara's pillow. \"He only came to help me sleep.\"",
+    "personId": "guest"
+   },
+   {
+    "id": "sketch",
+    "title": "Five at the table",
+    "text": "Tara drew the guest that week. She scribbled over his hands.",
+    "personId": "guest"
+   },
+   {
+    "id": "diary",
+    "title": "What Tara did",
+    "text": "She pulled the fuse, because Vikram asked her to. The visitor counted her down from ten.",
+    "personId": "tara"
+   },
+   {
+    "id": "torch",
+    "title": "Torch",
+    "text": "Only Vikram called her that. So who has been writing \"little sparrow\" on his postcards?",
+    "personId": "vikram"
+   },
+   {
+    "id": "umbrella-moved",
+    "title": "The umbrella has moved",
+    "text": "He was out on the road, watching the bus stop. He told the police that he was indoors.",
+    "personId": "raghav"
+   },
+   {
+    "id": "prints",
+    "title": "Small footprints",
+    "text": "Bare feet and a dragging hem, going out into the rain. Nobody came back that way."
+   },
+   {
+    "id": "thumb",
+    "title": "A thumb in the picture",
+    "text": "Somebody else was close enough to the family to hold the camera.",
+    "personId": "guest"
+   },
+   {
+    "id": "chair-back",
+    "title": "The chair has come back",
+    "text": "Now that she knows there were five, she can see where he sat."
+   },
+   {
+    "id": "needle",
+    "title": "What the bag remembers",
+    "text": "A stethoscope that was never used. A needle that was. One bottle missing.",
+    "personId": "guest"
+   },
+   {
+    "id": "coat",
+    "title": "Vikram's raincoat",
+    "text": "The hem dragged on the ground, and the cuffs were folded back twice. Somebody else did up the buttons."
+   },
+   {
+    "id": "ash",
+    "title": "Six certificates",
+    "text": "The burnt ledger pages say \"certified by Dr. A\". At least one of the dead is alive.",
+    "personId": "guest"
+   },
+   {
+    "id": "pot-empty",
+    "title": "The empty pot",
+    "text": "What was boiled clean has been used."
+   },
+   {
+    "id": "lantern",
+    "title": "A light in the yard",
+    "text": "Somebody was digging that night, by lantern."
+   },
+   {
+    "id": "labels",
+    "title": "Handwriting",
+    "text": "The postcards are in the same hand as the tins.",
+    "personId": "meera"
+   },
+   {
+    "id": "bangles",
+    "title": "Broken bangles",
+    "text": "Meera struggled with somebody on the stairs, over a suitcase.",
+    "personId": "meera"
+   },
+   {
+    "id": "newdoor",
+    "title": "A door with no moonlight on it",
+    "text": "It was not there in the first tape. It has no shadow, so somebody put it there."
+   },
+   {
+    "id": "glasses",
+    "title": "His spectacles",
+    "text": "Vikram could not see without them, and they never left his room by themselves.",
+    "personId": "vikram"
+   },
+   {
+    "id": "case-gone",
+    "title": "The suitcase",
+    "text": "He got it as far as the stairs.",
+    "personId": "vikram"
+   },
+   {
+    "id": "order",
+    "title": "Twenty minutes",
+    "text": "The fuse, the case, the fall, the bag, the coat, the road. In that order."
+   },
+   {
+    "id": "sheet",
+    "title": "A washed sheet",
+    "text": "From Vikram's bed, washed at night."
+   },
+   {
+    "id": "spade",
+    "title": "The shadow of a spade",
+    "text": "With nothing standing there to throw it."
+   },
+   {
+    "id": "tin-box",
+    "title": "The biscuit tin",
+    "text": "Vikram hid the ledger here. Every false certificate is signed by Dr. Anant.",
+    "personId": "guest"
+   },
+   {
+    "id": "grave",
+    "title": "The smallest tree",
+    "text": "He never left home.",
+    "personId": "vikram"
+   },
+   {
+    "id": "unfinished",
+    "title": "A room without words",
+    "text": "Somebody built it in a hurry, inside her head."
+   },
+   {
+    "id": "confession",
+    "title": "What Meera believes",
+    "text": "She is sure that she killed her son. Somebody told her so.",
+    "personId": "meera"
+   },
+   {
+    "id": "hand",
+    "title": "The hand",
+    "text": "On the count of three, his fingers closed. He was alive.",
+    "personId": "vikram"
+   },
+   {
+    "id": "doctor",
+    "title": "The man who looked up",
+    "text": "Dr. Anant saw it too. He put a finger to his lips, and went on.",
+    "personId": "guest"
+   },
+   {
+    "id": "truth",
+    "title": "One",
+    "text": "Tara wore the coat. Meera buttoned it. Raghav believed it. Dr. Anant did it. Vikram never left."
    }
   ]
  },
@@ -5123,6 +10154,108 @@
     "viewIds": [
      "vikram"
     ]
+   },
+   {
+    "id": "m-t",
+    "name": "Four: Tara's room",
+    "polygon": [
+     {
+      "x": 46,
+      "y": 12.0
+     },
+     {
+      "x": 68,
+      "y": 12.0
+     },
+     {
+      "x": 68,
+      "y": 42.0
+     },
+     {
+      "x": 46,
+      "y": 42.0
+     }
+    ],
+    "viewIds": [
+     "tara"
+    ]
+   },
+   {
+    "id": "m-y",
+    "name": "Three: the yard",
+    "polygon": [
+     {
+      "x": 68,
+      "y": 12.0
+     },
+     {
+      "x": 96,
+      "y": 12.0
+     },
+     {
+      "x": 96,
+      "y": 42.0
+     },
+     {
+      "x": 68,
+      "y": 42.0
+     }
+    ],
+    "viewIds": [
+     "yard"
+    ]
+   },
+   {
+    "id": "m-x",
+    "name": "Two: ?",
+    "polygon": [
+     {
+      "x": 14,
+      "y": 72.0
+     },
+     {
+      "x": 36,
+      "y": 72.0
+     },
+     {
+      "x": 36,
+      "y": 92.0
+     },
+     {
+      "x": 14,
+      "y": 92.0
+     }
+    ],
+    "viewIds": [
+     "secret"
+    ],
+    "secret": true
+   },
+   {
+    "id": "m-w",
+    "name": "One: the window",
+    "polygon": [
+     {
+      "x": 64,
+      "y": 72.0
+     },
+     {
+      "x": 90,
+      "y": 72.0
+     },
+     {
+      "x": 90,
+      "y": 92.0
+     },
+     {
+      "x": 64,
+      "y": 92.0
+     }
+    ],
+    "viewIds": [
+     "window"
+    ],
+    "secret": true
    }
   ]
  },
@@ -5259,11 +10392,165 @@
    "when": [],
    "nudgeText": "Go through the tape while it is fresh.",
    "explicitSolutionText": "In the clinic, click the recorder. The bus ticket and the broken lock were put in. The fifth chair and the man with the umbrella were taken out."
+  },
+  {
+   "id": "h-read-card13",
+   "requiredFlagNotSet": "read_card13",
+   "when": [],
+   "nudgeText": "Something has been pushed under your door since last night.",
+   "explicitSolutionText": "In the clinic, click the postcard lying on the desk."
+  },
+  {
+   "id": "h-has-tape2",
+   "requiredFlagNotSet": "has_tape2",
+   "when": [],
+   "nudgeText": "You need a new tape. You know where they are kept.",
+   "explicitSolutionText": "Click the six drawers behind the desk."
+  },
+  {
+   "id": "h-tape2-in",
+   "requiredFlagNotSet": "tape2_in",
+   "when": [],
+   "nudgeText": "Press play.",
+   "explicitSolutionText": "Choose the new cassette from your things, then click the recorder."
+  },
+  {
+   "id": "h-read-matchbox",
+   "requiredFlagNotSet": "read_matchbox",
+   "when": [],
+   "nudgeText": "The diary wants the name that only Vikram used. He will have written it down somewhere in his own room.",
+   "explicitSolutionText": "Step back to the stairs, go up to Vikram's room, and click the small red matchbox on his desk. It says TORCH."
+  },
+  {
+   "id": "h-diary-done",
+   "requiredFlagNotSet": "diary_done",
+   "when": [],
+   "nudgeText": "Five letters, and only her brother used them.",
+   "explicitSolutionText": "In Tara's room, click the diary on the small desk and enter TORCH."
+  },
+  {
+   "id": "h-bag-done",
+   "requiredFlagNotSet": "bag_done",
+   "when": [],
+   "nudgeText": "The leather bag has moved. Somebody has opened it.",
+   "explicitSolutionText": "In the dining room, click the bag on the table. Choose the stethoscope, the shadow of a needle on the white cloth, and the empty place in the bottle rack."
+  },
+  {
+   "id": "h-timeline-done",
+   "requiredFlagNotSet": "timeline_done",
+   "when": [],
+   "nudgeText": "The clock is stuck at nine. It needs somebody to say what happened next.",
+   "explicitSolutionText": "In the dining room, click the wall clock. The order is: Tara pulls the fuse, Meera grabs the case, Vikram falls, the guest opens his bag, Tara is buttoned into the coat, Raghav sees \"Vikram\" leave."
+  },
+  {
+   "id": "h-path-open",
+   "requiredFlagNotSet": "path_open",
+   "when": [],
+   "nudgeText": "There is a path round the house, and she will not walk it dressed as herself.",
+   "explicitSolutionText": "Take the raincoat from the hook in the kitchen. Go out to the veranda (use the map), hold the coat, and click the dark path on the left."
+  },
+  {
+   "id": "h-moved-lantern",
+   "requiredFlagNotSet": "moved_lantern",
+   "when": [],
+   "nudgeText": "One shadow can point anywhere. Two shadows point to one place.",
+   "explicitSolutionText": "In the yard, click the lantern to carry it across."
+  },
+  {
+   "id": "h-yard-done",
+   "requiredFlagNotSet": "yard_done",
+   "when": [],
+   "nudgeText": "Both shadows of the spade begin beside the same tree.",
+   "explicitSolutionText": "Click the middle tree."
+  },
+  {
+   "id": "h-secret-open",
+   "requiredFlagNotSet": "secret_open",
+   "when": [],
+   "nudgeText": "There is a door in this house that has no moonlight on it. It only likes lies.",
+   "explicitSolutionText": "Go to the stairs and click the pale door on the right. Set the story she was told: 4, 9.40, Vikram."
+  },
+  {
+   "id": "h-false-done",
+   "requiredFlagNotSet": "false_done",
+   "when": [],
+   "nudgeText": "Everything in that room was made up, except one thing. Real things throw shadows.",
+   "explicitSolutionText": "In the hidden room, click the desk, and choose the letter standing on it. Read it to the end."
+  },
+  {
+   "id": "h-turned",
+   "requiredFlagNotSet": "turned",
+   "when": [],
+   "nudgeText": "She said that she knows where the last number is. It is the only window with a light in it.",
+   "explicitSolutionText": "Go to the yard (use the map) and click the kitchen window. Then click the figure in the raincoat."
+  },
+  {
+   "id": "h-hand-closed",
+   "requiredFlagNotSet": "hand_closed",
+   "when": [],
+   "nudgeText": "Look at what is on the wall, low down.",
+   "explicitSolutionText": "Click the shadow of the hand."
+  },
+  {
+   "id": "h-truth-done",
+   "requiredFlagNotSet": "truth_done",
+   "when": [],
+   "nudgeText": "He looked up.",
+   "explicitSolutionText": "Click the shadow of the man, then place: Tara wore the coat, Meera buttoned it, Raghav watched from the road, Dr. Anant killed Vikram, and Vikram is under the smallest tree."
+  },
+  {
+   "id": "h-finished",
+   "requiredFlagNotSet": "finished",
+   "when": [],
+   "nudgeText": "There is no right answer to this one.",
+   "explicitSolutionText": "In the clinic, choose Tara in the armchair to play her the tape, or the recorder to cut it. Choose twice. (If you went back into the house, the dining room clock brings you out.)"
   }
  ],
  "victory": {
-  "title": "End of tape one",
-  "text": "You label the cassette and lock it away.\n\nIn the morning there is a postcard under the clinic door, with no stamp on it. \"Do not look for me, little sparrow.\" It is not addressed to Tara. It is addressed to you.\n\nFour numbers are left. Session two is on Thursday.",
-  "toBeContinued": true
- }
+  "title": "Count Me Down",
+  "text": "The tape runs out.",
+  "toBeContinued": false,
+  "endings": [
+   {
+    "id": "kept",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "gave",
+      "value": true
+     }
+    ],
+    "title": "All of it",
+    "image": "assets/images/window-closed.webp",
+    "text": "They dig under the smallest tree in August. Dr. Anant is eighty-one, and is arrested in his own waiting room, with a patient in the chair.\n\nMeera learns, from a policeman, that she did not kill her son. She sits down on the floor of the shop where she hears it.\n\nTara does not sleep for a long time. Then, one night, she does. Nobody counts for her.\n\nThe next July, no postcard comes."
+   },
+   {
+    "id": "cut",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "cut",
+      "value": true
+     }
+    ],
+    "title": "Ten seconds",
+    "image": "assets/images/clinic-card.webp",
+    "text": "Tara thanks you. She says she feels lighter. She says it in exactly the same words, every time she tells it.\n\nMeera goes on paying, in cash. Dr. Anant goes on seeing patients, on Sundays.\n\nYou keep half a metre of tape in the sixth drawer. You have told nobody.\n\nThe next July, there are two postcards. One is for Tara. The other one is for you, and it says: \"Thank you, Doctor. It is kinder this way.\""
+   }
+  ]
+ },
+ "chapters": [
+  {
+   "id": "tape-two",
+   "title": "Tape two",
+   "text": "Thursday. It is still raining.\n\nIn the morning there was a postcard under the clinic door, with no stamp on it. It was not addressed to Tara. It was addressed to you.\n\nYou will go back to the same house, an hour later on the same night. Some things will have moved. Ask yourself who moved them.",
+   "image": "assets/images/stairs-after.webp"
+  },
+  {
+   "id": "tape-three",
+   "title": "One",
+   "text": "There is only one number left.\n\nIt was never the room under the stairs.",
+   "image": "assets/images/window-far.webp"
+  }
+ ]
 }
