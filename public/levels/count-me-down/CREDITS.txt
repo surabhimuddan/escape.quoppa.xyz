@@ -6,12 +6,21 @@ https://creativecommons.org/publicdomain/zero/1.0/
 
 The family, the house and everybody in the story are invented.
 
-Images made for this room: everything in assets/images
-  The scenes were modelled and rendered in Blender, then turned into flat prints by a script.
+Images made for this room, modelled and rendered in Blender: everything in assets/images
 
 Models used in the renders, all CC0, from Poly Haven (https://polyhaven.com):
-  painted_wooden_chair_01, painted_wooden_cabinet, wall_clock, brass_pot_01, brass_pot_02,
-  brass_vase_02, brass_diya_lantern, metal_jug, pot_enamel_01, wooden_stool_01, side_table_01,
-  Television_01, desk_lamp_arm_01, modern_arm_chair_01, potted_plant_02
+  alarm_clock_01, binder_notebook, book_encyclopedia_set_01, boombox, brass_pan_01,
+  brass_pot_01, brass_pot_02, brass_vase_04, cassette_player, ceiling_fan, ceramic_pot,
+  clipboard, dirty_football, metal_jug, modern_arm_chair_01, modified_thermos,
+  painted_wooden_bench, painted_wooden_cabinet, painted_wooden_chair_01, planter_pot_clay,
+  postcard_set_01, potted_plant_02, round_spectacles, rubber_boots, throw_pillows_01,
+  vintage_suitcase, vintage_wooden_drawer_01, wall_clock, watering_can_metal_01,
+  wicker_basket_01, wicker_basket_02, wooden_broom, wooden_stool_01, yellow_onion
+
+Textures used in the renders, all CC0, from Poly Haven:
+  blue_plaster_weathered, brown_leather, brown_mud, clay_plaster, clay_roof_tiles,
+  concrete_floor_painted, damaged_plaster, dark_wood, old_wood_floor, painted_plaster_wall,
+  plastered_wall_04, red_plaster_weathered, rough_linen, rustic_stone_wall, stair_planks,
+  weathered_planks, wood_table_worn, worn_plaster_wall
 
 Sounds made for this room, computed from sine waves and noise: everything in assets/audio
