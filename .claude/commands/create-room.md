@@ -25,6 +25,7 @@ Flesh out the user's brief prompt into a complete, self-contained escape room de
   - A clear `winGame` action at the end.
 - **Progressive Hints:** Write state-aware hints (`nudgeText` + `explicitSolutionText`) for every bottleneck so players never get stuck.
 - **The whole story (optional):** If the room has a real plot, tell it page by page in `victory.report`. Players can open it after the end, so nothing in it may be needed to finish.
+- **A story in parts (optional):** Rooms on the map may have `when`, so that a floor appears only once the story reaches it. A chapter may have `above`, such as "Four weeks later", in place of its number. `mirrors` can carry the light of a `lamp` as well as the `moon`, and a sound in `ambience` may list rooms in `notIn` where it falls silent.
 - **Atmosphere:** Write moody, immersive lore text, item descriptions, and dialogue feedback matching the user's theme.
 
 ## Step 3: Build the Room Folder & Assets
