@@ -1,6 +1,6 @@
-Count Me Down, a game by Surabhi Muddan
+Count Me Down, a game by Ren
 
-Story by Surabhi Muddan, developed with an AI tool: Claude Code, by Anthropic. The puzzles, scenes, icons,
+Story by Ren, developed with an AI tool: Claude Code, by Anthropic. The puzzles, scenes, icons,
 music and sounds were made for this room with the same tool. Everything is released under CC0:
 https://creativecommons.org/publicdomain/zero/1.0/
 
