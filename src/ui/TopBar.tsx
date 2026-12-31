@@ -1,6 +1,6 @@
 import { ArrowLeft, Ellipsis, Flashlight, Ghost, Lightbulb, ListChecks, Map as MapIcon, Maximize, NotebookPen, Pencil, Play, RotateCcw, Timer, Volume2, VolumeX } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
-import { formatTime, hasJournal, hasScares } from '../engine/logic';
+import { formatTime, hasJournal, scareWord } from '../engine/logic';
 import { hasStarted } from '../engine/progress';
 import { audio } from '../audio/AudioManager';
 import { useGameStore } from '../store/useGameStore';
@@ -13,7 +13,7 @@ const SAVE_TEXT = { idle: 'Your changes will be saved as a new room', saving: 'S
 export function TopBar({ children }: { children?: ReactNode }) {
   const g = useGameStore(), saving = useLibrary((s) => s.saving);
   const [muted, setMuted] = useState(audio.isMuted), [more, setMore] = useState(false), phone = usePhone();
-  const editing = g.mode === 'edit', scary = !!g.level && hasScares(g.level);
+  const editing = g.mode === 'edit', scary = g.level ? scareWord(g.level) : '';
   const view = g.level?.views.find((v) => v.id === g.play.viewId);
   const leave = async () => { if (await readyToLeave()) g.exitToHub(); };
   const restart = async () => {
@@ -44,7 +44,7 @@ export function TopBar({ children }: { children?: ReactNode }) {
               {row(Flashlight, g.lantern ? 'Put the torch away' : 'Use the torch', g.toggleLantern)}
               {row(Timer, g.showTimer ? 'Hide timer' : 'Show timer', g.toggleTimer)}
               {row(muted ? VolumeX : Volume2, muted ? 'Turn sound on' : 'Turn sound off', mute)}
-              {scary && row(Ghost, g.calm ? 'Turn sudden scares on' : 'Turn sudden scares off', g.toggleCalm)}
+              {scary && row(Ghost, g.calm ? `Turn ${scary} on` : `Turn ${scary} off`, g.toggleCalm)}
               {document.fullscreenEnabled && row(Maximize, 'Full screen', fullScreen)}
               {row(RotateCcw, 'Start again', () => void restart())}
             </div>
@@ -82,7 +82,7 @@ export function TopBar({ children }: { children?: ReactNode }) {
         <button className="icon-btn" onClick={restart} aria-label={editing ? 'Reset playtest state' : 'Start again'} title={editing ? 'Reset playtest state' : 'Start again'}><RotateCcw size={17} /></button>
         {!editing && (
           <>
-            {scary && <button className={`icon-btn ${g.calm ? 'opacity-45' : ''}`} onClick={g.toggleCalm} aria-pressed={!g.calm} aria-label="Sudden scares" title={g.calm ? 'Sudden scares are off' : 'Sudden scares are on'}><Ghost size={18} /></button>}
+            {scary && <button className={`icon-btn ${g.calm ? 'opacity-45' : ''}`} onClick={g.toggleCalm} aria-pressed={!g.calm} aria-label={`${scary[0].toUpperCase()}${scary.slice(1)}`} title={`${scary[0].toUpperCase()}${scary.slice(1)} are ${g.calm ? 'off' : 'on'}`}><Ghost size={18} /></button>}
             <button className="icon-btn" onClick={fullScreen} aria-label="Full screen" title="Full screen"><Maximize size={17} /></button>
             {g.level && hasJournal(g.level) && <button className="btn relative ml-1 h-9 bg-white/6 hover:bg-white/12" onClick={g.openJournal} aria-label={g.unread.length ? `Journal, ${g.unread.length} new` : 'Journal'}><NotebookPen size={16} />Journal{g.unread.length > 0 && <span className="absolute -top-1 -right-1 size-3 rounded-full border-2 border-obsidian bg-brass-lit" data-testid="journal-new" />}</button>}
             {g.level?.map && <button className="btn ml-1 h-9 bg-white/6 hover:bg-white/12" onClick={g.openMap}><MapIcon size={16} />Map</button>}

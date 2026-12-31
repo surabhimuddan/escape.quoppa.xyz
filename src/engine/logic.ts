@@ -28,6 +28,8 @@ export interface Effects {
   chapter: string | null;
   openPuzzle: string | null;
   scare: { image?: string; sound?: string; seconds: number } | null;
+  /** Somebody is there who was not there before. */
+  dread: { sound?: string; seconds: number } | null;
   won: boolean;
 }
 
@@ -64,7 +66,7 @@ export const travelTo = (level: LevelDefinition, s: PlayState, viewIds: string[]
 /** Give the level too, and walking into another view also runs what that view does when somebody comes in. */
 export function applyActions(actions: Action[], state: PlayState, level?: LevelDefinition): { state: PlayState; effects: Effects } {
   const s: PlayState = { ...state, inventory: [...state.inventory], flags: { ...state.flags }, journal: [...state.journal], doors: [...state.doors] };
-  const effects: Effects = { dialogue: [], sounds: [], gained: [], clues: [], doors: [], chapter: null, openPuzzle: null, scare: null, won: false };
+  const effects: Effects = { dialogue: [], sounds: [], gained: [], clues: [], doors: [], chapter: null, openPuzzle: null, scare: null, dread: null, won: false };
   const apply = (list: Action[]) => { for (const a of list) {
     switch (a.type) {
       case 'giveItem':
@@ -87,6 +89,7 @@ export function applyActions(actions: Action[], state: PlayState, level?: LevelD
         break;
       case 'startChapter': s.chapter = a.chapterId; effects.chapter = a.chapterId; break;
       case 'scare': effects.scare = { image: a.image, sound: a.sound, seconds: a.seconds }; break;
+      case 'dread': effects.dread = { sound: a.sound, seconds: a.seconds }; break;
       case 'winGame': effects.won = true; break;
     }
   } };
@@ -119,10 +122,24 @@ export function currentHint(level: LevelDefinition, s: PlayState): Hint | undefi
 
 export interface TaskLine { task: Task; done: boolean }
 /** What there is to do in this place, and the next place with something left to do. */
-export function taskList(level: LevelDefinition, s: PlayState): { here: TaskLine[]; next?: string } {
+export function taskList(level: LevelDefinition, s: PlayState): { here: TaskLine[]; next?: string; nextTask?: Task } {
   const listed = level.tasks.filter((t) => checkAll(t.when, s)).map((task) => ({ task, done: checkAll(task.done, s) }));
   const here = listed.filter((l) => l.task.viewIds.includes(s.viewId));
-  return { here, next: listed.find((l) => !l.done && !l.task.viewIds.includes(s.viewId))?.task.viewIds[0] };
+  const nextTask = listed.find((l) => !l.done && !l.task.viewIds.includes(s.viewId))?.task;
+  return { here, next: nextTask?.viewIds[0], nextTask };
+}
+
+/** The first turn on the way to another place: an arrow, or the thing to click. Only ways that are open now count. */
+export function wayTo(level: LevelDefinition, s: PlayState, target: string): { arrow?: 'left' | 'right' | 'back'; hotspotId?: string } | undefined {
+  const seen = new Set([s.viewId]), queue: { at: string; first?: ReturnType<typeof wayTo> }[] = [{ at: s.viewId }];
+  while (queue.length) {
+    const { at, first } = queue.shift()!, v = level.views.find((x) => x.id === at);
+    if (at === target) return first;
+    if (!v) continue;
+    const step = (to: string | undefined, how: ReturnType<typeof wayTo>) => { if (to && !seen.has(to)) { seen.add(to); queue.push({ at: to, first: first ?? how }); } };
+    step(v.nav.left, { arrow: 'left' }); step(v.nav.right, { arrow: 'right' }); step(v.nav.back ?? (v.kind === 'closeup' ? v.parentId : undefined), { arrow: 'back' });
+    for (const h of v.hotspots) { if (!checkAll(h.visibleWhen, s)) continue; for (const a of matchRule(h.rules, s)?.then ?? []) if (a.type === 'navigateToView') step(a.viewId, { hotspotId: h.id }); }
+  }
 }
 
 /** Everyone the journal should list by now. */
@@ -131,6 +148,8 @@ export const knownPeople = (level: LevelDefinition, s: PlayState): Person[] =>
     const now = p.later.find((x) => checkAll(x.when, s));
     return now ? { ...p, name: now.name ?? p.name, role: now.role ?? p.role, about: now.about ?? p.about, portrait: now.portrait ?? p.portrait } : p;
   });
+/** What the player knows so far, oldest first. */
+export const storySoFar = (level: LevelDefinition, s: PlayState) => level.journal.story.filter((x) => checkAll(x.when, s));
 /** How the story ends for this player. */
 export const endingFor = (level: LevelDefinition, s: PlayState): { title: string; text: string; image?: string } => level.victory.endings.find((e) => checkAll(e.when, s)) ?? level.victory;
 export const hasJournal = (level: LevelDefinition) => level.journal.people.length + level.journal.clues.length > 0;
@@ -141,7 +160,12 @@ export function strike(solution: string[], struck: string[], id: string): string
   while (next.length && !next.every((x, i) => x === solution[i])) next.shift();
   return next;
 }
-export const hasScares = (level: LevelDefinition) => JSON.stringify([level.views, level.puzzles, level.combinations]).includes('"type":"scare"');
+export const hasScares = (level: LevelDefinition) => !!scareWord(level);
+/** What the switch that softens them is called in this room. */
+export const scareWord = (level: LevelDefinition): string => {
+  const all = JSON.stringify([level.views, level.puzzles, level.combinations]);
+  return all.includes('"type":"scare"') ? 'sudden scares' : all.includes('"type":"dread"') ? 'frightening moments' : '';
+};
 
 export const doorTotal = (map: HousePlan) => map.doorTotal ?? map.doors.length;
 

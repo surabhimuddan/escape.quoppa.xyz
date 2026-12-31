@@ -25,7 +25,7 @@ class AudioManager {
   setMuted(m: boolean) {
     this.muted = m;
     localStorage.setItem('ec-muted', m ? '1' : '0');
-    if (this.ctx && this.bus) for (const g of Object.values(this.bus)) g.gain.setTargetAtTime(m ? 0 : 1, this.ctx.currentTime, 0.05);
+    if (this.ctx && this.bus) for (const g of Object.values(this.bus)) { g.gain.cancelScheduledValues(this.ctx.currentTime); g.gain.setTargetAtTime(m ? 0 : 1, this.ctx.currentTime, 0.05); }
   }
   private load(url: string) {
     let p = this.cache.get(url);
@@ -45,6 +45,12 @@ class AudioManager {
     const src = this.ctx.createBufferSource(), g = this.ctx.createGain();
     src.buffer = buf; g.gain.value = volume;
     src.connect(g).connect(this.bus.sfx); src.start();
+  }
+  /** The music and the weather fall silent for a while. What is heard over it is left alone. */
+  hush(seconds: number) {
+    if (!this.ctx || !this.bus || this.muted) return;
+    const g = this.bus.music.gain, at = this.ctx.currentTime;
+    g.cancelScheduledValues(at); g.setTargetAtTime(0.03, at, 0.12); g.setTargetAtTime(1, at + seconds, 1.4);
   }
   /** A struck stone or bell: a low hum with the higher rings dying away first. */
   tone(hz: number, volume = 0.5) {

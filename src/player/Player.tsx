@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, DoorOpen, NotebookPen, Undo2 } from 'lucide-react';
 import { forwardRef, useEffect, useRef, type ReactNode } from 'react';
 import { audio } from '../audio/AudioManager';
-import { doorTotal, hasJournal, hasScares, resolveLayer } from '../engine/logic';
+import { doorTotal, hasJournal, resolveLayer, scareWord, taskList, wayTo } from '../engine/logic';
 import { useGameStore } from '../store/useGameStore';
 import { Modal } from '../ui/Modal';
 import { usePhone, useTall } from '../ui/phone';
@@ -15,7 +15,7 @@ import { InspectModal } from './InspectModal';
 import { InventoryDock } from './InventoryDock';
 import { Journal } from './Journal';
 import { PuzzleHost } from './puzzles/PuzzleHost';
-import { Scare } from './Scare';
+import { Dread, Scare } from './Scare';
 import { Scorecard } from './Scorecard';
 import { Stage } from './Stage';
 import { Tasks } from './Tasks';
@@ -31,7 +31,7 @@ export function Player() {
   useEffect(() => {
     if (!level) return;
     const layers = level.views.flatMap((v) => v.layers.flatMap((l) => [l.src, ...l.states.map((s) => s.src ?? '')])).filter(Boolean), srcs = new Set<string>();
-    level.puzzles.forEach((p) => { if (p.type === 'clutter' && p.image) layers.push(p.image); if (p.type === 'place') srcs.add(p.image ?? ''); });
+    level.puzzles.forEach((p) => { if ((p.type === 'clutter' || p.type === 'turn') && p.image) layers.push(p.image); if (p.type === 'rub') layers.push(p.image, p.under); if (p.type === 'tell') p.steps.forEach((s) => s.image && layers.push(s.image)); if (p.type === 'place') srcs.add(p.image ?? ''); });
     for (const [, src] of JSON.stringify(level.views).matchAll(/"type":"scare","image":"([^"]+)"/g)) srcs.add(src);
     level.items.forEach((i) => { srcs.add(i.icon); if (i.spin) srcs.add(i.spin.src); });
     level.journal.people.forEach((p) => srcs.add(p.portrait ?? ''));
@@ -54,6 +54,8 @@ export function Player() {
   }, []);
 
   const back = view?.nav.back ?? (view?.kind === 'closeup' ? view.parentId : undefined);
+  // Nothing left to do here: point out the way to the place that has something.
+  const tasks = level && taskList(level, g.play), way = tasks?.next && tasks.here.every((l) => l.done) ? wayTo(level!, g.play, tasks.next)?.arrow : undefined;
   const nameOf = (id?: string) => level?.views.find((v) => v.id === id)?.name;
 
   useEffect(() => {
@@ -89,20 +91,21 @@ export function Player() {
       <img src={assets.picture(resolveLayer(view.layers.find((l) => l.depth === 'background') ?? view.layers[0], play).src)} alt="" aria-hidden className={`absolute inset-0 size-full object-cover ${phone ? 'scale-110 opacity-30 blur-3xl' : 'scale-105 opacity-75 blur-2xl'}`} />
       {/* On a computer the scene is as large as the window allows and its sides melt into the dark. On a phone it sits between the controls. */}
       <div className={`absolute wide:inset-y-0 wide:right-[66px] wide:left-[58px] tall:inset-x-0 tall:top-[60px] tall:bottom-[82px] ${phone ? '' : 'inset-0'}`}>
-      <Stage framed={phone && !tall} soft={!phone} pan={tall} view={view} play={play} assets={assets} zoom={g.zoom} lantern={g.lantern} equippedIcon={held && assets.resolve(held.icon)} onHotspot={g.clickHotspot} />
+      <Stage framed={phone && !tall} soft={!phone} hushed={!!g.dread} pan={tall} view={view} play={play} assets={assets} zoom={g.zoom} lantern={g.lantern} equippedIcon={held && assets.resolve(held.icon)} onHotspot={g.clickHotspot} />
         <div className={`pointer-events-none absolute inset-x-0 z-20 flex justify-center px-6 phone:px-2 ${g.captionHigh ? 'top-[76px] phone:top-2' : 'bottom-6 phone:bottom-2'}`} aria-live="polite">
           <AnimatePresence mode="popLayout">{line && <Caption key={line.text} text={line.text} speaker={line.speaker} face={face ? assets.resolve(face) : undefined} more={g.dialogue.length > 1} high={g.captionHigh} />}</AnimatePresence>
         </div>
       </div>
+      <Dread />
       <Tasks />
       <TopBar />
-      {view.nav.left && <Arrow side="left" label={nameOf(view.nav.left)!} onClick={() => g.navigate(view.nav.left!, 'pan-left')} />}
-      {view.nav.right && <Arrow side="right" label={nameOf(view.nav.right)!} onClick={() => g.navigate(view.nav.right!, 'pan-right')} />}
+      {view.nav.left && <Arrow side="left" next={way === 'left'} label={nameOf(view.nav.left)!} onClick={() => g.navigate(view.nav.left!, 'pan-left')} />}
+      {view.nav.right && <Arrow side="right" next={way === 'right'} label={nameOf(view.nav.right)!} onClick={() => g.navigate(view.nav.right!, 'pan-right')} />}
       <AnimatePresence>
         {back && (
           <motion.button key={back} initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} onClick={() => g.navigate(back, 'out')} data-testid="step-back"
-            className={`group glass btn absolute bottom-4 left-3 z-30 h-11 hover:text-brass-lit w-11 px-0 phone:w-auto phone:px-4 wide:bottom-2 wide:left-[7px] wide:w-11 wide:px-0 tall:top-[66px] tall:bottom-auto tall:left-2`}><Undo2 size={18} className="shrink-0" />{phone ? <><span className="wide:sr-only">Step back</span><span className={`truncate text-mist wide:sr-only ${g.play.equipped ? 'tall:sr-only' : 'tall:max-w-[52vw]'}`}>to {nameOf(back)}</span></>
-            : <span className="glass pointer-events-none absolute left-full ml-2 rounded-md px-2.5 py-1 text-[13px] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">Step back to {nameOf(back)}</span>}</motion.button>
+            className={`group glass btn absolute bottom-4 left-3 z-30 h-11 hover:text-brass-lit w-11 px-0 phone:w-auto phone:px-4 wide:bottom-2 wide:left-[7px] wide:w-11 wide:px-0 tall:top-[66px] tall:bottom-auto tall:left-2 ${way === 'back' ? 'signpost !text-brass-lit' : ''}`}><Undo2 size={18} className="shrink-0" />{phone ? <><span className="wide:sr-only">Step back</span><span className={`truncate text-mist wide:sr-only ${g.play.equipped ? 'tall:sr-only' : 'tall:max-w-[52vw]'}`}>to {nameOf(back)}</span></>
+            : <span className={`glass pointer-events-none absolute left-full ml-2 rounded-md whitespace-nowrap px-2.5 py-1 text-[13px] ${way === 'back' ? '' : 'opacity-0'} transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100`}>Step back to {nameOf(back)}</span>}</motion.button>
         )}
       </AnimatePresence>
       {/* On a phone news arrives at the top, clear of the floor and of what people say. */}
@@ -122,7 +125,7 @@ export function Player() {
           <Modal label={level.title} closeOnBackdrop={false} className="!max-h-[calc(100dvh-3rem)] w-[min(560px,calc(100vw-3rem))] overflow-y-auto px-10 py-9 text-center max-md:px-6">
             <h1 className="font-display text-3xl font-bold text-ivory">{level.title}</h1>
             <p className="mt-5 font-note text-xl leading-relaxed whitespace-pre-line text-ivory/85">{level.intro}</p>
-            {level.contentNote && <div className="mt-6 rounded-lg border border-line bg-obsidian/60 px-5 py-4 text-left text-[14px] text-ivory/85"><p>{level.contentNote}</p>{hasScares(level) && <label className="mt-3 flex min-h-8 cursor-pointer items-center gap-3"><input type="checkbox" className="size-5 accent-brass" checked={g.calm} onChange={g.toggleCalm} />Turn off sudden scares</label>}</div>}
+            {level.contentNote && <div className="mt-6 rounded-lg border border-line bg-obsidian/60 px-5 py-4 text-left text-[14px] text-ivory/85"><p>{level.contentNote}</p>{scareWord(level) && <label className="mt-3 flex min-h-8 cursor-pointer items-center gap-3"><input type="checkbox" className="size-5 accent-brass" checked={g.calm} onChange={g.toggleCalm} />Turn off {scareWord(level)}</label>}</div>}
             <button className="btn-brass mt-8 mb-1 h-11 px-7 text-[15px]" onClick={() => { audio.unlock(); g.beginPlay(); }}>Look around</button>
           </Modal>
         )}
@@ -131,14 +134,14 @@ export function Player() {
   );
 }
 
-function Arrow({ side, label, onClick }: { side: 'left' | 'right'; label: string; onClick: () => void }) {
+function Arrow({ side, label, next, onClick }: { side: 'left' | 'right'; label: string; next?: boolean; onClick: () => void }) {
   const Icon = side === 'left' ? ChevronLeft : ChevronRight;
   return (
     <button onClick={onClick} aria-label={`Go to ${label}`} data-testid={`nav-${side}`}
       className={`group absolute top-1/2 z-30 -translate-y-1/2 ${side === 'left' ? 'left-3 tall:left-1 wide:left-[62px]' : 'right-3 tall:right-1 wide:right-[70px]'}`}>
-      <span className="glass grid h-16 w-11 place-items-center rounded-lg text-ivory wide:h-14 wide:w-9 transition-colors group-hover:text-brass-lit"><Icon size={24} /></span>
+      <span className={`glass grid h-16 w-11 place-items-center rounded-lg wide:h-14 wide:w-9 transition-colors group-hover:text-brass-lit ${next ? 'signpost text-brass-lit' : 'text-ivory'}`}><Icon size={24} /></span>
       {/* Out of the layout, so the hidden label never blocks hotspots beside the arrow. */}
-      <span className={`glass pointer-events-none absolute top-1/2 -translate-y-1/2 rounded-md px-2.5 py-1 text-[13px] whitespace-nowrap opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 ${side === 'left' ? 'left-full ml-2' : 'right-full mr-2'}`}>{label}</span>
+      <span className={`glass pointer-events-none absolute top-1/2 -translate-y-1/2 rounded-md px-2.5 py-1 text-[13px] whitespace-nowrap ${next ? '' : 'opacity-0'} transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 ${side === 'left' ? 'left-full ml-2' : 'right-full mr-2'}`}>{label}</span>
     </button>
   );
 }

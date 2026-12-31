@@ -35,10 +35,14 @@ PUZZLES
 - sluice: 2 to 5 gates that add or take away steps of water. start, goal and max are whole numbers, and some order of gates must reach goal without passing 0 or max.
 - mirrors: a board of squares where the player turns mirrors to carry light from source to target. A mirror leans like / and like \\\\ once turned. Leave it unlit at the start.
 - clutter: 5 to 8 targets, each a polygon inside the puzzle image.
+- turn: a picture cut into squares or rings that have been turned round. crop picks the part of the picture, and its height is worked out from the pieces.
+- rub: two pictures of the same place. Rubbing the upper one uncovers the lower one. spots are the things that are only in the upper one.
+- tune: one to three sliders that bring a recording in. lines are the words that come clear.
+- tell: the story, one step at a time. Give every wrong answer a reply that says why it is wrong and where to look.
 
 DESIGN RULES
 - Build one chain of 6 to 10 steps that can always be finished. Every code or symbol order must be discoverable inside the room.
-- Include at least one combination of two items and at least three of the eight puzzle types.
+- Include at least one combination of two items and at least three of the twelve puzzle types.
 - One hotspot must end the game with {"type":"winGame"}.
 - tasks is a checklist for each place: { id, text, viewIds, when, done }. A line is listed in viewIds once "when" passes and ticks itself off once "done" passes. Say what to do there in plain words, without giving the answer away.
 - Notes can be written on torn spiral notebook pages with "paper": "spiral" and an "ink". Placing puzzles take the same "paper". journal.look can be "casefile" for a mystery.

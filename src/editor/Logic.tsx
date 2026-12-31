@@ -7,7 +7,7 @@ import { useGameStore } from '../store/useGameStore';
 import { AddButton, FlagInput, Num, Select, Slider, Text, UploadButton } from './controls';
 
 const CONDITIONS = [['hasItem', 'Player has'], ['notHasItem', 'Player does not have'], ['itemEquipped', 'Player is holding'], ['flagEquals', 'Flag is'], ['puzzleSolved', 'Puzzle is solved'], ['clueFound', 'Clue is in the journal'], ['doorFound', 'Door is on the map'], ['doorsFound', 'Number of doors found']] as const;
-const ACTIONS = [['showDialogue', 'Show dialogue'], ['giveItem', 'Give item'], ['consumeItem', 'Take item away'], ['setFlag', 'Set flag'], ['navigateToView', 'Go to view'], ['openPuzzle', 'Open puzzle'], ['addClue', 'Add to journal'], ['markDoor', 'Mark door on the map'], ['playSound', 'Play sound'], ['startChapter', 'Start chapter'], ['scare', 'Sudden scare'], ['winGame', 'Win the game']] as const;
+const ACTIONS = [['showDialogue', 'Show dialogue'], ['giveItem', 'Give item'], ['consumeItem', 'Take item away'], ['setFlag', 'Set flag'], ['navigateToView', 'Go to view'], ['openPuzzle', 'Open puzzle'], ['addClue', 'Add to journal'], ['markDoor', 'Mark door on the map'], ['playSound', 'Play sound'], ['startChapter', 'Start chapter'], ['scare', 'Sudden scare'], ['dread', 'Somebody is there'], ['winGame', 'Win the game']] as const;
 
 const opts = (l: { id: string; name?: string; title?: string }[]) => l.map((x) => [x.id, x.name ?? x.title ?? x.id] as const);
 const firstOr = (l: { id: string }[]) => l[0]?.id;
@@ -33,6 +33,7 @@ function newAction(type: Action['type'], l: LevelDefinition): Action | null {
     case 'addClue': { const c = firstOr(l.journal.clues); return c ? { type, clueId: c } : null; }
     case 'playSound': return { type, src: '/audio/success.mp3', volume: 0.6 };
     case 'scare': return { type, seconds: 1.6 };
+    case 'dread': return { type, seconds: 6 };
     case 'winGame': return { type };
   }
 }
@@ -93,6 +94,7 @@ export function ActionList({ value, onChange }: { value: Action[]; onChange: (v:
             {a.type === 'markDoor' && <Select aria-label="Door" value={a.doorId} options={opts(level.map?.doors ?? [])} onChange={(doorId) => set(i, { ...a, doorId })} />}
             {a.type === 'addClue' && <><Select aria-label="Clue" value={a.clueId} options={opts(level.journal.clues)} onChange={(clueId) => set(i, { ...a, clueId })} /><label className="flex items-center gap-2 px-1 text-xs text-mist"><input type="checkbox" className="accent-brass" checked={!!a.quiet} onChange={(e) => set(i, { ...a, quiet: e.target.checked })} />Do not announce it</label></>}
             {a.type === 'setFlag' && <><FlagInput flags={flags} value={a.flag} onChange={(flag) => set(i, { ...a, flag })} /><FlagValueInput value={a.value} onChange={(v) => set(i, { ...a, value: v })} /></>}
+            {a.type === 'dread' && <><p className="px-1 text-xs text-mist">The music falls silent and the edges of the picture go dark. Use it when somebody is standing there.</p><Slider label="Seconds" min={1} max={20} value={a.seconds} onChange={(seconds) => set(i, { ...a, seconds })} /><UploadButton compact kind="audio" label={a.sound ? 'Replace sound' : 'Add sound'} onUploaded={(sound) => set(i, { ...a, sound })} /></>}
             {a.type === 'scare' && <><p className="px-1 text-xs text-mist">The screen goes black, then comes back. Players can turn these off.</p><Slider label="Seconds" min={0.5} max={8} step={0.1} value={a.seconds} onChange={(seconds) => set(i, { ...a, seconds })} /><div className="flex flex-wrap gap-2"><UploadButton compact kind="image" label={a.image ? 'Replace picture' : 'Add picture'} onUploaded={(image) => set(i, { ...a, image })} /><UploadButton compact kind="audio" label={a.sound ? 'Replace sound' : 'Add sound'} onUploaded={(sound) => set(i, { ...a, sound })} /></div></>}
             {a.type === 'playSound' && <><p className="truncate px-1 font-mono text-xs text-mist" title={a.src}>{a.src.split('/').pop()}</p><div className="flex items-center gap-2"><button className="btn-line h-7 px-2 text-xs" onClick={() => void new Audio(assets.resolve(a.src)).play()}>Listen</button><UploadButton compact kind="audio" label="Replace sound" onUploaded={(src) => set(i, { ...a, src })} /></div><Slider label="Volume" min={0} max={1} step={0.05} value={a.volume ?? 0.6} onChange={(volume) => set(i, { ...a, volume })} /></>}
           </Row>

@@ -152,6 +152,7 @@ function HotspotInspector({ hotspot, view }: { hotspot: Hotspot; view: View }) {
         <div className="space-y-3">
           <Field label="Label" hint="Shown when the player points at it"><Text value={hotspot.label} maxLength={80} onChange={(n) => set((h) => { h.label = n; }, 'label')} /></Field>
           <Field label="Cursor"><Select value={hotspot.cursor} options={[['inspect', 'Magnifying glass'], ['grab', 'Hand'], ['gear', 'Gear'], ['navigate', 'Footsteps'], ['talk', 'Speech bubble']]} onChange={(c) => set((h) => { h.cursor = c; })} /></Field>
+          <Field label="Sign" hint="Always on show, for a way out that is easy to miss"><Text value={hotspot.signpost ?? ''} maxLength={40} placeholder="None" onChange={(t) => set((h) => { if (t) h.signpost = t; else delete h.signpost; }, 'signpost')} /></Field>
           <Field label="Moves with layer"><Select value={hotspot.layerId ?? ''} options={[['', 'Background'], ...view.layers.map((l) => [l.id, l.name] as const)]} onChange={(l: string) => set((h) => { if (l) h.layerId = l; else delete h.layerId; })} /></Field>
         </div>
       </Section>

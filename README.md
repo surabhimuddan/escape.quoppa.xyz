@@ -21,7 +21,7 @@ It designs the puzzles, draws the art and tests that the room can be finished. [
 
 ## What you can do
 
-- **Play.** Parallax rooms, close-ups, an inventory you can drag and combine, 360° item inspection, eight puzzle types, two-step hints, a journal for clues and suspects, a house map with numbered doors, a torch mode, a pausing timer and a shareable scorecard.
+- **Play.** Parallax rooms, close-ups, an inventory you can drag and combine, 360° item inspection, twelve puzzle types, two-step hints, a journal for clues and suspects, a house map with numbered doors, a torch mode, a pausing timer and a shareable scorecard.
 - **Edit.** Switch between Play and Edit at any time. Draw hotspots on the stage, stack layers, wire conditions to actions, and preview any story state by flipping flags.
 - **Generate.** The AI Level Architect copies a prompt with the full JSON schema. Paste the reply back and the studio draws placeholder art, so the room is playable at once.
 - **Keep.** Edits save themselves in your browser and appear as cartridges on the home shelf. Editing a built-in room makes your own copy.

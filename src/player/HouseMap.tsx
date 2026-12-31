@@ -6,6 +6,7 @@ import { doorTotal, travelTo } from '../engine/logic';
 import { useGameStore } from '../store/useGameStore';
 import type { HousePlan, Point } from '../types/level.schema';
 import { Modal } from '../ui/Modal';
+import { SpiralSheet } from '../ui/Spiral';
 import { stains } from '../ui/stains';
 
 const W = 1000, H = 562.5;
@@ -20,7 +21,8 @@ function middle(poly: Point[]): Point {
 /** The plan drawn in ink. Shared by the player and the editor, which shows every door. */
 export function Plan({ map, doors, viewId, visited, assets, selected, children }: { map: HousePlan; doors: string[]; viewId?: string; visited?: string[]; assets: AssetStore; selected?: string; children?: ReactNode }) {
   return (
-    <div style={stains('map')} className="paper relative aspect-video w-full overflow-hidden rounded-md" data-testid="plan">
+    <div style={map.paper === 'spiral' ? undefined : stains('map')} className={`relative aspect-video w-full overflow-hidden ${map.paper === 'spiral' ? '' : 'paper rounded-md'}`} data-testid="plan">
+      {map.paper === 'spiral' && <SpiralSheet>{null}</SpiralSheet>}
       {map.image && <img src={assets.resolve(map.image)} alt="" className="absolute inset-0 size-full object-cover" draggable={false} />}
       <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 size-full font-hand" aria-hidden>
         {map.rooms.map((r) => {

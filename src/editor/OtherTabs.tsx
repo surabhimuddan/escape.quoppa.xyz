@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AudioLines, Combine, Crosshair, KeyRound, LayoutGrid, LockKeyhole, ScanSearch, ScrollText, X, FlipHorizontal2, Waves } from 'lucide-react';
+import { AudioLines, Combine, Crosshair, KeyRound, LayoutGrid, LockKeyhole, ScanSearch, ScrollText, X, FlipHorizontal2, Waves, Eraser, ListChecks, RotateCw, SlidersHorizontal } from 'lucide-react';
 import { mirrorAnswer, sluiceMoves, traceLight } from '../engine/solve';
 import type { Chapter, Hint, Item, LevelDefinition, MirrorsPuzzle, PlacePuzzle, Puzzle, SluicePuzzle, Task, TonesPuzzle, View } from '../types/level.schema';
 import { allFlags, uniqueId } from '../engine/edit';
@@ -10,6 +10,7 @@ import { useEditorStore } from '../store/useEditorStore';
 import { useGameStore } from '../store/useGameStore';
 import { GLYPH_NAMES } from '../ui/Glyph';
 import { AddButton, DeleteButton, Field, FlagInput, ImageField, Num, Section, Select, Slider, Text, UploadButton } from './controls';
+import { HandsOnFields } from './HandsOn';
 import { ActionList, ConditionList } from './Logic';
 import { ListRow } from './SceneTab';
 
@@ -80,7 +81,7 @@ export function ItemsInspector() {
 }
 
 /* Puzzles */
-const KINDS = { keypad: ['Keypad', KeyRound], dial: ['Dial', LockKeyhole], note: ['Note', ScrollText], clutter: ['Hidden objects', ScanSearch], place: ['Placing', LayoutGrid], tones: ['Musical stones', AudioLines], sluice: ['Water gates', Waves], mirrors: ['Mirrors', FlipHorizontal2] } as const;
+const KINDS = { keypad: ['Keypad', KeyRound], dial: ['Dial', LockKeyhole], note: ['Note', ScrollText], clutter: ['Hidden objects', ScanSearch], place: ['Placing', LayoutGrid], tones: ['Musical stones', AudioLines], sluice: ['Water gates', Waves], mirrors: ['Mirrors', FlipHorizontal2], turn: ['Turned picture', RotateCw], rub: ['Rubbing out', Eraser], tune: ['Tuning in', SlidersHorizontal], tell: ['Telling the story', ListChecks] } as const;
 export function PuzzlesList() {
   const level = useLevel(), { puzzleId, setPuzzle, edit } = useEditorStore();
   const add = (type: Puzzle['type']) => {
@@ -93,6 +94,10 @@ export function PuzzlesList() {
       : type === 'sluice' ? { ...base, type, title: 'New water gates', prompt: 'Bring the water to the door.', start: 10, max: 10, goal: 4, gates: [{ id: 'gate-1', label: 'Fish', glyph: 'fish', change: -3 }, { id: 'gate-2', label: 'Turtle', glyph: 'turtle', change: -2 }, { id: 'gate-3', label: 'Crocodile', glyph: 'crocodile', change: 2 }] }
       : type === 'mirrors' ? { ...base, type, title: 'New mirrors', prompt: 'Bring the light to the lamp.', cols: 6, rows: 4, source: { col: 0, row: 3, dir: 'right' }, target: { col: 5, row: 0, label: '' }, mirrors: [{ id: 'mirror-1', col: 3, row: 3, turned: true }, { id: 'mirror-2', col: 3, row: 0, turned: true }], walls: [] }
       : type === 'tones' ? { ...base, type, title: 'New musical stones', prompt: 'Strike them from the lowest to the highest.', pillars: [[1, 392], [2, 196], [3, 294]].map(([n, hz]) => ({ id: `stone-${n}`, label: `Stone ${n}`, hz, size: 1 - (hz - 196) / 220 })), solution: ['stone-2', 'stone-3', 'stone-1'] }
+      : type === 'turn' ? { ...base, type, title: 'New turned picture', prompt: '', image: view.layers[0].src, crop: { x: 25, y: 0, w: 50 }, cut: 'squares', cols: 3, rows: 3, rings: 4 }
+      : type === 'rub' ? { ...base, type, title: 'New rubbing puzzle', prompt: '', image: view.layers[0].src, under: view.layers[0].src, spots: [{ id: 'spot-1', x: 50, y: 50, rx: 10, ry: 10, text: '' }], brush: 6 }
+      : type === 'tune' ? { ...base, type, title: 'New recording', prompt: '', knobs: [{ id: 'knob-1', label: 'Speed', start: 15, answer: 60 }, { id: 'knob-2', label: 'Volume', start: 90, answer: 40 }], lines: ['Write what can be heard.'] }
+      : type === 'tell' ? { ...base, type, title: 'What happened', prompt: '', steps: [{ id: 'step-1', label: '', text: 'What happened first?', choices: [{ text: 'This', right: true, reply: '' }, { text: 'That', right: false, reply: 'Say why it cannot be.' }] }] }
       : { ...base, type, title: 'New search', image: view.layers[0].src, prompt: '', targets: [{ id: 'target-1', label: 'First object', polygon: [{ x: 44, y: 42 }, { x: 56, y: 42 }, { x: 56, y: 60 }, { x: 44, y: 60 }] }] };
     edit((l) => { l.puzzles.push(p); });
     setPuzzle(id);
@@ -147,6 +152,7 @@ export function PuzzlesInspector() {
           {p.type === 'sluice' && <SluiceFields p={p} set={(fn, k) => set((d) => { if (d.type === 'sluice') fn(d); }, k)} />}
           {p.type === 'mirrors' && <MirrorsFields p={p} set={(fn, k) => set((d) => { if (d.type === 'mirrors') fn(d); }, k)} />}
           {p.type === 'tones' && <TonesFields p={p} set={(fn, k) => set((d) => { if (d.type === 'tones') fn(d); }, k)} />}
+          <HandsOnFields p={p} set={set} />
           {p.type === 'clutter' && <>
             <ImageField label="Scene" src={p.image} onChange={(s) => set((d) => { if (d.type === 'clutter') d.image = s; })} />
             <div><span className="mb-1.5 block text-xs font-medium text-mist">Objects to find</span>

@@ -8,9 +8,9 @@ import { SpiralSheet } from '../ui/Spiral';
 
 /** What there is to do here, on a page torn out of a notebook. It ticks itself off. */
 export function Tasks() {
-  const { level, play, tasksOpen, toggleTasks } = useGameStore();
+  const { level, play, tasksOpen, toggleTasks, dread } = useGameStore();
   const phone = usePhone(), hold = useRef(false), seen = useRef(new Set<string>()), [peek, setPeek] = useState(false);
-  const { here, next } = level ? taskList(level, play) : { here: [], next: undefined };
+  const { here, next, nextTask } = level ? taskList(level, play) : { here: [], next: undefined, nextTask: undefined };
   // It unfolds by itself when there is something new on it or something gets ticked, and then folds up again.
   const news = here.map((l) => l.task.id + (l.done ? '+' : '')).join();
   useEffect(() => {
@@ -38,7 +38,7 @@ export function Tasks() {
     <SpiralSheet small rule={27} className={`overflow-y-auto py-[14px] pr-3 pl-11 font-hand text-[18px] text-[#2b2a33] ${phone ? 'max-h-[calc(100dvh-90px)] wide:max-h-[calc(100dvh-16px)]' : 'max-h-[calc(100dvh-230px)]'}`}>
       <h2 className="text-[21px] text-[#7c2320]">{here.length ? 'To do here' : 'Nothing to do here'}</h2>
       <ul>{here.map((l) => <Line key={l.task.id} line={l} />)}</ul>
-      {(all || !here.length) && <p className="mt-[27px] text-[#34507e]" data-testid="tasks-next">{elsewhere ? `Next: ${elsewhere}` : 'That is everything.'}</p>}
+      {(all || !here.length) && <p className="mt-[27px] text-[#34507e]" data-testid="tasks-next">{elsewhere ? `Next: ${elsewhere}` : 'That is everything.'}{elsewhere && nextTask && <span className="block text-[#2b2a33]">{nextTask.text}</span>}</p>}
     </SpiralSheet>
   );
   if (phone) return (
@@ -51,7 +51,7 @@ export function Tasks() {
     </AnimatePresence>
   );
   return (
-    <aside className="absolute top-[70px] left-3 z-30" aria-label="Checklist" data-testid="tasks" onPointerEnter={() => { hold.current = true; }} onPointerLeave={() => { hold.current = false; }}>
+    <aside className={`absolute top-[70px] left-3 z-30 transition-opacity duration-500 ${dread ? 'pointer-events-none opacity-0' : ''}`} aria-label="Checklist" data-testid="tasks" onPointerEnter={() => { hold.current = true; }} onPointerLeave={() => { hold.current = false; }}>
       <AnimatePresence mode="wait" initial={false}>
         {tasksOpen || peek ? (
           <motion.div key="page" className="relative w-[258px]" style={{ transformOrigin: '0 0' }} initial={{ opacity: 0, rotateX: -70, rotate: -2 }} animate={{ opacity: 1, rotateX: 0, rotate: -0.7 }} exit={{ opacity: 0, rotateX: -70, transition: { duration: 0.18 } }} transition={{ type: 'spring', stiffness: 240, damping: 25 }}>
@@ -62,7 +62,7 @@ export function Tasks() {
           <motion.button key="strip" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0, rotate: -0.7 }} exit={{ opacity: 0, transition: { duration: 0.12 } }} onClick={toggleTasks} aria-label={`Checklist, ${count || 'nothing here'}`} title="Unfold the checklist (T)"
             className="block w-[292px] text-left opacity-90 transition-[filter] hover:brightness-110">
             <SpiralSheet small lines={false} className="flex items-start gap-2 py-2 pr-3 pl-9 font-hand text-[16px] leading-[1.15] text-[#2b2a33]">
-              <span className="min-w-0 flex-1">{now ? now.task.text : elsewhere ? <span className="text-[#34507e]">Next: {elsewhere}</span> : 'That is everything.'}</span>
+              <span className="min-w-0 flex-1">{now ? now.task.text : elsewhere ? <><span className="text-[#34507e]">Next: {elsewhere}</span>{nextTask && <span className="block">{nextTask.text}</span>}</> : 'That is everything.'}</span>
               {here.length > 0 && <span className="shrink-0 text-[#7c2320]">{done}/{here.length}</span>}
             </SpiralSheet>
           </motion.button>
@@ -83,7 +83,7 @@ function Line({ line: { task, done } }: { line: TaskLine }) {
         <path d="M3.2 3.6 16.6 2.8 17.2 16.4 2.7 17.1Z" stroke="#4a4a58" strokeWidth="1.3" />
         {done && <motion.path {...draw} d="M4.6 10.4 8.6 15.2 18.6 .8" stroke="#a8322c" strokeWidth="2.6" />}
       </svg>
-      <span className={`transition-colors duration-700 ${done ? 'text-[#2b2a33]/45 line-through decoration-[#a8322c]/60 decoration-[1.5px]' : ''}`}>{task.text}</span>
+      <span className={`block transition-colors duration-700 ${done ? 'truncate text-[#2b2a33]/45 line-through decoration-[#a8322c]/60 decoration-[1.5px]' : ''}`}>{task.text}</span>
       <span className="sr-only">{done ? ', done' : ', still to do'}</span>
     </li>
   );

@@ -1,4 +1,4 @@
-import type { MirrorsPuzzle, SluicePuzzle } from '../types/level.schema';
+import type { MirrorsPuzzle, SluicePuzzle, TunePuzzle, TurnPuzzle } from '../types/level.schema';
 
 /** The water after turning one gate, or null if it will not turn. */
 export function turnGate(p: Pick<SluicePuzzle, 'max'>, level: number, change: number): number | null {
@@ -43,3 +43,12 @@ export function mirrorAnswer(p: Parameters<typeof traceLight>[0]): string[] | nu
   for (let n = 0; n < 2 ** p.mirrors.length; n++) { const on = p.mirrors.filter((_, i) => n & (1 << i)).map((m) => m.id); if (traceLight(p, on).lit) return on; }
   return null;
 }
+
+/** How each piece of a turned picture lies at the start. Most of them are wrong, and never all in the same way. */
+export function startTurns(p: Pick<TurnPuzzle, 'cut' | 'cols' | 'rows' | 'rings'>): number[] {
+  if (p.cut === 'rings') return Array.from({ length: p.rings }, (_, i) => [3, 8, 5, 10, 4, 7][i]);
+  return Array.from({ length: p.cols * p.rows }, (_, i) => (i % 5 === 3 ? 0 : 1 + ((i * 7 + 2) % 3)));
+}
+/** How much of a recording can be made out, from 0 to 1. */
+export const clearness = (p: Pick<TunePuzzle, 'knobs'>, at: number[]) =>
+  p.knobs.reduce((n, k, i) => n * Math.max(0, 1 - Math.abs(at[i] - k.answer) / 60), 1) ** (1.6 / p.knobs.length);

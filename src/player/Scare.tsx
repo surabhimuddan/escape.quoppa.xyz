@@ -1,7 +1,21 @@
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { useGameStore } from '../store/useGameStore';
 
+/** Somebody is there. The dark closes in from the edges, in time with a heart, and lets go again. */
+export function Dread() {
+  const { dread, endDread, calm } = useGameStore(), still = useReducedMotion() || calm;
+  useEffect(() => { if (!dread) return; const t = window.setTimeout(endDread, dread.seconds * 1000); return () => clearTimeout(t); }, [dread, endDread]);
+  return (
+    <AnimatePresence>
+      {dread && (
+        <motion.div key="dread" data-testid="dread" aria-hidden className="pointer-events-none absolute inset-0 z-10" initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { duration: still ? 1.5 : 0.35 } }} exit={{ opacity: 0, transition: { duration: 2.2 } }}>
+          <div className={`dread absolute inset-0 ${still ? '' : 'dread-beat'}`} />
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
 /** Black at once, then slowly back. With sudden scares turned off it darkens gently instead. */
 export function Scare() {
   const { scare, calm, assets, endScare } = useGameStore();

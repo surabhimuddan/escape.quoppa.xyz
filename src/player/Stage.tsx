@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperti
 import type { Hotspot, Layer, View } from '../types/level.schema';
 import { isHotspotActive, resolveLayer, type PlayState } from '../engine/logic';
 import type { AssetStore } from '../engine/assets';
+import { DoorOpen } from 'lucide-react';
 import { audio } from '../audio/AudioManager';
 import { isTouch, nearest } from '../ui/phone';
 import { Dust } from './Dust';
@@ -28,6 +29,8 @@ export interface StageProps {
   framed?: boolean;
   /** Let the sides of the scene melt into what is behind it, so a wide window has no black bars. */
   soft?: boolean;
+  /** Take the signs away for a moment. */
+  hushed?: boolean;
   /** Make the scene wider than the container and swipe to look around. For phones held upright. */
   pan?: boolean;
   lantern?: boolean;
@@ -63,7 +66,7 @@ const variants = {
   exit: (z: Zoom) => ({ opacity: 0, x: z.dir === 'pan-left' ? '7%' : z.dir === 'pan-right' ? '-7%' : 0, scale: z.dir === 'in' ? 1.7 : z.dir === 'out' ? 0.88 : 1 }),
 };
 
-export function Stage({ view, play, assets, zoom = { x: 50, y: 50, dir: 'turn' }, onHotspot, frozen, cover, framed, soft, pan, lantern, equippedIcon, hiddenLayers, children }: StageProps) {
+export function Stage({ view, play, assets, zoom = { x: 50, y: 50, dir: 'turn' }, onHotspot, frozen, cover, framed, soft, hushed, pan, lantern, equippedIcon, hiddenLayers, children }: StageProps) {
   const { ref, box } = useStageBox(cover, pan);
   const px = useMotionValue(0), py = useMotionValue(0);
   const sx = useSpring(px, { stiffness: 60, damping: 18, mass: 0.6 }), sy = useSpring(py, { stiffness: 60, damping: 18, mass: 0.6 });
@@ -103,7 +106,7 @@ export function Stage({ view, play, assets, zoom = { x: 50, y: 50, dir: 'turn' }
           <motion.div key={view.id} custom={zoom} variants={variants} initial="enter" animate="show" exit="exit" transition={transition}
             className="absolute inset-0" style={{ transformOrigin: `${zoom.x}% ${zoom.y}%` }}>
             <div className="absolute inset-0" style={{ transform: frozen ? undefined : `scale(${OVERSCAN})` }}>
-              <ViewContents {...{ view, play, assets, box, sx, sy, frozen, hiddenLayers, onHotspot }} hoverId={live?.id} onHover={setHover} />
+              <ViewContents {...{ view, play, assets, box, sx, sy, frozen, hushed, hiddenLayers, onHotspot }} hoverId={live?.id} onHover={setHover} />
             </div>
           </motion.div>
         </AnimatePresence>
@@ -118,11 +121,11 @@ export function Stage({ view, play, assets, zoom = { x: 50, y: 50, dir: 'turn' }
 
 interface ContentsProps {
   view: View; play: PlayState; assets: AssetStore; box: { w: number; h: number };
-  sx: MotionValue<number>; sy: MotionValue<number>; frozen?: boolean; hiddenLayers?: Set<string>;
+  sx: MotionValue<number>; sy: MotionValue<number>; frozen?: boolean; hushed?: boolean; hiddenLayers?: Set<string>;
   hoverId?: string; onHover: (h: Hotspot | null) => void; onHotspot?: StageProps['onHotspot'];
 }
 
-function ViewContents({ view, play, assets, box, sx, sy, frozen, hiddenLayers, hoverId, onHover, onHotspot }: ContentsProps) {
+function ViewContents({ view, play, assets, box, sx, sy, frozen, hushed, hiddenLayers, hoverId, onHover, onHotspot }: ContentsProps) {
   const layers = useMemo(() => [...view.layers].sort((a, b) => DEPTH[a.depth] - DEPTH[b.depth]), [view.layers]);
   const scale = box.w / 1920;
   return (
@@ -151,6 +154,9 @@ function ViewContents({ view, play, assets, box, sx, sy, frozen, hiddenLayers, h
                 onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act({ x: cx, y: cy }); } }}
               />
             </svg>
+            {h.signpost && hoverId !== h.id && !hushed && <span aria-hidden data-signpost={h.id} className="pointer-events-none absolute flex -translate-1/2 flex-col items-center gap-1.5" style={{ left: `${Math.min(86, Math.max(14, cx))}%`, top: `${cy}%` }}>
+              <i className="signpost grid size-10 place-items-center rounded-full border border-brass-lit/70 bg-[#0b0c10b8] text-brass-lit"><DoorOpen size={19} /></i>
+              <span className="caption relative text-[13px] font-medium whitespace-nowrap text-ivory">{h.signpost}</span></span>}
           </ParallaxGroup>
         );
       })}

@@ -8,7 +8,11 @@ import { Mirrors } from './Mirrors';
 import { Note } from './Note';
 import { Place } from './Place';
 import { Sluice } from './Sluice';
+import { Rub } from './Rub';
+import { Tell } from './Tell';
 import { Tones } from './Tones';
+import { Tune } from './Tune';
+import { Turn } from './Turn';
 
 export function PuzzleHost() {
   const { level, activePuzzle, assets, play, solvePuzzle, closePuzzle, markFound, place } = useGameStore();
@@ -23,6 +27,10 @@ export function PuzzleHost() {
           {p.type === 'sluice' && <Sluice puzzle={p} onSolve={solve} />}
           {p.type === 'mirrors' && <Mirrors puzzle={p} onSolve={solve} />}
           {p.type === 'tones' && <Tones puzzle={p} onSolve={solve} />}
+          {p.type === 'turn' && <Turn puzzle={p} assets={assets} onSolve={solve} />}
+          {p.type === 'tune' && <Tune puzzle={p} assets={assets} onSolve={solve} />}
+          {p.type === 'rub' && <Rub puzzle={p} assets={assets} found={play.found[p.id] ?? []} onFind={(t) => markFound(p.id, t)} onSolve={solve} />}
+          {p.type === 'tell' && <Tell puzzle={p} assets={assets} found={play.found[p.id] ?? []} onFind={(t) => markFound(p.id, t)} onSolve={solve} />}
           {p.type === 'dial' && <Dial puzzle={p} onSolve={solve} />}
           {p.type === 'note' && <Note puzzle={p} assets={assets} onDone={solve} />}
           {p.type === 'place' && <Place puzzle={p} assets={assets} placed={play.placed[p.id] ?? {}} onPlace={(piece, to) => place(p.id, piece, to)} onSolve={solve} />}

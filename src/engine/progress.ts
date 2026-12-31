@@ -23,7 +23,8 @@ export function restore(raw: unknown, level: LevelDefinition): Progress | null {
   const flags = Object.fromEntries(Object.entries(obj(p.flags)).filter(([, v]) => ['boolean', 'number', 'string'].includes(typeof v))) as PlayState['flags'];
   const found = Object.entries(obj(p.found)).flatMap(([id, ids]) => {
     const z = puzzles.get(id);
-    return z?.type === 'clutter' ? [[id, list(ids).filter((t) => z.targets.some((x) => x.id === t))] as const] : [];
+    const parts = z?.type === 'clutter' ? z.targets : z?.type === 'rub' ? z.spots : z?.type === 'tell' ? z.steps : null;
+    return parts ? [[id, list(ids).filter((t) => parts.some((x) => x.id === t))] as const] : [];
   });
   const placed = Object.entries(obj(p.placed)).flatMap(([id, board]) => {
     const z = puzzles.get(id);
