@@ -152,6 +152,9 @@ export const knownPeople = (level: LevelDefinition, s: PlayState): Person[] =>
     const now = p.later.find((x) => checkAll(x.when, s));
     return now ? { ...p, name: now.name ?? p.name, role: now.role ?? p.role, about: now.about ?? p.about, portrait: now.portrait ?? p.portrait } : p;
   });
+/** The picture beside somebody's words: the one that the journal has of them by now. */
+export const speakerFace = (level: LevelDefinition, s: PlayState, name: string): string | undefined =>
+  (knownPeople(level, s).find((p) => p.name === name) ?? level.journal.people.find((p) => p.name === name))?.portrait;
 /** What the player knows so far, oldest first. */
 export const storySoFar = (level: LevelDefinition, s: PlayState) => level.journal.story.filter((x) => checkAll(x.when, s));
 /** How the story ends for this player. */

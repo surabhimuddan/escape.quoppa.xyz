@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, DoorOpen, NotebookPen, Undo2 } from 'lucide-react';
 import { forwardRef, useEffect, useRef, type ReactNode } from 'react';
 import { audio } from '../audio/AudioManager';
-import { doorTotal, hasJournal, hasPlan, resolveLayer, scareWord, taskList, wayTo } from '../engine/logic';
+import { doorTotal, hasJournal, hasPlan, resolveLayer, scareWord, speakerFace, taskList, wayTo } from '../engine/logic';
 import { useGameStore } from '../store/useGameStore';
 import { Modal } from '../ui/Modal';
 import { usePhone, useTall } from '../ui/phone';
@@ -85,7 +85,7 @@ export function Player() {
   if (!level || !view) return null;
   const held = level.items.find((i) => i.id === play.equipped);
   const line = g.dialogue[0];
-  const face = line?.speaker && level.journal.people.find((p) => p.name === line.speaker)?.portrait;
+  const face = line?.speaker && speakerFace(level, play, line.speaker);
   const toasts = g.toasts.map((t) => {
     if (t.kind === 'item') return <ItemToast key={t.id} id={t.id} itemId={t.of} />;
     if (t.kind === 'clue') return <NoteToast key={t.id} id={t.id} icon={<NotebookPen size={22} />} title={level.journal.clues.find((c) => c.id === t.of)?.title ?? ''} text={level.journal.clues.find((c) => c.id === t.of)?.hand ? 'Somebody has written in your journal.' : 'Written in your journal. Open it to read.'} onClick={g.openJournal} />;
