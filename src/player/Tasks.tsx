@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ChevronLeft, ListChecks, X } from 'lucide-react';
+import { ChevronUp, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { taskList, type TaskLine } from '../engine/logic';
 import { useGameStore } from '../store/useGameStore';
@@ -9,9 +9,28 @@ import { SpiralSheet } from '../ui/Spiral';
 /** What there is to do here, on a page torn out of a notebook. It ticks itself off. */
 export function Tasks() {
   const { level, play, tasksOpen, toggleTasks } = useGameStore();
-  const phone = usePhone();
+  const phone = usePhone(), hold = useRef(false), seen = useRef(new Set<string>()), [peek, setPeek] = useState(false);
+  const { here, next } = level ? taskList(level, play) : { here: [], next: undefined };
+  // It unfolds by itself when there is something new on it or something gets ticked, and then folds up again.
+  const news = here.map((l) => l.task.id + (l.done ? '+' : '')).join();
+  useEffect(() => {
+    if (!news || seen.current.has(news)) return;
+    setPeek(true);
+    let left = 6500, last = performance.now();
+    const t = window.setInterval(() => {
+      seen.current.add(news);
+      const now = performance.now(), s = useGameStore.getState();
+      if (!hold.current && !document.hidden && !s.activePuzzle && !s.inspecting && !s.journalOpen && !s.mapOpen && !s.chapterOpen && !s.introOpen && !s.hintOpen) left -= now - last;
+      last = now;
+      if (left <= 0) { setPeek(false); clearInterval(t); }
+    }, 200);
+    return () => { clearInterval(t); setPeek(false); };
+  }, [news]);
+  const pinned = useRef(false);
+  useEffect(() => { if (pinned.current && !tasksOpen) setPeek(false); pinned.current = tasksOpen; }, [tasksOpen]);
+  const fold = () => { hold.current = false; setPeek(false); if (tasksOpen) toggleTasks(); };
   if (!level?.tasks.length) return null;
-  const { here, next } = taskList(level, play), done = here.filter((l) => l.done).length, all = done === here.length;
+  const now = here.find((l) => !l.done), done = here.filter((l) => l.done).length, all = done === here.length;
   const count = here.length ? `${done} of ${here.length}` : '';
   // A place nobody has seen yet keeps its name to itself.
   const elsewhere = next && (play.visited.includes(next) ? level.views.find((v) => v.id === next)?.name : 'somewhere you have not been yet');
@@ -32,16 +51,21 @@ export function Tasks() {
     </AnimatePresence>
   );
   return (
-    <aside className="absolute top-[72px] left-3 z-30" aria-label="Checklist" data-testid="tasks">
+    <aside className="absolute top-[70px] left-3 z-30" aria-label="Checklist" data-testid="tasks" onPointerEnter={() => { hold.current = true; }} onPointerLeave={() => { hold.current = false; }}>
       <AnimatePresence mode="wait" initial={false}>
-        {tasksOpen ? (
-          <motion.div key="page" className="relative w-[258px]" initial={{ opacity: 0, x: -30, rotate: -5 }} animate={{ opacity: 1, x: 0, rotate: -0.7 }} exit={{ opacity: 0, x: -30, rotate: -5 }} transition={{ type: 'spring', stiffness: 260, damping: 26 }}>
+        {tasksOpen || peek ? (
+          <motion.div key="page" className="relative w-[258px]" style={{ transformOrigin: '0 0' }} initial={{ opacity: 0, rotateX: -70, rotate: -2 }} animate={{ opacity: 1, rotateX: 0, rotate: -0.7 }} exit={{ opacity: 0, rotateX: -70, transition: { duration: 0.18 } }} transition={{ type: 'spring', stiffness: 240, damping: 25 }}>
             {page}
-            <button className="absolute top-2 right-2 grid size-7 place-items-center rounded-full text-[#7c2320]/70 hover:bg-[#7c2320]/10 hover:text-[#7c2320]" onClick={toggleTasks} aria-label="Fold the checklist away" title="Fold away"><ChevronLeft size={17} /></button>
+            <button className="absolute top-2 right-2 grid size-7 place-items-center rounded-full text-[#7c2320]/70 hover:bg-[#7c2320]/10 hover:text-[#7c2320]" onClick={fold} aria-label="Fold the checklist away" title="Fold away"><ChevronUp size={17} /></button>
           </motion.div>
         ) : (
-          <motion.button key="tab" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={toggleTasks} aria-label={`Checklist, ${count || 'nothing here'}`} title="What is there to do here?"
-            className="glass grid w-[62px] justify-items-center gap-1 rounded-lg py-2.5 text-ivory transition-colors hover:text-brass-lit"><ListChecks size={21} className={all ? 'text-verdigris' : 'text-brass'} /><span className="font-mono text-[11px] tabular-nums">{here.length ? `${done}/${here.length}` : '–'}</span></motion.button>
+          <motion.button key="strip" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0, rotate: -0.7 }} exit={{ opacity: 0, transition: { duration: 0.12 } }} onClick={toggleTasks} aria-label={`Checklist, ${count || 'nothing here'}`} title="Unfold the checklist (T)"
+            className="block w-[292px] text-left opacity-90 transition-[filter] hover:brightness-110">
+            <SpiralSheet small lines={false} className="flex items-start gap-2 py-2 pr-3 pl-9 font-hand text-[16px] leading-[1.15] text-[#2b2a33]">
+              <span className="min-w-0 flex-1">{now ? now.task.text : elsewhere ? <span className="text-[#34507e]">Next: {elsewhere}</span> : 'That is everything.'}</span>
+              {here.length > 0 && <span className="shrink-0 text-[#7c2320]">{done}/{here.length}</span>}
+            </SpiralSheet>
+          </motion.button>
         )}
       </AnimatePresence>
     </aside>

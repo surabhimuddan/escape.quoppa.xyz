@@ -55,7 +55,7 @@ export function TopBar({ children }: { children?: ReactNode }) {
   }
   return (
     <header className={`z-40 grid grid-cols-[1fr_auto_1fr] items-center gap-4 ${editing ? 'h-14 border-b border-line bg-panel px-3' : 'pointer-events-none absolute inset-x-0 top-0 p-3 [&>*]:pointer-events-auto'}`}>
-      <div className={`flex w-fit min-w-0 items-center gap-1 ${editing ? '' : 'glass rounded-lg py-1 pr-4 pl-1'}`}>
+      <div className={`flex w-fit min-w-0 items-center gap-1 ${editing ? '' : 'hud rounded-lg py-1 pr-4 pl-1'}`}>
         <button className="icon-btn" onClick={leave} aria-label="Back to all rooms"><ArrowLeft size={18} /></button>
         <div className="min-w-0 leading-tight">
           <p className="truncate font-display text-[15px] font-bold text-ivory">{g.level?.title}</p>
@@ -63,13 +63,13 @@ export function TopBar({ children }: { children?: ReactNode }) {
         </div>
       </div>
       <div className="flex justify-center">
-        <div className={`flex rounded-lg p-1 ${editing ? 'border border-line bg-obsidian' : 'glass'}`} role="tablist" aria-label="Mode">
+        <div className={`flex rounded-lg p-1 ${editing ? 'border border-line bg-obsidian' : 'hud'}`} role="tablist" aria-label="Mode">
           {([['play', 'Play', Play], ['edit', 'Edit', Pencil]] as const).map(([m, label, Icon]) => (
             <button key={m} role="tab" aria-selected={g.mode === m} onClick={() => g.setMode(m)} className={`btn h-8 px-3 ${g.mode === m ? 'bg-brass/20 text-brass-lit' : 'text-mist hover:text-ivory'}`}><Icon size={14} />{label}</button>
           ))}
         </div>
       </div>
-      <div className={`ml-auto flex w-fit items-center ${editing ? 'gap-1' : 'glass rounded-lg p-1'}`}>
+      <div className={`ml-auto flex w-fit items-center ${editing ? 'gap-1' : 'hud rounded-lg p-1'}`}>
         {children}
         {!editing && (
           <>

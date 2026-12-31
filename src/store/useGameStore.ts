@@ -83,8 +83,6 @@ interface GameStore {
 }
 
 const readCalm = () => { try { const v = localStorage.getItem('quoppa-calm'); return v ? v === '1' : matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } };
-/** On a big screen the checklist has room beside the scene, so it starts unfolded. */
-const roomForTasks = () => matchMedia('(min-width: 1180px) and (min-height: 501px)').matches;
 const session = {
   captionHigh: false,
   elapsed: 0, scare: null, hintsUsed: {}, hintOpen: false, won: false, activePuzzle: null, inspecting: null,
@@ -95,7 +93,7 @@ let toastId = 0;
 let winTimer = 0;
 
 export const useGameStore = create<GameStore>((set, get) => ({
-  level: null, assets: new AssetStore(), roomId: null, progressKey: null, play: emptyPlay, mode: 'hub', showTimer: true, tasksOpen: roomForTasks(), lantern: false, calm: readCalm(), introOpen: false, ...session,
+  level: null, assets: new AssetStore(), roomId: null, progressKey: null, play: emptyPlay, mode: 'hub', showTimer: true, tasksOpen: false, lantern: false, calm: readCalm(), introOpen: false, ...session,
 
   loadLevel: (level, assets, mode = 'play', roomId = null, resume) => {
     clearTimeout(winTimer);
