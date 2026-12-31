@@ -122,11 +122,12 @@ export function Player() {
       <Scare />
       <AnimatePresence>
         {g.introOpen && (
-          <Modal label={level.title} closeOnBackdrop={false} className="!max-h-[calc(100dvh-3rem)] w-[min(560px,calc(100vw-3rem))] overflow-y-auto px-10 py-9 text-center max-md:px-6">
+          <Modal label={level.title} closeOnBackdrop={false} className="!max-h-[calc(100dvh-3rem)] w-[min(660px,calc(100vw-3rem))] overflow-y-auto px-10 py-7 text-center max-md:px-6">
             <h1 className="font-display text-3xl font-bold text-ivory">{level.title}</h1>
-            <p className="mt-5 font-note text-xl leading-relaxed whitespace-pre-line text-ivory/85">{level.intro}</p>
-            {level.contentNote && <div className="mt-6 rounded-lg border border-line bg-obsidian/60 px-5 py-4 text-left text-[14px] text-ivory/85"><p>{level.contentNote}</p>{scareWord(level) && <label className="mt-3 flex min-h-8 cursor-pointer items-center gap-3"><input type="checkbox" className="size-5 accent-brass" checked={g.calm} onChange={g.toggleCalm} />Turn off {scareWord(level)}</label>}</div>}
-            <button className="btn-brass mt-8 mb-1 h-11 px-7 text-[15px]" onClick={() => { audio.unlock(); g.beginPlay(); }}>Look around</button>
+            <div className="mt-4 space-y-3 font-note text-xl leading-snug whitespace-pre-line text-ivory/85">{level.intro.split(/\n\s*\n/).map((t, i) => <p key={i}>{t}</p>)}</div>
+            {level.contentNote && <div className="mt-5 rounded-lg border border-line bg-obsidian/60 px-5 py-3 text-left text-[14px] text-ivory/85"><p>{level.contentNote}</p>{scareWord(level) && <label className="mt-1.5 flex min-h-8 cursor-pointer items-center gap-3"><input type="checkbox" className="size-5 accent-brass" checked={g.calm} onChange={g.toggleCalm} />Turn off {scareWord(level)}</label>}</div>}
+            {/* Always in sight, however long the story above it is. */}
+            <div className="pointer-events-none sticky -bottom-7 -mx-10 -mb-7 bg-gradient-to-t from-obsidian from-65% to-transparent pt-7 pb-5 max-md:-mx-6"><button className="btn-brass pointer-events-auto h-11 px-7 text-[15px]" onClick={() => { audio.unlock(); g.beginPlay(); }}>Look around</button></div>
           </Modal>
         )}
       </AnimatePresence>
