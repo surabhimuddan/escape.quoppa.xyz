@@ -92,7 +92,7 @@ export function Player() {
       {/* On a computer the scene is as large as the window allows and its sides melt into the dark. On a phone it sits between the controls. */}
       <div className={`absolute wide:inset-y-0 wide:right-[66px] wide:left-[58px] tall:inset-x-0 tall:top-[60px] tall:bottom-[82px] ${phone ? '' : 'inset-0'}`}>
       <Stage framed={phone && !tall} soft={!phone} hushed={!!g.dread} pan={tall} view={view} play={play} assets={assets} zoom={g.zoom} lantern={g.lantern} equippedIcon={held && assets.resolve(held.icon)} onHotspot={g.clickHotspot} />
-        <div className={`pointer-events-none absolute inset-x-0 z-20 flex justify-center px-6 phone:px-2 ${g.captionHigh ? 'top-[76px] phone:top-2' : 'bottom-6 phone:bottom-2'}`} aria-live="polite">
+        <div className={`pointer-events-none absolute inset-x-0 z-20 flex justify-center px-6 phone:px-2 ${g.captionHigh ? `top-[76px] phone:top-2 ${back ? 'tall:top-14' : ''}` : 'bottom-6 phone:bottom-2'}`} aria-live="polite">
           <AnimatePresence mode="popLayout">{line && <Caption key={line.text} text={line.text} speaker={line.speaker} face={face ? assets.resolve(face) : undefined} more={g.dialogue.length > 1} high={g.captionHigh} />}</AnimatePresence>
         </div>
       </div>

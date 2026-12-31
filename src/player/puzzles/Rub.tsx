@@ -69,7 +69,7 @@ export function Rub({ puzzle: p, assets, found, onFind, onSolve }: { puzzle: Rub
         <AnimatePresence>{said && <motion.p key={said} className="caption pointer-events-none absolute inset-x-8 bottom-4 text-center font-note text-[22px] text-ivory phone:text-[17px]" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>{said}</motion.p>}</AnimatePresence>
       </div>
       <div className="flex items-center justify-between gap-6 px-5 py-3">
-        <p className="text-[14px] text-ivory/85">{p.prompt || 'Hold the mouse button down and rub the picture. What is real will stay.'}</p>
+        <p className="text-[14px] text-ivory/85">{p.prompt || 'Press and rub the picture. What is real will stay.'}</p>
         <p role="status" className="shrink-0 text-[14px] text-mist tabular-nums">{found.length} of {p.spots.length} gone</p>
         {/* For anybody who cannot drag a pointer. */}
         {next && <button className="btn-quiet sr-only focus:not-sr-only" onClick={() => clear(next)}>Rub the next part away</button>}

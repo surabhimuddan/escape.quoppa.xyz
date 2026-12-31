@@ -733,7 +733,7 @@
    "id": "desk",
    "type": "rub",
    "title": "Vikram's desk",
-   "prompt": "Two of these things are not real. They have no shadow. Hold the button down and rub them out.",
+   "prompt": "Two of these things are not real. They have no shadow. Press and rub them out.",
    "image": "assets/images/desk-x.webp",
    "under": "assets/images/desk-true.webp",
    "brush": 4.5,
@@ -16875,7 +16875,7 @@
     "vikram"
    ],
    "nudgeText": "In Vikram's room, everything near the torch has a long shadow, except two things.",
-   "explicitSolutionText": "In Vikram's room, click the desk. Hold the mouse button down and rub over the bus ticket on the right, then over the padlock on the far left."
+   "explicitSolutionText": "In Vikram's room, click the desk. Press and rub over the bus ticket on the right, then over the padlock on the far left."
   },
   {
    "id": "h-has-mix",
