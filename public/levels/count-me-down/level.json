@@ -1558,7 +1558,7 @@
      "name": "Ten: your clinic, 2010",
      "depth": "background",
      "src": "assets/images/clinic-high.webp",
-     "parallax": 9,
+     "parallax": 0,
      "states": [
       {
        "when": [
@@ -1587,7 +1587,7 @@
      "name": "rain",
      "depth": "midground",
      "src": "assets/images/motion/rain-clinic.svg",
-     "parallax": 9,
+     "parallax": 0,
      "opacity": 1,
      "rect": {
       "x": 43.96,
@@ -3646,7 +3646,7 @@
      "name": "Nine: the veranda",
      "depth": "background",
      "src": "assets/images/veranda-dark.webp",
-     "parallax": 9,
+     "parallax": 0,
      "states": [
       {
        "when": [
@@ -3675,7 +3675,7 @@
      "name": "rain",
      "depth": "foreground",
      "src": "assets/images/motion/rain-dark.svg",
-     "parallax": 9,
+     "parallax": 0,
      "opacity": 1,
      "states": [
       {
@@ -3705,7 +3705,7 @@
      "name": "rain-lit",
      "depth": "foreground",
      "src": "assets/images/motion/rain-lit.svg",
-     "parallax": 9,
+     "parallax": 0,
      "opacity": 1,
      "visible": false,
      "states": [
@@ -3736,7 +3736,7 @@
      "name": "drips",
      "depth": "foreground",
      "src": "assets/images/motion/drips.svg",
-     "parallax": 9,
+     "parallax": 0,
      "opacity": 1,
      "visible": false,
      "states": [
@@ -5044,7 +5044,7 @@
      "name": "Eight: the dining room",
      "depth": "background",
      "src": "assets/images/dining-off.webp",
-     "parallax": 9,
+     "parallax": 0,
      "states": [
       {
        "when": [
@@ -5093,7 +5093,7 @@
      "name": "rain",
      "depth": "midground",
      "src": "assets/images/motion/rain-dining.svg",
-     "parallax": 9,
+     "parallax": 0,
      "opacity": 1,
      "rect": {
       "x": 8.85,
@@ -5119,7 +5119,7 @@
      "name": "glow-left",
      "depth": "midground",
      "src": "assets/images/motion/glow-lamp.svg",
-     "parallax": 9,
+     "parallax": 0,
      "opacity": 1,
      "rect": {
       "x": 22.88,
@@ -5151,7 +5151,7 @@
      "name": "glow-mid",
      "depth": "midground",
      "src": "assets/images/motion/glow-lamp.svg",
-     "parallax": 9,
+     "parallax": 0,
      "opacity": 1,
      "rect": {
       "x": 36.31,
@@ -5183,7 +5183,7 @@
      "name": "glow-right",
      "depth": "midground",
      "src": "assets/images/motion/glow-lamp.svg",
-     "parallax": 9,
+     "parallax": 0,
      "opacity": 1,
      "rect": {
       "x": 49.38,
@@ -5215,7 +5215,7 @@
      "name": "glow-after",
      "depth": "midground",
      "src": "assets/images/motion/glow-lamp.svg",
-     "parallax": 9,
+     "parallax": 0,
      "opacity": 1,
      "rect": {
       "x": 29.31,
@@ -7726,7 +7726,7 @@
      "name": "Seven: the kitchen",
      "depth": "background",
      "src": "assets/images/kitchen-x.webp",
-     "parallax": 9,
+     "parallax": 0,
      "states": [
       {
        "when": [
@@ -7745,7 +7745,7 @@
      "name": "rain",
      "depth": "midground",
      "src": "assets/images/motion/rain-kitchen.svg",
-     "parallax": 9,
+     "parallax": 0,
      "opacity": 1,
      "rect": {
       "x": 60.1,
@@ -7771,7 +7771,7 @@
      "name": "digging",
      "depth": "midground",
      "src": "assets/images/motion/digging.svg",
-     "parallax": 9,
+     "parallax": 0,
      "opacity": 1,
      "rect": {
       "x": 60.1,
@@ -7798,7 +7798,7 @@
      "name": "glow",
      "depth": "midground",
      "src": "assets/images/motion/glow-fire.svg",
-     "parallax": 9,
+     "parallax": 0,
      "opacity": 1,
      "rect": {
       "x": 6.81,
@@ -7824,7 +7824,7 @@
      "name": "fire",
      "depth": "midground",
      "src": "assets/images/motion/fire.svg",
-     "parallax": 9,
+     "parallax": 0,
      "opacity": 0.78,
      "rect": {
       "x": 25.1,
@@ -7850,7 +7850,7 @@
      "name": "steam",
      "depth": "midground",
      "src": "assets/images/motion/steam.svg",
-     "parallax": 9,
+     "parallax": 0,
      "opacity": 1,
      "rect": {
       "x": 21.81,
@@ -7876,7 +7876,7 @@
      "name": "glow-after",
      "depth": "midground",
      "src": "assets/images/motion/glow-low.svg",
-     "parallax": 9,
+     "parallax": 0,
      "opacity": 1,
      "rect": {
       "x": 13.0,
@@ -7903,7 +7903,7 @@
      "name": "fire-after",
      "depth": "midground",
      "src": "assets/images/motion/fire-low.svg",
-     "parallax": 9,
+     "parallax": 0,
      "opacity": 0.78,
      "rect": {
       "x": 25.1,
@@ -9401,7 +9401,7 @@
      "name": "Six: the stairs",
      "depth": "background",
      "src": "assets/images/stairs-empty.webp",
-     "parallax": 9,
+     "parallax": 0,
      "states": [
       {
        "when": [
@@ -9445,7 +9445,7 @@
      "name": "passing",
      "depth": "midground",
      "src": "assets/images/motion/passing.svg",
-     "parallax": 9,
+     "parallax": 0,
      "opacity": 1,
      "rect": {
       "x": 10,
@@ -10579,7 +10579,7 @@
      "name": "Five: Vikram's room",
      "depth": "background",
      "src": "assets/images/vikram-x.webp",
-     "parallax": 9,
+     "parallax": 0,
      "states": [
       {
        "when": [
@@ -10598,7 +10598,7 @@
      "name": "rain",
      "depth": "midground",
      "src": "assets/images/motion/rain-vikram.svg",
-     "parallax": 9,
+     "parallax": 0,
      "opacity": 1,
      "rect": {
       "x": 3.12,
@@ -12094,7 +12094,7 @@
      "name": "Four: Tara's room",
      "depth": "background",
      "src": "assets/images/tara-x.webp",
-     "parallax": 9,
+     "parallax": 0,
      "states": []
     },
     {
@@ -12102,7 +12102,7 @@
      "name": "glow",
      "depth": "midground",
      "src": "assets/images/motion/glow-candle.svg",
-     "parallax": 9,
+     "parallax": 0,
      "opacity": 1,
      "rect": {
       "x": 55.5,
@@ -12116,7 +12116,7 @@
      "name": "flame",
      "depth": "midground",
      "src": "assets/images/motion/flame.svg",
-     "parallax": 9,
+     "parallax": 0,
      "opacity": 1,
      "rect": {
       "x": 74.45,
@@ -12808,7 +12808,7 @@
      "name": "Three: behind the house",
      "depth": "background",
      "src": "assets/images/yard-left.webp",
-     "parallax": 9,
+     "parallax": 0,
      "states": [
       {
        "when": [
@@ -12827,7 +12827,7 @@
      "name": "glow-left",
      "depth": "midground",
      "src": "assets/images/motion/glow-lamp.svg",
-     "parallax": 9,
+     "parallax": 0,
      "opacity": 1,
      "rect": {
       "x": 8.5,
@@ -12854,7 +12854,7 @@
      "name": "glow-right",
      "depth": "midground",
      "src": "assets/images/motion/glow-lamp.svg",
-     "parallax": 9,
+     "parallax": 0,
      "opacity": 1,
      "rect": {
       "x": 75.19,
@@ -12881,7 +12881,7 @@
      "name": "mist",
      "depth": "foreground",
      "src": "assets/images/motion/mist.svg",
-     "parallax": 9,
+     "parallax": 0,
      "opacity": 1
     }
    ],
@@ -13831,7 +13831,7 @@
      "name": "Two: the room that is not there",
      "depth": "background",
      "src": "assets/images/secret-x.webp",
-     "parallax": 9,
+     "parallax": 0,
      "states": []
     }
    ],
@@ -14296,7 +14296,7 @@
      "name": "One: the window",
      "depth": "background",
      "src": "assets/images/window-far.webp",
-     "parallax": 9,
+     "parallax": 0,
      "states": [
       {
        "when": [
@@ -14325,7 +14325,7 @@
      "name": "mist",
      "depth": "foreground",
      "src": "assets/images/motion/mist-window.svg",
-     "parallax": 9,
+     "parallax": 0,
      "opacity": 1
     },
     {
@@ -14333,7 +14333,7 @@
      "name": "glow",
      "depth": "midground",
      "src": "assets/images/motion/glow-window.svg",
-     "parallax": 9,
+     "parallax": 0,
      "opacity": 1,
      "rect": {
       "x": 17.0,

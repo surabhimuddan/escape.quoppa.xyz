@@ -11,9 +11,6 @@ import { StageCursor } from './StageCursor';
 const DEPTH = { background: 0, midground: 1, foreground: 2 } as const;
 /** The camera overscans slightly so parallax never exposes an edge. */
 const OVERSCAN = 1.045;
-/** A window of another shape than the scene may cut off this much, and no more. The camera follows the pointer to show the rest. */
-const CROP = 1.25;
-const clamp = (v: number) => Math.max(-1, Math.min(1, v));
 /** How many screens wide the scene is on a phone held upright. */
 const PAN = 2.3;
 
@@ -29,8 +26,8 @@ export interface StageProps {
   cover?: boolean;
   /** The screen around the scene is drawn by whoever shows it. */
   framed?: boolean;
-  /** Fill the window from edge to edge, and tilt towards the pointer to show what does not fit. */
-  fill?: boolean;
+  /** Let the sides of the scene melt into what is behind it, so a wide window has no black bars. */
+  soft?: boolean;
   /** Make the scene wider than the container and swipe to look around. For phones held upright. */
   pan?: boolean;
   lantern?: boolean;
@@ -39,24 +36,22 @@ export interface StageProps {
   children?: ReactNode;
 }
 
-export function useStageBox(cover = false, pan = false, fill = false) {
+export function useStageBox(cover = false, pan = false) {
   const ref = useRef<HTMLDivElement>(null);
-  const [box, setBox] = useState({ w: 0, h: 0, slackX: 0, slackY: 0 });
+  const [box, setBox] = useState({ w: 0, h: 0 });
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
     const measure = () => {
       const { clientWidth: W, clientHeight: H } = el;
-      const fits = Math.min(W, (H * 16) / 9), covers = Math.max(W, (H * 16) / 9);
-      // Without a pointer there is nothing to tilt towards, so a tablet shows the whole scene.
-      const w = pan ? Math.min(W * PAN, (H * 16) / 9) : cover ? covers : fill && !isTouch() ? Math.min(covers, fits * CROP) : fits, h = (w * 9) / 16;
-      setBox({ w, h, slackX: Math.max(0, w - W) / 2, slackY: Math.max(0, h - H) / 2 });
+      const w = (cover ? Math.max : Math.min)(pan ? W * PAN : W, (H * 16) / 9);
+      setBox({ w, h: (w * 9) / 16 });
     };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [cover, pan, fill]);
+  }, [cover, pan]);
   return { ref, box };
 }
 
@@ -68,12 +63,10 @@ const variants = {
   exit: (z: Zoom) => ({ opacity: 0, x: z.dir === 'pan-left' ? '7%' : z.dir === 'pan-right' ? '-7%' : 0, scale: z.dir === 'in' ? 1.7 : z.dir === 'out' ? 0.88 : 1 }),
 };
 
-export function Stage({ view, play, assets, zoom = { x: 50, y: 50, dir: 'turn' }, onHotspot, frozen, cover, framed, fill, pan, lantern, equippedIcon, hiddenLayers, children }: StageProps) {
-  const { ref, box } = useStageBox(cover, pan, fill);
+export function Stage({ view, play, assets, zoom = { x: 50, y: 50, dir: 'turn' }, onHotspot, frozen, cover, framed, soft, pan, lantern, equippedIcon, hiddenLayers, children }: StageProps) {
+  const { ref, box } = useStageBox(cover, pan);
   const px = useMotionValue(0), py = useMotionValue(0);
   const sx = useSpring(px, { stiffness: 60, damping: 18, mass: 0.6 }), sy = useSpring(py, { stiffness: 60, damping: 18, mass: 0.6 });
-  // Reaches the edge a little before the pointer does, so things there are easy to click.
-  const tilt = fill && !frozen ? 1.3 : 0, camX = useTransform(sx, (v) => -clamp(v * tilt) * box.slackX), camY = useTransform(sy, (v) => -clamp(v * tilt) * box.slackY);
   const mx = useMotionValue(-999), my = useMotionValue(-999);
   const [hover, setHover] = useState<Hotspot | null>(null);
 
@@ -96,23 +89,16 @@ export function Stage({ view, play, assets, zoom = { x: 50, y: 50, dir: 'turn' }
   const backdrop = view.layers.find((l) => l.depth === 'background') ?? view.layers[0];
 
   return (
-    <div ref={ref} data-testid="stage" onPointerDown={onMove} onPointerMove={onMove} onPointerLeave={(e) => { if (e.pointerType === 'mouse') mx.set(-999); if (!fill) { px.set(0); py.set(0); } }}
-      onFocus={(e) => {
-        // Moving through the scene by keyboard brings what is chosen into sight.
-        const scene = e.currentTarget.querySelector('[data-testid=scene]')?.getBoundingClientRect();
-        if (!fill || !scene || !e.target.matches('[data-hotspot]:focus-visible')) return;
-        const r = e.target.getBoundingClientRect();
-        px.set(clamp(((r.left + r.width / 2 - scene.left) / scene.width) * 2 - 1)); py.set(clamp(((r.top + r.height / 2 - scene.top) / scene.height) * 2 - 1));
-      }}
+    <div ref={ref} data-testid="stage" onPointerDown={onMove} onPointerMove={onMove} onPointerLeave={(e) => { if (e.pointerType === 'mouse') mx.set(-999); px.set(0); py.set(0); }}
       onScroll={(e) => { if (!pan) return; const el = e.currentTarget, middle = (el.scrollWidth - el.clientWidth) / 2; looked.current.set(view.id, el.scrollLeft); if (Math.abs(el.scrollLeft - middle) > 24) setSwiped(true); }}
       onClick={(e) => {
         if (frozen || !onHotspot || !isTouch() || (e.target as Element).closest('[data-hotspot]')) return;
         const near = nearest(e.currentTarget.querySelectorAll('[data-hotspot]'), e.clientX, e.clientY, 18);
         if (near) near.dispatchEvent(new MouseEvent('click', { bubbles: true }));
       }}
-      className={`absolute inset-0 flex items-center select-none ${framed || fill ? '' : 'bg-black'} ${pan ? 'overflow-x-auto overflow-y-hidden [scrollbar-width:none]' : `justify-center ${fill ? 'overflow-clip' : 'overflow-hidden'}`} ${lantern && !pan ? 'touch-none' : ''} ${frozen ? '' : 'stage-cursor'}`}>
-      {!pan && !framed && !fill && <img src={assets.picture(resolveLayer(backdrop, play).src)} alt="" aria-hidden className="absolute inset-0 size-full scale-110 object-cover opacity-35 blur-3xl" />}
-      <motion.div data-testid="scene" className={`relative shrink-0 overflow-hidden ${framed ? 'rounded-[3px] bg-black shadow-[0_0_0_1px_rgb(255_226_170/.10),0_30px_80px_-20px_#000]' : ''}`} style={{ width: box.w, height: box.h, ...(fill && { x: camX, y: camY }) }}>
+      className={`absolute inset-0 flex items-center select-none ${framed || soft ? '' : 'bg-black'} ${pan ? 'overflow-x-auto overflow-y-hidden [scrollbar-width:none]' : 'justify-center overflow-hidden'} ${lantern && !pan ? 'touch-none' : ''} ${frozen ? '' : 'stage-cursor'}`}>
+      {!pan && !framed && !soft && <img src={assets.picture(resolveLayer(backdrop, play).src)} alt="" aria-hidden className="absolute inset-0 size-full scale-110 object-cover opacity-35 blur-3xl" />}
+      <div data-testid="scene" className={`relative shrink-0 overflow-hidden ${framed ? 'rounded-[3px] bg-black shadow-[0_0_0_1px_rgb(255_226_170/.10),0_30px_80px_-20px_#000]' : ''}`} style={{ width: box.w, height: box.h, maskImage: soft && (ref.current?.clientWidth ?? 0) - box.w > 8 ? 'linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent)' : undefined }}>
         <AnimatePresence custom={zoom} initial={false}>
           <motion.div key={view.id} custom={zoom} variants={variants} initial="enter" animate="show" exit="exit" transition={transition}
             className="absolute inset-0" style={{ transformOrigin: `${zoom.x}% ${zoom.y}%` }}>
@@ -121,9 +107,9 @@ export function Stage({ view, play, assets, zoom = { x: 50, y: 50, dir: 'turn' }
             </div>
           </motion.div>
         </AnimatePresence>
-        <Atmosphere view={view} box={box} mx={mx} my={my} lantern={!!lantern} pan={!!pan} offset={ref} camX={camX} camY={camY} />
+        <Atmosphere view={view} box={box} mx={mx} my={my} lantern={!!lantern} pan={!!pan} offset={ref} />
         {children}
-      </motion.div>
+      </div>
       {pan && !swiped && box.w > 0 && <p className="glass pointer-events-none fixed bottom-[104px] left-1/2 z-20 -translate-x-1/2 rounded-full px-4 py-2 text-[13px] whitespace-nowrap text-ivory">Swipe to see more</p>}
       {!frozen && <StageCursor x={mx} y={my} hotspot={live} itemIcon={equippedIcon} />}
     </div>
@@ -192,13 +178,13 @@ function LayerImage({ layer, play, assets }: { layer: Layer; play: PlayState; as
   );
 }
 
-function Atmosphere({ view, box, mx, my, lantern, pan, offset, camX, camY }: { camX: MotionValue<number>; camY: MotionValue<number>; view: View; box: { w: number; h: number }; mx: MotionValue<number>; my: MotionValue<number>; lantern: boolean; pan: boolean; offset: React.RefObject<HTMLDivElement | null> }) {
+function Atmosphere({ view, box, mx, my, lantern, pan, offset }: { view: View; box: { w: number; h: number }; mx: MotionValue<number>; my: MotionValue<number>; lantern: boolean; pan: boolean; offset: React.RefObject<HTMLDivElement | null> }) {
   const { vignette, warmth, dust } = view.lighting;
   const r = box.w * 0.17;
-  const mask = useTransform([mx, my, camX, camY], ([x, y, cx, cy]: number[]) => {
+  const mask = useTransform([mx, my], ([x, y]: number[]) => {
     const el = offset.current;
     const ox = !el ? 0 : pan ? -el.scrollLeft : (el.clientWidth - box.w) / 2, oy = el ? (el.clientHeight - box.h) / 2 : 0;
-    return `radial-gradient(circle at ${x - ox - cx}px ${y - oy - cy}px, rgba(255,170,70,.10) 0, rgba(20,10,2,.12) ${r * 0.5}px, rgba(3,4,8,.955) ${r * 1.55}px)`;
+    return `radial-gradient(circle at ${x - ox}px ${y - oy}px, rgba(255,170,70,.10) 0, rgba(20,10,2,.12) ${r * 0.5}px, rgba(3,4,8,.955) ${r * 1.55}px)`;
   });
   return (
     <div className="pointer-events-none absolute inset-0">
