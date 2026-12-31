@@ -3,14 +3,14 @@
  "id": "count-me-down",
  "title": "Count Me Down",
  "subtitle": "She remembers the night perfectly. That is the problem.",
- "description": "Twelve years ago, in a house with no lights, Tara's brother vanished. You are the hypnotist who counts her down, one number at a time, into her memory of that night. Then you go back an hour later, and things have moved. Everything is just as she left it, except that the shadows do not agree with the furniture.",
+ "description": "Twelve years ago, on a night with no lights, Tara's brother vanished. You are the hypnotist who counts her down, one number at a time, into her memory of that house. Somebody has been in there before you, and changed it. Find out who, and what they made her forget.",
  "author": "Ren",
  "difficulty": "hard",
- "estimatedMinutes": 45,
+ "estimatedMinutes": 30,
  "cover": "assets/images/cover.svg",
  "startView": "clinic",
- "intro": "Your clinic, a wet evening in July 2010.\n\nTara wants to remember one night properly. Somebody else is paying for it, and would rather you did not ask who.\n\nYou will count her down from ten. Every number is a place. Every place has one light. Look at what it shows you, and then look at the shadows.",
- "contentNote": "A slow, eerie mystery about a missing brother. It deals with a death in the family, grief, and a doctor who misuses his patients' trust. A hooded figure and unexplained shadows appear, standing still. No gore, no flashing and no sudden scares.",
+ "intro": "July 2010. You are a doctor. You use hypnosis to help people remember.\n\nYour patient is Tara. Twelve years ago her brother Vikram disappeared. Her family says that he stole his father's money and ran away on the 9.40 bus. Tara was in the house that night, and she says the same.\n\nYou do not believe it. So you will hypnotise her, count down from ten, and walk through her memory of that night yourself.\n\nLook for whatever does not fit. Real things have shadows. Things that somebody only told her about do not.",
+ "contentNote": "A slow, eerie mystery about a missing brother. It deals with a death in the family, grief, and a doctor who misuses his patients' trust. A hooded figure is suddenly there in some places, standing still, and the sound drops away. Nothing jumps out, and there is no gore. You can soften those moments here or in the top bar.",
  "audio": {
   "music": {
    "src": "assets/audio/music.mp3",
@@ -27,7 +27,10 @@
   "lamp": "off",
   "lamp_lit": false,
   "lamp_low": false,
-  "bus": false
+  "bus": false,
+  "watcher": false,
+  "man": false,
+  "net": false
  },
  "items": [
   {
@@ -102,7 +105,7 @@
     },
     {
      "heading": "Your own note",
-     "body": "She tells it very well. The same words, in the same order, every time.\n\nPeople do not remember like that. People recite like that."
+     "body": "She tells it in exactly the same words every time. People do not remember like that. People recite like that.\n\nSo who taught her the words?\n\nPlan: hypnotise her, go back to that night, and check the family's story piece by piece. The dinner. The cash box. The bus."
     }
    ],
    "paper": "spiral",
@@ -214,7 +217,7 @@
   {
    "id": "newspaper",
    "type": "note",
-   "title": "The evening paper",
+   "title": "Cut from the evening paper",
    "style": "typewriter",
    "onSolve": [
     {
@@ -232,14 +235,24 @@
      "heading": "Tuesday 14 July 1998",
      "body": "STORM TO CUT POWER ACROSS THE DISTRICT\n\nSAVINGS SOCIETY \"IN GOOD HEALTH\", SAYS RAGHAV, ITS TREASURER\n\nAt the bottom, circled in blue ink:\n\n\"LAST BUS NOW 8.40, NOT 9.40, FROM MONDAY.\""
     }
-   ]
+   ],
+   "paper": "spiral",
+   "ink": "black"
   },
   {
    "id": "porch",
-   "type": "clutter",
+   "type": "turn",
    "title": "The wall, in the headlights",
+   "prompt": "The headlights throw a shadow on this wall, but the memory is in pieces. Click a piece to turn it.",
    "image": "assets/images/veranda-bus.webp",
-   "prompt": "Two shadows here belong to nobody. Find them both.",
+   "crop": {
+    "x": 0,
+    "y": 8,
+    "w": 33
+   },
+   "cut": "squares",
+   "cols": 3,
+   "rows": 4,
    "onSolve": [
     {
      "type": "setFlag",
@@ -247,79 +260,30 @@
      "value": true
     },
     {
+     "type": "dread",
+     "sound": "assets/audio/presence.mp3",
+     "seconds": 5
+    },
+    {
      "type": "addClue",
      "clueId": "two-shadows"
     },
     {
      "type": "showDialogue",
-     "text": "A man under an umbrella, and a pair of boots by the door. The wall remembers both. She remembers neither."
+     "text": "The shadow of a man with an umbrella. He is standing right behind you."
     },
     {
      "type": "showDialogue",
-     "text": "Somebody came to dinner."
+     "text": "You turn round. There is only rain."
     },
     {
      "type": "showDialogue",
-     "text": "No. It was only us.",
-     "speaker": "Tara"
-    }
-   ],
-   "targets": [
-    {
-     "id": "t-man",
-     "label": "A man under an umbrella",
-     "polygon": [
-      {
-       "x": 0,
-       "y": 8
-      },
-      {
-       "x": 20,
-       "y": 6
-      },
-      {
-       "x": 34,
-       "y": 22
-      },
-      {
-       "x": 34,
-       "y": 28
-      },
-      {
-       "x": 16.5,
-       "y": 28
-      },
-      {
-       "x": 17.5,
-       "y": 86
-      },
-      {
-       "x": 0,
-       "y": 86
-      }
-     ]
+     "speaker": "Tara",
+     "text": "Nobody came that night. It was only the four of us."
     },
     {
-     "id": "t-boots",
-     "label": "A pair of boots",
-     "polygon": [
-      {
-       "x": 29,
-       "y": 74.0
-      },
-      {
-       "x": 37.5,
-       "y": 74.0
-      },
-      {
-       "x": 37.5,
-       "y": 84.0
-      },
-      {
-       "x": 29,
-       "y": 84.0
-      }
-     ]
+     "type": "showDialogue",
+     "text": "But there he is. Somebody came to dinner, and she does not know it."
     }
    ]
   },
@@ -530,15 +494,146 @@
   },
   {
    "id": "seats",
-   "type": "place",
-   "title": "Dinner, before nine",
-   "prompt": "Five people ate here. Put each of them at their own plate.",
-   "image": "assets/images/dining-top.webp",
-   "notes": [
-    "Seen from above. Everybody faces the lamp, so left and right depend on where they sit.",
-    "Somebody in this house wrote down what everyone eats."
+   "type": "tell",
+   "title": "Who sat where?",
+   "prompt": "Her mother's list: Raghav eats rotis. Vikram is left-handed. Tara will not touch dal. Meera eats last, from a clean plate.",
+   "steps": [
+    {
+     "id": "p1",
+     "label": "The first plate",
+     "text": "Two rotis, and no rice. Whose dinner is this?",
+     "choices": [
+      {
+       "text": "Vikram, her brother",
+       "right": false,
+       "reply": "No. He had rice and dal."
+      },
+      {
+       "text": "Raghav, her father",
+       "right": true,
+       "reply": "Yes. \"Two rotis, no rice.\""
+      },
+      {
+       "text": "Tara",
+       "right": false,
+       "reply": "No. She had rice."
+      }
+     ],
+     "image": "assets/images/dining-top.webp",
+     "focus": {
+      "x": 17,
+      "y": 53,
+      "zoom": 2.4
+     }
+    },
+    {
+     "id": "p2",
+     "label": "The second plate",
+     "text": "Rice and dal, and the tumbler is by the left hand of whoever sat here. Whose is it?",
+     "choices": [
+      {
+       "text": "Vikram, her brother",
+       "right": true,
+       "reply": "Yes. The only left-handed one in the family."
+      },
+      {
+       "text": "Raghav, her father",
+       "right": false,
+       "reply": "No. He had no rice."
+      },
+      {
+       "text": "Meera, her mother",
+       "right": false,
+       "reply": "No. She had not eaten yet."
+      }
+     ],
+     "image": "assets/images/dining-top.webp",
+     "focus": {
+      "x": 30,
+      "y": 29,
+      "zoom": 2.4
+     }
+    },
+    {
+     "id": "p3",
+     "label": "The third plate",
+     "text": "Rice, but the little bowl for dal is empty. Whose is it?",
+     "choices": [
+      {
+       "text": "Meera, her mother",
+       "right": false,
+       "reply": "No. Hers would be quite clean."
+      },
+      {
+       "text": "Vikram, her brother",
+       "right": false,
+       "reply": "No. He had dal."
+      },
+      {
+       "text": "Tara",
+       "right": true,
+       "reply": "Yes. She will not touch dal. She was nineteen."
+      }
+     ],
+     "image": "assets/images/dining-top.webp",
+     "focus": {
+      "x": 35,
+      "y": 70,
+      "zoom": 2.4
+     }
+    },
+    {
+     "id": "p4",
+     "label": "The fourth plate",
+     "text": "Quite clean. Nobody has eaten from it yet. Whose is it?",
+     "choices": [
+      {
+       "text": "Meera, her mother",
+       "right": true,
+       "reply": "Yes. She eats after everybody else."
+      },
+      {
+       "text": "Tara",
+       "right": false,
+       "reply": "No. She sat in front of the lamp."
+      },
+      {
+       "text": "Nobody. It is a spare one",
+       "right": false,
+       "reply": "No. There is a tumbler of water beside it."
+      }
+     ],
+     "image": "assets/images/dining-top.webp",
+     "focus": {
+      "x": 83,
+      "y": 52,
+      "zoom": 2.4
+     }
+    },
+    {
+     "id": "p5",
+     "label": "The fifth plate",
+     "text": "That is the whole family. But here is one more plate, half eaten, with a spoon beside it.\n\nWhose is it?",
+     "choices": [
+      {
+       "text": "Nobody. There were only four of them",
+       "right": false,
+       "reply": "That is what Tara always says, in exactly those words. But somebody has been eating here."
+      },
+      {
+       "text": "Somebody she has forgotten",
+       "right": true,
+       "reply": "A guest sat here all evening. Tara looks straight at his place, and sees nothing."
+      }
+     ],
+     "image": "assets/images/dining-top.webp",
+     "focus": {
+      "x": 71,
+      "y": 29,
+      "zoom": 2.4
+     }
+    }
    ],
-   "wrongText": "Somebody has the wrong dinner.",
    "onSolve": [
     {
      "type": "setFlag",
@@ -551,83 +646,29 @@
      "value": true
     },
     {
+     "type": "setFlag",
+     "flag": "watcher",
+     "value": "there"
+    },
+    {
      "type": "addClue",
      "clueId": "fifth-guest"
     },
     {
-     "type": "showDialogue",
-     "text": "There was a fifth person at the table."
+     "type": "dread",
+     "sound": "assets/audio/presence.mp3",
+     "seconds": 8
     },
     {
      "type": "showDialogue",
-     "text": "No. No, it was just us. It was always just us.",
-     "speaker": "Tara"
+     "speaker": "Tara",
+     "text": "No. It was just us. It was always just ..."
     },
     {
      "type": "showDialogue",
-     "text": "Her voice has not changed at all. That is what frightens you."
+     "text": "She stops. She is not looking at the table any more. She is looking past you, at the window."
     }
-   ],
-   "pieces": [
-    {
-     "id": "guest",
-     "label": "Somebody else"
-    },
-    {
-     "id": "tara",
-     "label": "Tara"
-    },
-    {
-     "id": "raghav",
-     "label": "Raghav, her father"
-    },
-    {
-     "id": "vikram",
-     "label": "Vikram, her brother"
-    },
-    {
-     "id": "meera",
-     "label": "Meera, her mother"
-    }
-   ],
-   "places": [
-    {
-     "id": "s-v",
-     "label": "",
-     "x": 28.6,
-     "y": 46,
-     "answer": "vikram"
-    },
-    {
-     "id": "s-g",
-     "label": "",
-     "x": 69.8,
-     "y": 46,
-     "answer": "guest"
-    },
-    {
-     "id": "s-r",
-     "label": "",
-     "x": 14,
-     "y": 76,
-     "answer": "raghav"
-    },
-    {
-     "id": "s-m",
-     "label": "",
-     "x": 84,
-     "y": 68,
-     "answer": "meera"
-    },
-    {
-     "id": "s-t",
-     "label": "",
-     "x": 33,
-     "y": 93,
-     "answer": "tara"
-    }
-   ],
-   "paper": "spiral"
+   ]
   },
   {
    "id": "cash-box",
@@ -690,10 +731,30 @@
   },
   {
    "id": "desk",
-   "type": "clutter",
+   "type": "rub",
    "title": "Vikram's desk",
+   "prompt": "Two of these things are not real. They have no shadow. Hold the button down and rub them out.",
    "image": "assets/images/desk-x.webp",
-   "prompt": "Light does not lie. Two of these things were never really here.",
+   "under": "assets/images/desk-true.webp",
+   "brush": 4.5,
+   "spots": [
+    {
+     "id": "ticket",
+     "x": 69.3,
+     "y": 60.9,
+     "rx": 5.4,
+     "ry": 6,
+     "text": "The bus ticket comes away like wet paint. There is only desk underneath."
+    },
+    {
+     "id": "lock",
+     "x": 6.5,
+     "y": 60.9,
+     "rx": 4.6,
+     "ry": 8,
+     "text": "So does the broken lock. It was never here."
+    }
+   ],
    "onSolve": [
     {
      "type": "setFlag",
@@ -706,11 +767,11 @@
     },
     {
      "type": "showDialogue",
-     "text": "The bus ticket and the broken lock. The torch shines straight through them, as if nobody had told it they were there."
+     "text": "A ticket for a bus that did not run, and a broken lock. They made Vikram look like a thief who ran away."
     },
     {
      "type": "showDialogue",
-     "text": "Somebody described these to her, piece by piece, until she could see them. He thought of everything, except the shadows."
+     "text": "Tara never saw them. Somebody told her that they were here, again and again, until she could see them."
     },
     {
      "type": "playSound",
@@ -721,65 +782,41 @@
      "type": "showDialogue",
      "text": "Outside, on the stairs, a board creaks."
     }
-   ],
-   "targets": [
-    {
-     "id": "t-ticket",
-     "label": "Something with no shadow",
-     "polygon": [
-      {
-       "x": 64.24,
-       "y": 55.19
-      },
-      {
-       "x": 74.39,
-       "y": 55.19
-      },
-      {
-       "x": 74.39,
-       "y": 66.53
-      },
-      {
-       "x": 64.24,
-       "y": 66.53
-      }
-     ]
-    },
-    {
-     "id": "t-lock",
-     "label": "Something else with no shadow",
-     "polygon": [
-      {
-       "x": 2.08,
-       "y": 53.01
-      },
-      {
-       "x": 11.01,
-       "y": 53.01
-      },
-      {
-       "x": 11.01,
-       "y": 68.78
-      },
-      {
-       "x": 2.08,
-       "y": 68.78
-      }
-     ]
-    }
    ]
   },
   {
    "id": "board",
-   "type": "place",
-   "title": "What the first tape says",
-   "prompt": "Her memory has been changed. Pin down how.",
-   "notes": [
-    "A thing with no shadow was put into her memory.",
-    "A shadow with no thing was taken out of it.",
-    "Not every card belongs on the board."
+   "type": "tune",
+   "title": "The tape of tonight",
+   "prompt": "There is a second voice under Tara's. Slide until the bright line lies on the pale one, and you will hear him.",
+   "knobs": [
+    {
+     "id": "speed",
+     "label": "Speed",
+     "start": 14,
+     "answer": 62
+    },
+    {
+     "id": "volume",
+     "label": "Volume",
+     "start": 92,
+     "answer": 48
+    },
+    {
+     "id": "place",
+     "label": "Position",
+     "start": 18,
+     "answer": 70
+    }
    ],
-   "wrongText": "That is not what the shadows said.",
+   "sound": "assets/audio/voice.mp3",
+   "lines": [
+    "\"Listen only to my voice, little sparrow.",
+    "There were four of you at dinner. Only four.",
+    "Your brother broke the lock and took the money.",
+    "He ran for the 9.40 bus. You saw him go.",
+    "You will forget that I was ever here.\""
+   ],
    "onSolve": [
     {
      "type": "setFlag",
@@ -788,11 +825,15 @@
     },
     {
      "type": "showDialogue",
-     "text": "Two things put in. Two things taken out. Tara did not forget that night. Somebody edited it."
+     "text": "That is not your voice. It is a man, twelve years ago, telling her what to remember."
     },
     {
      "type": "showDialogue",
-     "text": "You label the cassette and lock it away."
+     "text": "So the story is his. The four at dinner, the broken lock, the bus. He needed everybody to believe that Vikram ran away."
+    },
+    {
+     "type": "showDialogue",
+     "text": "And he was in the house that night. He is the fifth guest."
     },
     {
      "type": "setFlag",
@@ -803,76 +844,7 @@
      "type": "startChapter",
      "chapterId": "tape-two"
     }
-   ],
-   "pieces": [
-    {
-     "id": "p-ticket",
-     "label": "The bus ticket"
-    },
-    {
-     "id": "p-chair",
-     "label": "The fifth chair"
-    },
-    {
-     "id": "p-suitcase",
-     "label": "The packed suitcase"
-    },
-    {
-     "id": "p-lock",
-     "label": "The broken lock"
-    },
-    {
-     "id": "p-man",
-     "label": "The man with the umbrella"
-    },
-    {
-     "id": "p-clock",
-     "label": "The stopped clock"
-    }
-   ],
-   "places": [
-    {
-     "id": "b1",
-     "label": "Put in",
-     "x": 25,
-     "y": 32,
-     "answer": "p-ticket",
-     "accepts": [
-      "p-lock"
-     ]
-    },
-    {
-     "id": "b2",
-     "label": "Put in",
-     "x": 25,
-     "y": 68,
-     "answer": "p-lock",
-     "accepts": [
-      "p-ticket"
-     ]
-    },
-    {
-     "id": "b3",
-     "label": "Taken out",
-     "x": 75,
-     "y": 32,
-     "answer": "p-chair",
-     "accepts": [
-      "p-man"
-     ]
-    },
-    {
-     "id": "b4",
-     "label": "Taken out",
-     "x": 75,
-     "y": 68,
-     "answer": "p-man",
-     "accepts": [
-      "p-chair"
-     ]
-    }
-   ],
-   "paper": "spiral"
+   ]
   },
   {
    "id": "card13",
@@ -902,11 +874,11 @@
    "pages": [
     {
      "heading": "After tape one",
-     "body": "Vikram did not steal the money. The lock was broken by somebody who had the box open.\n\nThere was no 9.40 bus.\n\nSo whom did they all see, walking off into the rain in his coat?"
+     "body": "Vikram did not steal the money. The box was open and empty before anybody bent its lock.\n\nThere was no 9.40 bus.\n\nSomebody hypnotised Tara in 1998, and told her what to say."
     },
     {
      "heading": "To find out",
-     "body": "1. Who is the fifth guest?\n\n2. What happened between nine o'clock and half past?\n\n3. She was nineteen, and in the house. What did she do?"
+     "body": "1. Who is the fifth guest?\n\n2. What happened to Vikram after nine o'clock?\n\n3. People saw him leave in his raincoat. If he never left, whom did they see?"
     }
    ],
    "paper": "spiral",
@@ -1015,7 +987,7 @@
    "pages": [
     {
      "heading": "Vikram's coat",
-     "body": "Wet through. A man's coat, cut long, for somebody very tall.\n\nThe hem is thick with mud all the way round, as if it had been dragged. The cuffs have been folded back, twice.\n\nIt is buttoned to the neck, every button in the right hole, and the bow at the collar is tied the way you tie it on somebody else."
+     "body": "Wet through. A man's coat, cut long, for somebody very tall.\n\nThe hem is thick with mud all the way round, as if it had been dragged. Whoever wore it was much too short for it. The sleeves would have hung down past their hands.\n\nIt is buttoned to the neck, and the bow at the collar is tied the way you tie it on somebody else."
     }
    ],
    "paper": "spiral",
@@ -1038,10 +1010,17 @@
   },
   {
    "id": "bag",
-   "type": "clutter",
+   "type": "turn",
    "title": "What is in the bag",
+   "prompt": "A white cloth, laid out next to the bag. Something was lying on it. Turn the rings until you can see its shadow.",
    "image": "assets/images/bagtop-x.webp",
-   "prompt": "Something added. Something taken out. And something used.",
+   "crop": {
+    "x": 43,
+    "y": 45,
+    "w": 30
+   },
+   "cut": "rings",
+   "rings": 4,
    "onSolve": [
     {
      "type": "setFlag",
@@ -1054,98 +1033,184 @@
     },
     {
      "type": "showDialogue",
-     "text": "A stethoscope with no shadow: somebody made sure she would remember him listening for a heartbeat. He never did."
+     "text": "The shadow of a needle. The needle itself is gone, and so is one of the three little bottles."
     },
     {
      "type": "showDialogue",
-     "text": "The shadow of a needle, with no needle: somebody made sure she would not remember that."
-    },
-    {
-     "type": "showDialogue",
-     "text": "And three places for bottles, and two bottles."
-    }
-   ],
-   "targets": [
-    {
-     "id": "b-steth",
-     "label": "Never really there",
-     "polygon": [
-      {
-       "x": 51.96,
-       "y": 39.26
-      },
-      {
-       "x": 88.29,
-       "y": 39.26
-      },
-      {
-       "x": 88.29,
-       "y": 61.53
-      },
-      {
-       "x": 51.96,
-       "y": 61.53
-      }
-     ]
-    },
-    {
-     "id": "b-needle",
-     "label": "Taken out of her memory",
-     "polygon": [
-      {
-       "x": 43.5,
-       "y": 66.0
-      },
-      {
-       "x": 72.5,
-       "y": 66.0
-      },
-      {
-       "x": 72.5,
-       "y": 76.0
-      },
-      {
-       "x": 43.5,
-       "y": 76.0
-      }
-     ]
-    },
-    {
-     "id": "b-empty",
-     "label": "A missing bottle",
-     "polygon": [
-      {
-       "x": 20.5,
-       "y": 53.0
-      },
-      {
-       "x": 30.5,
-       "y": 53.0
-      },
-      {
-       "x": 30.5,
-       "y": 64.0
-      },
-      {
-       "x": 20.5,
-       "y": 64.0
-      }
-     ]
+     "text": "So the guest is a doctor. And some time after nine, he used it on somebody."
     }
    ]
   },
   {
    "id": "timeline",
-   "type": "place",
-   "title": "Between nine and half past",
-   "prompt": "The clock will not move until you tell it what happened.",
-   "notes": [
-    "She pulled the fuse because he asked her to.",
-    "Her mother thought the case was full of her husband's money.",
-    "Glass broke on the stairs before anybody went out into the rain.",
-    "From the road, a coat is only a coat."
+   "type": "tell",
+   "title": "What happened after nine",
+   "prompt": "Say what happened next, and the clock will move. If you are wrong, it will tell you why.",
+   "steps": [
+    {
+     "id": "h1",
+     "label": "Nine o'clock",
+     "text": "The lights go out in the whole house. Why?",
+     "choices": [
+      {
+       "text": "The storm cut the power",
+       "right": false,
+       "reply": "That is the family's story. But Tara wrote in her diary what she was asked to do at nine."
+      },
+      {
+       "text": "Tara pulled out the fuse",
+       "right": true,
+       "reply": "Yes. Vikram asked her to. He needed ten minutes of dark, to get out with his suitcase."
+      },
+      {
+       "text": "The guest did it",
+       "right": false,
+       "reply": "No. He was still at the table."
+      }
+     ],
+     "image": "assets/images/kitchen-after.webp"
+    },
+    {
+     "id": "h2",
+     "label": "Three minutes past",
+     "text": "Vikram comes down the dark stairs with his suitcase. Somebody takes hold of it. There is broken glass on the steps, from a woman's bangles.",
+     "choices": [
+      {
+       "text": "Raghav, his father",
+       "right": false,
+       "reply": "No. He was out on the road, under his umbrella."
+      },
+      {
+       "text": "Meera, his mother",
+       "right": true,
+       "reply": "Yes. She thought that the family's money was in it. She only wanted him to stay."
+      },
+      {
+       "text": "Tara",
+       "right": false,
+       "reply": "No. She was still in the kitchen, on the stool."
+      }
+     ],
+     "image": "assets/images/stairs-after.webp",
+     "focus": {
+      "x": 55,
+      "y": 72,
+      "zoom": 2.1
+     }
+    },
+    {
+     "id": "h3",
+     "label": "Five minutes past",
+     "text": "They both pull. What happens to Vikram?",
+     "choices": [
+      {
+       "text": "He gets away, and catches the bus",
+       "right": false,
+       "reply": "The last bus left at 8.40. And he left his spectacles upstairs. He could not see without them."
+      },
+      {
+       "text": "He gives up, and goes back to his room",
+       "right": false,
+       "reply": "No. The case never went back up either."
+      },
+      {
+       "text": "He falls",
+       "right": true,
+       "reply": "Yes. All the way down. And then he does not move."
+      }
+     ],
+     "image": "assets/images/stairs-after.webp",
+     "focus": {
+      "x": 58,
+      "y": 60,
+      "zoom": 1.3
+     }
+    },
+    {
+     "id": "h4",
+     "label": "Eight minutes past",
+     "text": "The guest kneels down next to him, and opens his black bag. What does he take out?",
+     "choices": [
+      {
+       "text": "The needle",
+       "right": true,
+       "reply": "Yes. Then he looks up at Meera and says: \"I am so sorry. He is dead.\""
+      },
+      {
+       "text": "Something to listen to his heart",
+       "right": false,
+       "reply": "No. He never even listened. He went straight for something else."
+      },
+      {
+       "text": "A bandage",
+       "right": false,
+       "reply": "No. You saw what was lying on that cloth."
+      }
+     ],
+     "image": "assets/images/bagtop-x.webp",
+     "focus": {
+      "x": 57,
+      "y": 71,
+      "zoom": 2
+     }
+    },
+    {
+     "id": "h5",
+     "label": "A quarter past",
+     "text": "Meera believes that she has killed her own son. By morning, everybody will ask where he is. What does she do?",
+     "choices": [
+      {
+       "text": "She calls the police",
+       "right": false,
+       "reply": "No. She told the police that he ran away."
+      },
+      {
+       "text": "She puts his raincoat on Tara, and sends her out",
+       "right": true,
+       "reply": "Yes. She did up the buttons herself. \"Walk to the bus stop, and do not turn round.\""
+      },
+      {
+       "text": "She runs away",
+       "right": false,
+       "reply": "No. She is still living in that house."
+      }
+     ],
+     "image": "assets/images/kitchen-after.webp",
+     "focus": {
+      "x": 90,
+      "y": 45,
+      "zoom": 1.9
+     }
+    },
+    {
+     "id": "h6",
+     "label": "Twenty past",
+     "text": "Raghav is out on the road. Somebody goes past him in the rain, in a long coat with the hood up. Whom does he think he sees?",
+     "choices": [
+      {
+       "text": "Tara",
+       "right": false,
+       "reply": "No. If he had known, he would have run after her."
+      },
+      {
+       "text": "A stranger",
+       "right": false,
+       "reply": "No. He knew that coat very well."
+      },
+      {
+       "text": "Vikram, leaving home",
+       "right": true,
+       "reply": "Yes. He told everybody so, and he has believed it for twelve years."
+      }
+     ],
+     "image": "assets/images/veranda-after.webp",
+     "focus": {
+      "x": 86,
+      "y": 34,
+      "zoom": 1.8
+     }
+    }
    ],
-   "wrongText": "The hands twitch, and fall back to nine.",
    "onSolve": [
     {
      "type": "setFlag",
@@ -1167,89 +1232,14 @@
     },
     {
      "type": "showDialogue",
-     "text": "Amma did up the buttons. She said: walk to the bus stop, and come back the other way, and do not turn round.",
-     "speaker": "Tara"
+     "speaker": "Tara",
+     "text": "It was me. Amma did up the buttons, and I walked round the house in the dark."
     },
     {
      "type": "showDialogue",
-     "text": "Her mother thought he was dead. She thought that she had done it."
+     "text": "Then that is where you go next. His coat is hanging in the kitchen."
     }
-   ],
-   "pieces": [
-    {
-     "id": "e-road",
-     "label": "Raghav sees \"Vikram\" leave"
-    },
-    {
-     "id": "e-grab",
-     "label": "Meera grabs the case"
-    },
-    {
-     "id": "e-coat",
-     "label": "Tara is buttoned into the coat"
-    },
-    {
-     "id": "e-fuse",
-     "label": "Tara pulls the fuse"
-    },
-    {
-     "id": "e-bag",
-     "label": "The guest opens his bag"
-    },
-    {
-     "id": "e-fall",
-     "label": "Vikram falls"
-    },
-    {
-     "id": "e-bus",
-     "label": "Vikram catches the bus"
-    }
-   ],
-   "places": [
-    {
-     "id": "o1",
-     "label": "First",
-     "x": 20,
-     "y": 28,
-     "answer": "e-fuse"
-    },
-    {
-     "id": "o2",
-     "label": "Second",
-     "x": 50,
-     "y": 28,
-     "answer": "e-grab"
-    },
-    {
-     "id": "o3",
-     "label": "Third",
-     "x": 80,
-     "y": 28,
-     "answer": "e-fall"
-    },
-    {
-     "id": "o4",
-     "label": "Fourth",
-     "x": 20,
-     "y": 70,
-     "answer": "e-bag"
-    },
-    {
-     "id": "o5",
-     "label": "Fifth",
-     "x": 50,
-     "y": 70,
-     "answer": "e-coat"
-    },
-    {
-     "id": "o6",
-     "label": "Last",
-     "x": 80,
-     "y": 70,
-     "answer": "e-road"
-    }
-   ],
-   "paper": "spiral"
+   ]
   },
   {
    "id": "tin-box",
@@ -1333,10 +1323,46 @@
   },
   {
    "id": "real-thing",
-   "type": "clutter",
+   "type": "rub",
    "title": "The room that is not there",
+   "prompt": "None of this has a shadow, so none of it is real. Rub it all out, and see what stays.",
    "image": "assets/images/secret-x.webp",
-   "prompt": "Nothing in here throws a shadow, except one thing. One thing is real.",
+   "under": "assets/images/secret-true.webp",
+   "brush": 7,
+   "spots": [
+    {
+     "id": "phone",
+     "x": 18,
+     "y": 32,
+     "rx": 6.5,
+     "ry": 14,
+     "text": "The telephone smears, and is gone."
+    },
+    {
+     "id": "frames",
+     "x": 50,
+     "y": 19.5,
+     "rx": 16.5,
+     "ry": 9,
+     "text": "The certificates. He could not even think of what to write on them."
+    },
+    {
+     "id": "bottles",
+     "x": 92,
+     "y": 62,
+     "rx": 8,
+     "ry": 28,
+     "text": "Forty bottles, all the same one."
+    },
+    {
+     "id": "box",
+     "x": 33,
+     "y": 70,
+     "rx": 8.5,
+     "ry": 6,
+     "text": "A doctor's room, painted by a doctor. To hide something behind it."
+    }
+   ],
    "onSolve": [
     {
      "type": "setFlag",
@@ -1344,32 +1370,12 @@
      "value": true
     },
     {
+     "type": "showDialogue",
+     "text": "A bare wall. And one letter, which stays."
+    },
+    {
      "type": "openPuzzle",
      "puzzleId": "confession"
-    }
-   ],
-   "targets": [
-    {
-     "id": "r-note",
-     "label": "The only real thing",
-     "polygon": [
-      {
-       "x": 49.78,
-       "y": 58.11
-      },
-      {
-       "x": 57.24,
-       "y": 58.11
-      },
-      {
-       "x": 57.24,
-       "y": 74.73
-      },
-      {
-       "x": 49.78,
-       "y": 74.73
-      }
-     ]
     }
    ]
   },
@@ -1431,16 +1437,169 @@
   },
   {
    "id": "truth",
-   "type": "place",
-   "title": "One",
-   "prompt": "Say it, so that it stays said.",
-   "notes": [
-    "A coat is only a coat. Look at the hem.",
-    "The hands that tied the bow have turmeric on them.",
-    "He had an umbrella, and he stood on the road, and he believed it for twelve years.",
-    "Only one person in that kitchen knew that Vikram was alive. Two, if you count the window."
+   "type": "tell",
+   "title": "Tell her the truth",
+   "prompt": "Tara is asking. For the first time, she really wants to know.",
+   "steps": [
+    {
+     "id": "u1",
+     "label": "Tara asks",
+     "text": "\"The one in the raincoat. He was on the stairs, and at the window. Who is he?\"",
+     "choices": [
+      {
+       "text": "Your brother, running away",
+       "right": false,
+       "reply": "No. He never left the house."
+      },
+      {
+       "text": "You. In your brother's coat",
+       "right": true,
+       "reply": "\"Me\", says Tara. \"I have been so frightened of myself.\""
+      },
+      {
+       "text": "The doctor",
+       "right": false,
+       "reply": "No. Look at the sleeves. The coat is far too long for whoever is inside it."
+      }
+     ],
+     "image": "assets/images/window-far.webp",
+     "focus": {
+      "x": 52,
+      "y": 55,
+      "zoom": 1.5
+     }
+    },
+    {
+     "id": "u2",
+     "label": "Tara asks",
+     "text": "\"Amma wrote that she killed him. Did she?\"",
+     "choices": [
+      {
+       "text": "Yes. He fell, and he died",
+       "right": false,
+       "reply": "No. You both saw his hand close, after the fall."
+      },
+      {
+       "text": "No. He was still alive",
+       "right": true,
+       "reply": "\"I saw his fingers move\", says Tara. \"I did see it.\""
+      }
+     ],
+     "image": "assets/images/window-open.webp",
+     "focus": {
+      "x": 33,
+      "y": 72,
+      "zoom": 1.8
+     }
+    },
+    {
+     "id": "u3",
+     "label": "Tara asks",
+     "text": "\"Then who killed him?\"",
+     "choices": [
+      {
+       "text": "Your father",
+       "right": false,
+       "reply": "No. He was out on the road, and he believed that he saw Vikram leave."
+      },
+      {
+       "text": "Nobody. It was an accident",
+       "right": false,
+       "reply": "No. Look at what the man on the wall is holding."
+      },
+      {
+       "text": "Dr. Anant, with the needle",
+       "right": true,
+       "reply": "\"He told us that he was helping\", says Tara."
+      }
+     ],
+     "image": "assets/images/window-closed.webp",
+     "focus": {
+      "x": 75,
+      "y": 48,
+      "zoom": 1.6
+     }
+    },
+    {
+     "id": "u4",
+     "label": "Tara asks",
+     "text": "\"Why? He was our doctor. He came to dinner.\"",
+     "choices": [
+      {
+       "text": "He wanted the money in the box",
+       "right": false,
+       "reply": "No. The box had been empty for a long time."
+      },
+      {
+       "text": "Vikram could prove what he had done",
+       "right": true,
+       "reply": "He signed that living people were dead, and shared their savings with your father. Vikram had the ledger, with his name in it."
+      },
+      {
+       "text": "He was angry with your mother",
+       "right": false,
+       "reply": "No. He let her think that she had done it. That was useful to him."
+      }
+     ],
+     "image": "assets/images/yard-left.webp",
+     "focus": {
+      "x": 53,
+      "y": 68,
+      "zoom": 2
+     }
+    },
+    {
+     "id": "u5",
+     "label": "Tara asks",
+     "text": "\"I stood here, and I saw it. Why did I never tell anybody?\"",
+     "choices": [
+      {
+       "text": "You did not want to get into trouble",
+       "right": false,
+       "reply": "No. It was never her choice."
+      },
+      {
+       "text": "He counted you down from ten, and told you to forget",
+       "right": true,
+       "reply": "\"To help me sleep\", says Tara."
+      },
+      {
+       "text": "You were asleep",
+       "right": false,
+       "reply": "No. She was standing exactly where you are now."
+      }
+     ],
+     "image": "assets/images/tara-x.webp",
+     "focus": {
+      "x": 35,
+      "y": 55,
+      "zoom": 1.6
+     }
+    },
+    {
+     "id": "u6",
+     "label": "Tara asks",
+     "text": "\"Where is he now?\"",
+     "choices": [
+      {
+       "text": "A long way away. He writes every July",
+       "right": false,
+       "reply": "No. Your mother writes those."
+      },
+      {
+       "text": "Under the smallest tree, behind the house",
+       "right": true,
+       "reply": "Tara does not say anything. She nods."
+      }
+     ],
+     "image": "assets/images/yard-right.webp",
+     "focus": {
+      "x": 53,
+      "y": 68,
+      "zoom": 2
+     }
+    }
    ],
-   "wrongText": "No. That is another version. There have been enough of those.",
    "onSolve": [
     {
      "type": "setFlag",
@@ -1479,71 +1638,7 @@
      "type": "navigateToView",
      "viewId": "clinic"
     }
-   ],
-   "pieces": [
-    {
-     "id": "w-tara",
-     "label": "Tara"
-    },
-    {
-     "id": "w-meera",
-     "label": "Meera"
-    },
-    {
-     "id": "w-raghav",
-     "label": "Raghav"
-    },
-    {
-     "id": "w-anant",
-     "label": "Dr. Anant"
-    },
-    {
-     "id": "w-tree",
-     "label": "Under the smallest tree"
-    },
-    {
-     "id": "w-bus",
-     "label": "On the 9.40 bus"
-    }
-   ],
-   "places": [
-    {
-     "id": "u1",
-     "label": "Wore the coat",
-     "x": 20,
-     "y": 27,
-     "answer": "w-tara"
-    },
-    {
-     "id": "u2",
-     "label": "Buttoned it",
-     "x": 50,
-     "y": 27,
-     "answer": "w-meera"
-    },
-    {
-     "id": "u3",
-     "label": "Watched from the road",
-     "x": 80,
-     "y": 27,
-     "answer": "w-raghav"
-    },
-    {
-     "id": "u4",
-     "label": "Killed Vikram",
-     "x": 32,
-     "y": 70,
-     "answer": "w-anant"
-    },
-    {
-     "id": "u5",
-     "label": "Where Vikram is",
-     "x": 68,
-     "y": 70,
-     "answer": "w-tree"
-    }
-   ],
-   "paper": "spiral"
+   ]
   }
  ],
  "views": [
@@ -3883,7 +3978,7 @@
        "then": [
         {
          "type": "showDialogue",
-         "text": "You know what this is now, but not yet when she wore it. The clock in the dining room is waiting for somebody to put that hour in order."
+         "text": "She put on the coat, and she walked round there. But why? Put the evening in order first. The clock in the dining room is still waiting."
         }
        ]
       },
@@ -3908,16 +4003,17 @@
        "then": [
         {
          "type": "showDialogue",
-         "text": "A path, going round to the back of the house. She will not take one step down it."
+         "text": "A path that goes round behind the house. Tara stops on the step."
         },
         {
          "type": "showDialogue",
-         "text": "Not dressed like this.",
-         "speaker": "Tara"
+         "speaker": "Tara",
+         "text": "I did not go out there as me."
         }
        ]
       }
-     ]
+     ],
+     "signpost": "Path behind the house"
     },
     {
      "id": "shadow-wall",
@@ -3979,7 +4075,7 @@
        "then": [
         {
          "type": "showDialogue",
-         "text": "The shadow of a man under an umbrella. You turn round. There is only rain."
+         "text": "The shadow of a man under an umbrella. You turn round again. There is only rain."
         }
        ]
       },
@@ -4310,7 +4406,8 @@
         }
        ]
       }
-     ]
+     ],
+     "signpost": "Front door"
     },
     {
      "id": "opening",
@@ -4353,7 +4450,8 @@
         }
        ]
       }
-     ]
+     ],
+     "signpost": "Go inside"
     },
     {
      "id": "bench",
@@ -4738,6 +4836,22 @@
        "when": [
         {
          "type": "flagEquals",
+         "flag": "porch_done",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "The shadow of a pair of boots, and no boots. He took them off here, and went in to dinner."
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
          "flag": "bus",
          "value": true
         }
@@ -4750,7 +4864,7 @@
        ]
       },
       {
-       "id": "r2",
+       "id": "r3",
        "when": [],
        "then": [
         {
@@ -4844,7 +4958,7 @@
        "then": [
         {
          "type": "showDialogue",
-         "text": "A clay pot, a fern, and too much dark to see what is under it."
+         "text": "A clay pot with a fern in it. Something under it scrapes, but the lantern does not reach that far. You need more light."
         }
        ]
       },
@@ -5236,6 +5350,33 @@
        "visible": true
       }
      ]
+    },
+    {
+     "id": "watcher",
+     "name": "watcher",
+     "depth": "midground",
+     "src": "assets/images/watcher.webp",
+     "parallax": 0,
+     "opacity": 1,
+     "visible": false,
+     "rect": {
+      "x": 7.81,
+      "y": 8.89,
+      "w": 16.98,
+      "h": 33.7
+     },
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "watcher",
+         "value": "there"
+        }
+       ],
+       "visible": true
+      }
+     ]
     }
    ],
    "hotspots": [
@@ -5463,7 +5604,27 @@
        "then": [
         {
          "type": "showDialogue",
-         "text": "Five plates. Five tumblers. Four chairs."
+         "text": "Five plates, and only four chairs. Somebody sat there, and she cannot see him."
+        }
+       ]
+      },
+      {
+       "id": "r8",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "read_list",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Five plates. For a family of four."
+        },
+        {
+         "type": "showDialogue",
+         "text": "Her mother wrote down who eats what. The list is on the wall in the kitchen, next door on the right."
         }
        ]
       },
@@ -6587,7 +6748,7 @@
        "then": [
         {
          "type": "showDialogue",
-         "text": "Two bottles, and a place for a third."
+         "text": "A cloth, two bottles, and a place for a third."
         }
        ]
       },
@@ -6597,7 +6758,7 @@
        "then": [
         {
          "type": "showDialogue",
-         "text": "The bag has moved. It is on the table now, next to the lamp, and it is open."
+         "text": "The guest's bag has moved. It is on the table now, and it is open."
         },
         {
          "type": "openPuzzle",
@@ -7595,6 +7756,67 @@
        ]
       }
      ]
+    },
+    {
+     "id": "watcher",
+     "label": "Somebody is standing outside",
+     "polygon": [
+      {
+       "x": 8,
+       "y": 9
+      },
+      {
+       "x": 24,
+       "y": 9
+      },
+      {
+       "x": 24.5,
+       "y": 42
+      },
+      {
+       "x": 9,
+       "y": 42
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "watcher",
+       "value": "there"
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "watcher",
+         "value": "gone"
+        },
+        {
+         "type": "playSound",
+         "src": "assets/audio/thunder.mp3",
+         "volume": 0.6
+        },
+        {
+         "type": "showDialogue",
+         "text": "Lightning. And then there is only rain, and the bars, and the dark road."
+        },
+        {
+         "type": "showDialogue",
+         "text": "On the outside of the glass, higher than your head, somebody's breath is still fading."
+        },
+        {
+         "type": "addClue",
+         "clueId": "window"
+        }
+       ]
+      }
+     ]
     }
    ],
    "onEnter": [
@@ -7703,6 +7925,23 @@
       {
        "type": "showDialogue",
        "text": "The tape is almost finished. Somewhere below, a clock with no power has started to tick. Go to it, and bring her back."
+      }
+     ]
+    },
+    {
+     "id": "m1",
+     "when": [
+      {
+       "type": "flagEquals",
+       "flag": "watcher",
+       "value": "there"
+      }
+     ],
+     "then": [
+      {
+       "type": "setFlag",
+       "flag": "watcher",
+       "value": "gone"
       }
      ]
     }
@@ -9432,11 +9671,46 @@
        "when": [
         {
          "type": "flagEquals",
-         "flag": "desk_done",
-         "value": true
+         "flag": "tape2",
+         "value": false
+        },
+        {
+         "type": "flagEquals",
+         "flag": "man",
+         "value": "top"
         }
        ],
        "src": "assets/images/stairs-man.webp"
+      },
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "tape2",
+         "value": false
+        },
+        {
+         "type": "flagEquals",
+         "flag": "man",
+         "value": "mid"
+        }
+       ],
+       "src": "assets/images/stairs-mid.webp"
+      },
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "tape2",
+         "value": false
+        },
+        {
+         "type": "flagEquals",
+         "flag": "man",
+         "value": "near"
+        }
+       ],
+       "src": "assets/images/stairs-near.webp"
       }
      ]
     },
@@ -9571,7 +9845,8 @@
         }
        ]
       }
-     ]
+     ],
+     "signpost": "A new door"
     },
     {
      "id": "steps",
@@ -9688,6 +9963,111 @@
      ]
     },
     {
+     "id": "door-again",
+     "label": "Door at the top",
+     "polygon": [
+      {
+       "x": 48.77,
+       "y": 62.22
+      },
+      {
+       "x": 48.81,
+       "y": 14.91
+      },
+      {
+       "x": 48.86,
+       "y": 14.74
+      },
+      {
+       "x": 48.95,
+       "y": 14.67
+      },
+      {
+       "x": 60.55,
+       "y": 14.36
+      },
+      {
+       "x": 60.65,
+       "y": 14.42
+      },
+      {
+       "x": 60.69,
+       "y": 14.59
+      },
+      {
+       "x": 60.94,
+       "y": 62.21
+      },
+      {
+       "x": 60.9,
+       "y": 62.38
+      },
+      {
+       "x": 60.8,
+       "y": 62.45
+      },
+      {
+       "x": 60.77,
+       "y": 62.47
+      },
+      {
+       "x": 48.94,
+       "y": 62.48
+      },
+      {
+       "x": 48.91,
+       "y": 62.47
+      },
+      {
+       "x": 48.8,
+       "y": 62.39
+      }
+     ],
+     "cursor": "navigate",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      },
+      {
+       "type": "flagEquals",
+       "flag": "man",
+       "value": "gone"
+      }
+     ],
+     "rules": [
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "up_open",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "navigateToView",
+         "viewId": "vikram"
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "sparrow-lock"
+        }
+       ]
+      }
+     ],
+     "signpost": "Vikram's room"
+    },
+    {
      "id": "door",
      "label": "Door at the top",
      "polygon": [
@@ -9755,43 +10135,14 @@
        "type": "flagEquals",
        "flag": "tape2",
        "value": false
+      },
+      {
+       "type": "flagEquals",
+       "flag": "man",
+       "value": false
       }
      ],
      "rules": [
-      {
-       "id": "r1",
-       "when": [
-        {
-         "type": "flagEquals",
-         "flag": "desk_done",
-         "value": true
-        }
-       ],
-       "then": [
-        {
-         "type": "playSound",
-         "src": "assets/audio/dread.mp3",
-         "volume": 0.7
-        },
-        {
-         "type": "showDialogue",
-         "text": "You came out of that door a moment ago. He is standing in front of it."
-        },
-        {
-         "type": "showDialogue",
-         "text": "He never comes down. He only waits for me to come up.",
-         "speaker": "Tara"
-        },
-        {
-         "type": "addClue",
-         "clueId": "raincoat-man"
-        },
-        {
-         "type": "navigateToView",
-         "viewId": "vikram"
-        }
-       ]
-      },
       {
        "id": "r2",
        "when": [
@@ -9818,7 +10169,8 @@
         }
        ]
       }
-     ]
+     ],
+     "signpost": "Vikram's room"
     },
     {
      "id": "up2",
@@ -9901,7 +10253,8 @@
         }
        ]
       }
-     ]
+     ],
+     "signpost": "Vikram's room"
     },
     {
      "id": "lattice",
@@ -10045,7 +10398,8 @@
         }
        ]
       }
-     ]
+     ],
+     "signpost": "Tara's room"
     },
     {
      "id": "heights",
@@ -10390,6 +10744,176 @@
        ]
       }
      ]
+    },
+    {
+     "id": "man-top",
+     "label": "Somebody at the top",
+     "polygon": [
+      {
+       "x": 47,
+       "y": 14
+      },
+      {
+       "x": 61,
+       "y": 14
+      },
+      {
+       "x": 61,
+       "y": 62
+      },
+      {
+       "x": 47,
+       "y": 62
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      },
+      {
+       "type": "flagEquals",
+       "flag": "man",
+       "value": "top"
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "man",
+         "value": "mid"
+        },
+        {
+         "type": "dread",
+         "sound": "assets/audio/presence.mp3",
+         "seconds": 7
+        },
+        {
+         "type": "showDialogue",
+         "text": "You did not see it move."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "man-mid",
+     "label": "It is closer",
+     "polygon": [
+      {
+       "x": 46,
+       "y": 18
+      },
+      {
+       "x": 63,
+       "y": 18
+      },
+      {
+       "x": 63,
+       "y": 96
+      },
+      {
+       "x": 46,
+       "y": 96
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      },
+      {
+       "type": "flagEquals",
+       "flag": "man",
+       "value": "mid"
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "man",
+         "value": "near"
+        },
+        {
+         "type": "dread",
+         "sound": "assets/audio/presence.mp3",
+         "seconds": 8
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "man-near",
+     "label": "Do not look at it",
+     "polygon": [
+      {
+       "x": 52,
+       "y": 2
+      },
+      {
+       "x": 100,
+       "y": 2
+      },
+      {
+       "x": 100,
+       "y": 100
+      },
+      {
+       "x": 48,
+       "y": 100
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      },
+      {
+       "type": "flagEquals",
+       "flag": "man",
+       "value": "near"
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "man",
+         "value": "gone"
+        },
+        {
+         "type": "playSound",
+         "src": "assets/audio/creak.mp3",
+         "volume": 0.7
+        },
+        {
+         "type": "showDialogue",
+         "text": "The stairs are empty. There is a pool of water on the bottom step, right in front of your feet."
+        }
+       ]
+      }
+     ]
     }
    ],
    "onEnter": [
@@ -10477,7 +11001,7 @@
      ]
     },
     {
-     "id": "e1",
+     "id": "m1",
      "when": [
       {
        "type": "flagEquals",
@@ -10486,25 +11010,127 @@
       },
       {
        "type": "flagEquals",
-       "flag": "seen_man",
+       "flag": "tape2",
+       "value": false
+      },
+      {
+       "type": "flagEquals",
+       "flag": "man",
        "value": false
       }
      ],
      "then": [
       {
        "type": "setFlag",
-       "flag": "seen_man",
-       "value": true
+       "flag": "man",
+       "value": "top"
       },
       {
-       "type": "playSound",
-       "src": "assets/audio/dread.mp3",
-       "volume": 0.8
+       "type": "dread",
+       "sound": "assets/audio/presence.mp3",
+       "seconds": 8
+      },
+      {
+       "type": "addClue",
+       "clueId": "raincoat-man"
       },
       {
        "type": "showDialogue",
-       "text": "Do not look up.",
-       "speaker": "Tara"
+       "text": "You came out of that door a moment ago. You shut it behind you."
+      },
+      {
+       "type": "showDialogue",
+       "speaker": "Tara",
+       "text": "Do not go up. Please do not go up."
+      }
+     ]
+    },
+    {
+     "id": "m2",
+     "when": [
+      {
+       "type": "flagEquals",
+       "flag": "man",
+       "value": "top"
+      },
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      }
+     ],
+     "then": [
+      {
+       "type": "setFlag",
+       "flag": "man",
+       "value": "mid"
+      },
+      {
+       "type": "dread",
+       "sound": "assets/audio/presence.mp3",
+       "seconds": 7
+      },
+      {
+       "type": "showDialogue",
+       "text": "You did not see it move."
+      }
+     ]
+    },
+    {
+     "id": "m3",
+     "when": [
+      {
+       "type": "flagEquals",
+       "flag": "man",
+       "value": "mid"
+      },
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      }
+     ],
+     "then": [
+      {
+       "type": "setFlag",
+       "flag": "man",
+       "value": "near"
+      },
+      {
+       "type": "dread",
+       "sound": "assets/audio/presence.mp3",
+       "seconds": 8
+      }
+     ]
+    },
+    {
+     "id": "m4",
+     "when": [
+      {
+       "type": "flagEquals",
+       "flag": "man",
+       "value": "near"
+      },
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": false
+      }
+     ],
+     "then": [
+      {
+       "type": "setFlag",
+       "flag": "man",
+       "value": "gone"
+      },
+      {
+       "type": "playSound",
+       "src": "assets/audio/creak.mp3",
+       "volume": 0.7
+      },
+      {
+       "type": "showDialogue",
+       "text": "The stairs are empty. There is a pool of water on the bottom step, right in front of your feet."
       }
      ]
     },
@@ -10581,6 +11207,21 @@
      "src": "assets/images/vikram-x.webp",
      "parallax": 0,
      "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "tape2",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "net",
+         "value": "there"
+        }
+       ],
+       "src": "assets/images/vikram-net.webp"
+      },
       {
        "when": [
         {
@@ -10937,7 +11578,7 @@
        "then": [
         {
          "type": "showDialogue",
-         "text": "A bus ticket and a broken lock, sitting there with no shadows, like stickers on a photograph."
+         "text": "Cuttings, a torch, and dust. No ticket, and no lock. There never were."
         }
        ]
       },
@@ -11963,6 +12604,68 @@
        ]
       }
      ]
+    },
+    {
+     "id": "behind-net",
+     "label": "Behind the net",
+     "polygon": [
+      {
+       "x": 66,
+       "y": 22
+      },
+      {
+       "x": 94,
+       "y": 22
+      },
+      {
+       "x": 94,
+       "y": 74
+      },
+      {
+       "x": 66,
+       "y": 74
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      },
+      {
+       "type": "flagEquals",
+       "flag": "net",
+       "value": "there"
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "net",
+         "value": "gone"
+        },
+        {
+         "type": "playSound",
+         "src": "assets/audio/lamp-slide.mp3",
+         "volume": 0.5
+        },
+        {
+         "type": "showDialogue",
+         "text": "You pull the net aside. Nobody."
+        },
+        {
+         "type": "showDialogue",
+         "text": "On the floor there are two wet footprints, side by side. Bare feet. Small ones."
+        }
+       ]
+      }
+     ]
     }
    ],
    "onEnter": [
@@ -12071,6 +12774,54 @@
       {
        "type": "showDialogue",
        "text": "The tape is almost finished. Somewhere below, a clock with no power has started to tick. Go to it, and bring her back."
+      }
+     ]
+    },
+    {
+     "id": "m1",
+     "when": [
+      {
+       "type": "flagEquals",
+       "flag": "tape2",
+       "value": true
+      },
+      {
+       "type": "flagEquals",
+       "flag": "net",
+       "value": false
+      }
+     ],
+     "then": [
+      {
+       "type": "setFlag",
+       "flag": "net",
+       "value": "there"
+      },
+      {
+       "type": "dread",
+       "sound": "assets/audio/presence.mp3",
+       "seconds": 8
+      },
+      {
+       "type": "showDialogue",
+       "text": "The bed is empty. And somebody is standing on the other side of the net."
+      }
+     ]
+    },
+    {
+     "id": "m2",
+     "when": [
+      {
+       "type": "flagEquals",
+       "flag": "net",
+       "value": "there"
+      }
+     ],
+     "then": [
+      {
+       "type": "setFlag",
+       "flag": "net",
+       "value": "gone"
       }
      ]
     }
@@ -13037,6 +13788,96 @@
      ]
     },
     {
+     "id": "kitchen-light-now",
+     "label": "The kitchen window",
+     "polygon": [
+      {
+       "x": 34.44,
+       "y": 3.0
+      },
+      {
+       "x": 37.67,
+       "y": 5.37
+      },
+      {
+       "x": 39.0,
+       "y": 11.1
+      },
+      {
+       "x": 39.0,
+       "y": 21.9
+      },
+      {
+       "x": 37.67,
+       "y": 27.63
+      },
+      {
+       "x": 34.44,
+       "y": 30.0
+      },
+      {
+       "x": 26.56,
+       "y": 30.0
+      },
+      {
+       "x": 23.33,
+       "y": 27.63
+      },
+      {
+       "x": 22.0,
+       "y": 21.9
+      },
+      {
+       "x": 22.0,
+       "y": 11.1
+      },
+      {
+       "x": 23.33,
+       "y": 5.37
+      },
+      {
+       "x": 26.56,
+       "y": 3.0
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "false_done",
+       "value": true
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "false_done",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Two people counted her down past this window. Neither of them let her look in."
+        },
+        {
+         "type": "startChapter",
+         "chapterId": "tape-three"
+        },
+        {
+         "type": "navigateToView",
+         "viewId": "window"
+        }
+       ]
+      }
+     ],
+     "signpost": "The kitchen window"
+    },
+    {
      "id": "kitchen-light",
      "label": "The kitchen window",
      "polygon": [
@@ -13091,34 +13932,16 @@
      ],
      "cursor": "inspect",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "false_done",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
-       "when": [
-        {
-         "type": "flagEquals",
-         "flag": "false_done",
-         "value": true
-        }
-       ],
-       "then": [
-        {
-         "type": "showDialogue",
-         "text": "Two people counted her down past this window. Neither of them let her look in."
-        },
-        {
-         "type": "startChapter",
-         "chapterId": "tape-three"
-        },
-        {
-         "type": "navigateToView",
-         "viewId": "window"
-        }
-       ]
-      },
-      {
-       "id": "r2",
        "when": [],
        "then": [
         {
@@ -13832,7 +14655,18 @@
      "depth": "background",
      "src": "assets/images/secret-x.webp",
      "parallax": 0,
-     "states": []
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "has_confession",
+         "value": true
+        }
+       ],
+       "src": "assets/images/secret-true.webp"
+      }
+     ]
     }
    ],
    "hotspots": [
@@ -13891,7 +14725,13 @@
      ],
      "cursor": "inspect",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "has_confession",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -13974,7 +14814,7 @@
        "then": [
         {
          "type": "showDialogue",
-         "text": "A clean rectangle in the dust, where a letter was."
+         "text": "Only the crate is left, and a clean rectangle in the dust where the letter was."
         }
        ]
       },
@@ -14061,7 +14901,13 @@
      ],
      "cursor": "inspect",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "has_confession",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -14134,7 +14980,13 @@
      ],
      "cursor": "inspect",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "has_confession",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -14203,7 +15055,13 @@
      ],
      "cursor": "inspect",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "has_confession",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -14429,16 +15287,16 @@
         },
         {
          "type": "showDialogue",
-         "text": "He has seen it too. He looks at the hand. Then he looks up, straight at the glass, straight at you, and puts one finger to his lips."
+         "text": "He has seen it too. He knows that Vikram is alive. He looks up, straight at the glass, straight at you, and puts one finger to his lips."
         },
         {
          "type": "showDialogue",
-         "text": "And then he goes on with what he was doing."
+         "text": "And then he goes on with the needle."
         },
         {
          "type": "showDialogue",
-         "text": "Dr. Anant.",
-         "speaker": "Tara"
+         "speaker": "Tara",
+         "text": "Dr. Anant."
         },
         {
          "type": "addClue",
@@ -14535,26 +15393,26 @@
          "value": true
         },
         {
-         "type": "playSound",
-         "src": "assets/audio/dread.mp3",
-         "volume": 0.8
+         "type": "dread",
+         "sound": "assets/audio/presence.mp3",
+         "seconds": 6
         },
         {
          "type": "showDialogue",
-         "text": "He has been at the edge of every number. Now you are standing close enough to touch his sleeve."
+         "text": "It was at the window. It was on the stairs. Now you are standing close enough to touch its sleeve."
         },
         {
          "type": "showDialogue",
-         "text": "The hem is dragging on the ground. The cuffs have been folded back twice. He is not very tall."
+         "text": "The coat drags on the ground. The sleeves hang down past the hands. Whoever is in it is not very tall."
         },
         {
          "type": "showDialogue",
-         "text": "Turn round, Tara.",
-         "speaker": "You"
+         "speaker": "You",
+         "text": "Turn round, Tara."
         },
         {
          "type": "showDialogue",
-         "text": "She turns round. And then there is nobody in front of you, and you are looking through the window."
+         "text": "She turns round. And then there is nobody in front of you, and you are looking through the window yourself."
         }
        ]
       }
@@ -14775,6 +15633,23 @@
        "chapterId": "tape-two"
       }
      ]
+    },
+    {
+     "id": "m1",
+     "when": [
+      {
+       "type": "flagEquals",
+       "flag": "turned",
+       "value": false
+      }
+     ],
+     "then": [
+      {
+       "type": "dread",
+       "sound": "assets/audio/presence.mp3",
+       "seconds": 7
+      }
+     ]
     }
    ],
    "lighting": {
@@ -14883,7 +15758,7 @@
    {
     "id": "two-shadows",
     "title": "A visitor",
-    "text": "A man with an umbrella, and boots by the door. Only their shadows are left.",
+    "text": "A man with an umbrella stood on the veranda that night. Tara says that nobody came.",
     "personId": "guest",
     "image": "assets/images/clues/two-shadows.webp"
    },
@@ -14974,7 +15849,7 @@
    {
     "id": "raincoat-man",
     "title": "The one in the raincoat",
-    "text": "A figure on the stairs, outside Vikram's door. He throws a shadow, so he is really part of that night.",
+    "text": "Somebody in a hooded raincoat, standing where nobody was a moment ago. The sleeves hang down past the hands. Tara will not look.",
     "image": "assets/images/clues/raincoat-man.webp"
    },
    {
@@ -15015,13 +15890,13 @@
    {
     "id": "no-shadow",
     "title": "Two lies",
-    "text": "The bus ticket and the broken lock have no shadows. Somebody put them into her memory.",
+    "text": "The bus ticket and the broken lock wiped off the desk like wet paint. Somebody told Tara about them. She never saw them.",
     "image": "assets/images/clues/no-shadow.webp"
    },
    {
     "id": "voice",
     "title": "The other voice",
-    "text": "A man counted Tara down from ten in 1998, in the same words you use.",
+    "text": "A man hypnotised Tara in 1998, with the same words that you use.",
     "personId": "guest",
     "image": "assets/images/clues/voice.webp"
    },
@@ -15087,15 +15962,15 @@
    },
    {
     "id": "needle",
-    "title": "What the bag remembers",
-    "text": "A stethoscope that was never used. A needle that was. One bottle missing.",
+    "title": "A needle in the bag",
+    "text": "The shadow of a needle, and one bottle missing. The guest used it on somebody that night.",
     "personId": "guest",
     "image": "assets/images/clues/needle.webp"
    },
    {
     "id": "coat",
     "title": "Vikram's raincoat",
-    "text": "The hem dragged on the ground, and the cuffs were folded back twice. Somebody else did up the buttons.",
+    "text": "The hem dragged on the ground. Whoever wore it was far too short for it, and somebody else did up the buttons.",
     "image": "assets/images/clues/coat.webp"
    },
    {
@@ -15153,8 +16028,8 @@
    },
    {
     "id": "order",
-    "title": "Twenty minutes",
-    "text": "The fuse, the case, the fall, the bag, the coat, the road. In that order.",
+    "title": "What happened after nine",
+    "text": "Tara pulled the fuse. Meera fought Vikram for the case. He fell. The guest used his needle, and said that Vikram was dead. Meera sent Tara out in his coat.",
     "image": "assets/images/clues/order.webp"
    },
    {
@@ -15206,18 +16081,168 @@
    {
     "id": "doctor",
     "title": "The man who looked up",
-    "text": "Dr. Anant saw it too. He put a finger to his lips, and went on.",
+    "text": "Dr. Anant saw that Vikram was alive. He put a finger to his lips, and went on with the needle.",
     "personId": "guest",
     "image": "assets/images/clues/doctor.webp"
    },
    {
     "id": "truth",
-    "title": "One",
-    "text": "Tara wore the coat. Meera buttoned it. Raghav believed it. Dr. Anant did it. Vikram never left.",
+    "title": "The truth",
+    "text": "Tara wore the coat. Meera buttoned it. Dr. Anant killed Vikram, because Vikram could prove what he had signed. Vikram never left home.",
     "image": "assets/images/clues/truth.webp"
    }
   ],
-  "look": "casefile"
+  "look": "casefile",
+  "story": [
+   {
+    "id": "s-start",
+    "when": [],
+    "text": "Tara's brother Vikram vanished on 14 July 1998. The family says he stole the money in the cash box and took the 9.40 bus. I want to know if that is true."
+   },
+   {
+    "id": "s-visitor",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "porch_done",
+      "value": true
+     }
+    ],
+    "text": "There was a visitor that night. Tara says that nobody came."
+   },
+   {
+    "id": "s-bus",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "read_paper",
+      "value": true
+     }
+    ],
+    "text": "There was no 9.40 bus. The last one left at 8.40."
+   },
+   {
+    "id": "s-five",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "seats_done",
+      "value": true
+     }
+    ],
+    "text": "Five people ate dinner, not four. Somebody took the fifth out of her memory."
+   },
+   {
+    "id": "s-box",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "box_done",
+      "value": true
+     }
+    ],
+    "text": "Nobody broke into the cash box. It was already empty. Vikram is not a thief."
+   },
+   {
+    "id": "s-lies",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "desk_done",
+      "value": true
+     }
+    ],
+    "text": "The bus ticket and the broken lock are not real memories. Somebody put them there."
+   },
+   {
+    "id": "s-voice",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "heard_tape",
+      "value": true
+     }
+    ],
+    "text": "A man hypnotised Tara in 1998 and taught her the story. I think he is the fifth guest. Who is he?"
+   },
+   {
+    "id": "s-later",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "tape2_in",
+      "value": true
+     }
+    ],
+    "text": "I am taking her back to an hour later, to see what happened to Vikram in the dark."
+   },
+   {
+    "id": "s-fuse",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "diary_done",
+      "value": true
+     }
+    ],
+    "text": "Tara put the lights out herself, because Vikram asked her to. He was leaving with proof of something."
+   },
+   {
+    "id": "s-fall",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "timeline_done",
+      "value": true
+     }
+    ],
+    "text": "Vikram fell on the stairs, and the guest said that he was dead. Meera put his coat on Tara and sent her out, so that people would \"see him leave\"."
+   },
+   {
+    "id": "s-doctor",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "yard_done",
+      "value": true
+     }
+    ],
+    "text": "The fifth guest is Dr. Anant. He signed papers saying that living people were dead, and Vikram had them. Vikram is buried under the smallest tree."
+   },
+   {
+    "id": "s-meera",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "false_done",
+      "value": true
+     }
+    ],
+    "text": "Meera believes that she killed her son. But it was the doctor who told her so. Tara knows more. It is at the kitchen window."
+   },
+   {
+    "id": "s-alive",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "hand_closed",
+      "value": true
+     }
+    ],
+    "text": "Vikram was still alive after he fell."
+   },
+   {
+    "id": "s-truth",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "truth_done",
+      "value": true
+     }
+    ],
+    "text": "Dr. Anant killed him, and made Tara forget that she saw it. Now I have to decide what to do with the tape."
+   }
+  ]
  },
  "map": {
   "title": "The house, as she remembers it",
@@ -15450,7 +16475,8 @@
     ],
     "secret": true
    }
-  ]
+  ],
+  "paper": "spiral"
  },
  "hints": [
   {
@@ -15561,8 +16587,8 @@
    "viewIds": [
     "veranda"
    ],
-   "nudgeText": "On the veranda it is too dark to see anything. Listen for the road.",
-   "explicitSolutionText": "On the veranda, click the dark road on the right. A bus will light the wall."
+   "nudgeText": "The lantern only lights the door. Something is coming along the road.",
+   "explicitSolutionText": "On the veranda, click the dark road on the right."
   },
   {
    "id": "h-porch-done",
@@ -15587,8 +16613,8 @@
    "viewIds": [
     "veranda"
    ],
-   "nudgeText": "On the veranda, the headlights throw every shadow on the wall. Two of them have no owner.",
-   "explicitSolutionText": "On the veranda, click the lit wall. Choose the man under the umbrella on the left, and the small dark boots at the foot of the door."
+   "nudgeText": "A shadow has fallen across the lit wall, but her memory of it is in pieces.",
+   "explicitSolutionText": "On the veranda, click the lit wall on the left. Click each square until it locks in its place. A square that is right cannot be turned any more."
   },
   {
    "id": "h-has-key",
@@ -15718,7 +16744,7 @@
     "kitchen",
     "dining"
    ],
-   "nudgeText": "Before you seat anyone, find out what they like to eat. Somebody in the kitchen wrote it down.",
+   "nudgeText": "Before you can say who sat where, find out what they like to eat. Somebody in the kitchen wrote it down.",
    "explicitSolutionText": "In the kitchen, read the list on the wall beside the window."
   },
   {
@@ -15749,8 +16775,8 @@
    "viewIds": [
     "dining"
    ],
-   "nudgeText": "Every plate on the dinner table is different. Look for a spoon, a clean plate, an empty little bowl.",
-   "explicitSolutionText": "In the dining room, click the table. Top left is Vikram, top right is somebody else, far left is Raghav, far right is Meera, and the bottom plate is Tara."
+   "nudgeText": "There are five plates in the dining room, and four people in the family.",
+   "explicitSolutionText": "In the dining room, click the table. The plates belong to Raghav, Vikram, Tara, Meera, and somebody she has forgotten, in that order."
   },
   {
    "id": "h-read-heights",
@@ -15848,8 +16874,8 @@
    "viewIds": [
     "vikram"
    ],
-   "nudgeText": "In Vikram's room a torch is lying on the desk. Everything near it should throw a long shadow.",
-   "explicitSolutionText": "In Vikram's room, click the desk. Choose the bus ticket, and the open padlock on the far left."
+   "nudgeText": "In Vikram's room, everything near the torch has a long shadow, except two things.",
+   "explicitSolutionText": "In Vikram's room, click the desk. Hold the mouse button down and rub over the bus ticket on the right, then over the padlock on the far left."
   },
   {
    "id": "h-has-mix",
@@ -15957,8 +16983,8 @@
    "viewIds": [
     "clinic"
    ],
-   "nudgeText": "Go through the tape while it is fresh.",
-   "explicitSolutionText": "In the clinic, click the recorder. The bus ticket and the broken lock were put in. The fifth chair and the man with the umbrella were taken out."
+   "nudgeText": "There is somebody else on the tape.",
+   "explicitSolutionText": "In the clinic, click the recorder. Put Speed at about 62, Volume at about 48 and Position at about 70."
   },
   {
    "id": "h-read-card13",
@@ -16079,8 +17105,8 @@
    "viewIds": [
     "dining"
    ],
-   "nudgeText": "In the dining room, the leather bag has moved. Somebody has opened it.",
-   "explicitSolutionText": "In the dining room, click the bag on the table. Choose the stethoscope, the shadow of a needle on the white cloth, and the empty place in the bottle rack."
+   "nudgeText": "In the dining room, the guest's bag has moved, and it is open.",
+   "explicitSolutionText": "In the dining room, click the bag on the table. Turn each ring, by dragging it round or clicking it, until the lines meet."
   },
   {
    "id": "h-timeline-done",
@@ -16105,8 +17131,8 @@
    "viewIds": [
     "dining"
    ],
-   "nudgeText": "The dining room clock is stuck at nine. It needs somebody to say what happened next.",
-   "explicitSolutionText": "In the dining room, click the wall clock. The order is: Tara pulls the fuse, Meera grabs the case, Vikram falls, the guest opens his bag, Tara is buttoned into the coat, Raghav sees \"Vikram\" leave."
+   "nudgeText": "The dining room clock is stuck at nine. It wants to know what happened next.",
+   "explicitSolutionText": "In the dining room, click the clock. Tara pulled the fuse, Meera took hold of the case, Vikram fell, the guest took out the needle, Meera put the coat on Tara, and Raghav thought he saw Vikram."
   },
   {
    "id": "h-find-coat",
@@ -16155,8 +17181,8 @@
    "viewIds": [
     "veranda"
    ],
-   "nudgeText": "You have his coat. Outside, there is a path round the house.",
-   "explicitSolutionText": "Go out to the veranda (the map is quickest). Click the raincoat in your things to hold it, then click the dark path on the left."
+   "nudgeText": "You have his coat. Outside the front door there is a path behind the house.",
+   "explicitSolutionText": "Step back from the dining room to the veranda. Click the raincoat in your things to hold it, then click the path on the left."
   },
   {
    "id": "h-moved-lantern",
@@ -16224,8 +17250,8 @@
    "viewIds": [
     "secret"
    ],
-   "nudgeText": "Everything in the hidden room was made up, except one thing. Real things throw shadows.",
-   "explicitSolutionText": "In the hidden room behind the pale door, click the desk, and choose the letter standing on it. Read it to the end."
+   "nudgeText": "Things that are not real can be rubbed out. One thing in this room will stay.",
+   "explicitSolutionText": "In the hidden room, click the desk. Rub over the telephone, the certificates, the shelf and the green box. Then read the letter to the end."
   },
   {
    "id": "h-turned",
@@ -16242,7 +17268,7 @@
     "window"
    ],
    "nudgeText": "She said that she knows where the last number is. It is the only window with a light in it.",
-   "explicitSolutionText": "Go to the yard (the map is quickest) and click the kitchen window. Then click the figure in the raincoat."
+   "explicitSolutionText": "From the veranda, take the path behind the house and click the lit kitchen window. Then click the figure in the raincoat."
   },
   {
    "id": "h-hand-closed",
@@ -16273,8 +17299,8 @@
    "viewIds": [
     "window"
    ],
-   "nudgeText": "He looked up.",
-   "explicitSolutionText": "At the window, click the shadow of the man, then place: Tara wore the coat, Meera buttoned it, Raghav watched from the road, Dr. Anant killed Vikram, and Vikram is under the smallest tree."
+   "nudgeText": "He looked up. Tara has questions now.",
+   "explicitSolutionText": "At the window, click the man on the wall. It was Tara in the coat. Vikram was alive. Dr. Anant did it, because of the ledger. He made her forget. Vikram is under the smallest tree."
   },
   {
    "id": "h-finished",
@@ -16330,20 +17356,20 @@
   {
    "id": "tape-two",
    "title": "Tape two",
-   "text": "Thursday. It is still raining.\n\nIn the morning there was a postcard under the clinic door, with no stamp on it. It was not addressed to Tara. It was addressed to you.\n\nYou will go back to the same house, an hour later on the same night. Some things will have moved. Ask yourself who moved them.",
-   "image": "assets/images/stairs-after.webp"
+   "text": "The next evening. It is still raining.\n\nYou know two things now. The story Tara tells was put into her head by somebody. And there was a fifth person at dinner that night.\n\nThis time you will take her back an hour later, to find out who he is, and what really happened to Vikram after the lights went out.",
+   "image": "assets/images/stairs-mid.webp"
   },
   {
    "id": "tape-three",
    "title": "One",
-   "text": "There is only one number left.\n\nIt was never the room under the stairs.",
+   "text": "Everything has been pointing here: the kitchen window.\n\nTara stood outside it that night. She saw something, and somebody made her forget it.",
    "image": "assets/images/window-far.webp"
   }
  ],
  "tasks": [
   {
    "id": "t-read-file",
-   "text": "Read Tara's case file, on the clipboard.",
+   "text": "Read Tara's case file, on the clipboard on your desk.",
    "viewIds": [
     "clinic"
    ],
@@ -16432,7 +17458,7 @@
   },
   {
    "id": "t-bus",
-   "text": "Look down the dark road behind you.",
+   "text": "It is too dark here. Click the road on the right.",
    "viewIds": [
     "veranda"
    ],
@@ -16458,7 +17484,7 @@
   },
   {
    "id": "t-porch-done",
-   "text": "Click the lit wall. Find two shadows that belong to nobody.",
+   "text": "A shadow has appeared on the lit wall. Click it.",
    "viewIds": [
     "veranda"
    ],
@@ -16489,7 +17515,7 @@
   },
   {
    "id": "t-has-key",
-   "text": "Find the key her mother hides out here.",
+   "text": "Look under the clay pot next to the door.",
    "viewIds": [
     "veranda"
    ],
@@ -16520,7 +17546,7 @@
   },
   {
    "id": "t-door-open",
-   "text": "Hold the key, and open the front door.",
+   "text": "Click the key in your things, then the front door.",
    "viewIds": [
     "veranda"
    ],
@@ -16577,7 +17603,7 @@
   },
   {
    "id": "t-lamp-lit",
-   "text": "Hold the burning stick, and light the lamp on the table.",
+   "text": "Click the burning stick in your things, then the lamp on the table.",
    "viewIds": [
     "dining"
    ],
@@ -16629,7 +17655,7 @@
   },
   {
    "id": "t-seats-done",
-   "text": "Click the table. Work out who sat at each plate.",
+   "text": "Click the table, and find out who sat where.",
    "viewIds": [
     "dining"
    ],
@@ -16660,7 +17686,7 @@
   },
   {
    "id": "t-read-heights",
-   "text": "Read the marks cut in the wall.",
+   "text": "Read the marks cut in the wall. The cash box needs both years.",
    "viewIds": [
     "stairs"
    ],
@@ -16717,7 +17743,7 @@
   },
   {
    "id": "t-pictures",
-   "text": "Find three small pictures hidden on the stairs.",
+   "text": "Find three small pictures: on the ball, the wooden knob and the wall.",
    "viewIds": [
     "stairs"
    ],
@@ -16753,7 +17779,7 @@
   },
   {
    "id": "t-up-open",
-   "text": "Open the lock on the door at the top.",
+   "text": "Open the door at the top with the three pictures.",
    "viewIds": [
     "stairs"
    ],
@@ -16779,7 +17805,7 @@
   },
   {
    "id": "t-desk-done",
-   "text": "Click the desk. Find two things that have no shadow.",
+   "text": "Click the desk, and rub out the two things that are not real.",
    "viewIds": [
     "vikram"
    ],
@@ -16810,7 +17836,7 @@
   },
   {
    "id": "t-has-mix",
-   "text": "Find the cassette he left for Tara.",
+   "text": "Open the drawer. Vikram left a cassette for Tara.",
    "viewIds": [
     "vikram"
    ],
@@ -16841,7 +17867,7 @@
   },
   {
    "id": "t-heard-tape",
-   "text": "Hold his cassette, and play it on the player.",
+   "text": "Click his cassette in your things, then the player on the shelf.",
    "viewIds": [
     "vikram"
    ],
@@ -16918,7 +17944,7 @@
   },
   {
    "id": "t-board-done",
-   "text": "Click the recorder, and go over what you heard.",
+   "text": "Click the recorder. Somebody else is on tonight's tape.",
    "viewIds": [
     "clinic"
    ],
@@ -16986,7 +18012,7 @@
   },
   {
    "id": "t-tape2-in",
-   "text": "Hold the new tape, and put it in the recorder.",
+   "text": "Click the new tape in your things, then the recorder.",
    "viewIds": [
     "clinic"
    ],
@@ -17007,7 +18033,7 @@
   },
   {
    "id": "t-read-matchbox",
-   "text": "Find the name that only Vikram called her.",
+   "text": "Look at the matchbox on Vikram's desk. What did he call her?",
    "viewIds": [
     "vikram"
    ],
@@ -17028,7 +18054,7 @@
   },
   {
    "id": "t-diary-done",
-   "text": "Open Tara's diary. It wants that name.",
+   "text": "Open Tara's diary with that name.",
    "viewIds": [
     "tara"
    ],
@@ -17049,7 +18075,7 @@
   },
   {
    "id": "t-bag-done",
-   "text": "Search the open bag on the table.",
+   "text": "The guest's bag is open on the table. See what he used.",
    "viewIds": [
     "dining"
    ],
@@ -17070,7 +18096,7 @@
   },
   {
    "id": "t-timeline-done",
-   "text": "Tell the clock what happened after nine.",
+   "text": "Click the clock, and tell it what happened after nine.",
    "viewIds": [
     "dining"
    ],
@@ -17101,7 +18127,7 @@
   },
   {
    "id": "t-got-coat",
-   "text": "Take the raincoat from its hook.",
+   "text": "Take Vikram's raincoat from its hook.",
    "viewIds": [
     "kitchen"
    ],
@@ -17122,7 +18148,7 @@
   },
   {
    "id": "t-path-open",
-   "text": "Hold the raincoat, and take the dark path on the left.",
+   "text": "Click the raincoat in your things, then the path on the left.",
    "viewIds": [
     "veranda"
    ],
@@ -17148,7 +18174,7 @@
   },
   {
    "id": "t-moved-lantern",
-   "text": "Carry the lantern across, and watch the shadows move.",
+   "text": "Carry the lantern across, and watch the shadows.",
    "viewIds": [
     "yard"
    ],
@@ -17169,7 +18195,7 @@
   },
   {
    "id": "t-yard-done",
-   "text": "Dig where both shadows of the spade begin.",
+   "text": "Look at the tree where both shadows of the spade begin.",
    "viewIds": [
     "yard"
    ],
@@ -17190,7 +18216,7 @@
   },
   {
    "id": "t-secret-open",
-   "text": "Open the door that was not there before.",
+   "text": "Go through the door that was not there before.",
    "viewIds": [
     "stairs"
    ],
@@ -17211,7 +18237,7 @@
   },
   {
    "id": "t-false-done",
-   "text": "Click the desk. Find the one thing here that is real.",
+   "text": "Click the desk. Rub out what is not real, and read what is left.",
    "viewIds": [
     "secret"
    ],
@@ -17253,7 +18279,7 @@
   },
   {
    "id": "t-turned",
-   "text": "Look at who is standing there.",
+   "text": "Go up to whoever is standing there.",
    "viewIds": [
     "window"
    ],
@@ -17295,7 +18321,7 @@
   },
   {
    "id": "t-truth-done",
-   "text": "Look at the man, and say what really happened.",
+   "text": "Click the man on the wall, and answer Tara's questions.",
    "viewIds": [
     "window"
    ],
@@ -17356,7 +18382,9 @@
   },
   {
    "viewId": "stairs",
-   "flags": {}
+   "flags": {
+    "man": "mid"
+   }
   },
   {
    "viewId": "vikram",
