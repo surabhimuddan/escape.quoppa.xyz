@@ -35,7 +35,9 @@ export function Hub() {
   const room = rooms.find((r) => r.key === selected);
   const ready = loaded?.key === selected ? loaded : null;
   const place = useMemo(() => { const p = ready && readProgress(ready.key, ready.level); return p && hasStarted(p.play, ready.level) ? p : null; }, [ready]);
-  const chapter = place && ready && ready.level.chapters.length > 0 ? Math.max(0, ready.level.chapters.findIndex((c) => c.id === place.play.chapter)) + 1 : 0;
+  const chapters = place && ready ? ready.level.chapters : [], at = chapters.findIndex((c) => c.id === place?.play.chapter);
+  // A chapter with words of its own above it goes by its title, not by a number.
+  const chapter = chapters[at]?.above ? chapters[at].title : chapters.length && !chapters[0].above ? `Chapter ${Math.max(0, at) + 1}` : '';
   useEffect(() => {
     if (!listed) return;
     let gone = false, mineNow: Loaded | null = null;
@@ -137,7 +139,7 @@ export function Hub() {
               <button className="btn h-12 border border-ivory/20 bg-black/35 px-5 text-[15px] backdrop-blur hover:border-brass hover:text-brass-lit phone:hidden" disabled={!ready || inserting} onClick={() => enter('edit')}>{room.kind === 'built-in' ? "See how it's built" : <><Pencil size={16} />Edit</>}</button>
               {room.kind !== 'built-in' && <button className="icon-btn !size-12 border border-ivory/20 bg-black/35 hover:!text-[#e58b84]" aria-label="Delete room" title="Delete room" disabled={inserting} onClick={discard}><Trash2 size={17} /></button>}
               {room.kind === 'built-in' && <button className="btn h-12 border border-ivory/20 bg-black/35 px-5 text-[15px] backdrop-blur hover:border-brass hover:text-brass-lit" disabled={inserting} onClick={() => void copyLink(room.key)}>{copied === room.key ? <Check size={16} /> : <Link size={16} />}<span aria-live="polite">{copied === room.key ? 'Link copied' : 'Copy link'}</span></button>}
-              <span className="ml-2 text-ivory/70">{place ? `${chapter ? `Chapter ${chapter}, ` : ''}${formatTime(place.elapsed)} played so far` : `About ${room.minutes} minutes, ${room.difficulty}`}</span>
+              <span className="ml-2 text-ivory/70">{place ? `${chapter ? `${chapter}, ` : ''}${formatTime(place.elapsed)} played so far` : `About ${room.minutes} minutes, ${room.difficulty}`}</span>
             </div>
             {notes?.key === room.key && <p className="mt-3 text-[13px] text-brass-lit" role="status">{notes.text}</p>}
           </motion.section>

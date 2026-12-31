@@ -368,7 +368,7 @@ const levelShape = z.object({
   /** Views the home screen drifts between while the room is on display, with the flags that light them. The start view comes first by itself. */
   showcase: z.array(z.object({ viewId: id, flags: z.record(z.string(), flagValueSchema).default({}) })).max(6).default([]),
   /** Long rooms can be split up. The first one is where the room begins. */
-  chapters: z.array(z.object({ id, title: z.string().min(1).max(80), text: z.string().max(1200).default(''), image: asset.optional() })).max(20).default([]),
+  chapters: z.array(z.object({ id, title: z.string().min(1).max(80), /** Stands above the title in place of "Chapter 2", such as a time or a place. */ above: z.string().max(40).optional(), text: z.string().max(1200).default(''), image: asset.optional() })).max(20).default([]),
   /** A plan the player can open. It is only offered in rooms that have one. */
   map: mapSchema.optional(),
   victory: z.object({ title: z.string().max(100).default('You escaped'), text: z.string().max(800).default(''),

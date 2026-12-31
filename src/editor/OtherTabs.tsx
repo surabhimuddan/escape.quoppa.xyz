@@ -339,6 +339,7 @@ export function RoomInspector() {
         <div className="space-y-3">{level.chapters.map((c, i) => { const set = (fn: (x: Chapter) => void, k: string) => edit((l) => fn(l.chapters[i]), `chapter-${i}-${k}`); return (
           <div key={c.id} className="space-y-2 rounded-lg border border-line bg-raised/60 p-2.5">
             <Field label={`Chapter ${i + 1}`}><Text value={c.title} maxLength={80} onChange={(v) => set((x) => { x.title = v; }, 't')} /></Field>
+            <Field label="Above the title"><Text value={c.above ?? ''} placeholder={`Chapter ${i + 1}`} maxLength={40} onChange={(v) => set((x) => { if (v) x.above = v; else delete x.above; }, 'a')} /></Field>
             <Field label="Text on the card"><Text area rows={3} value={c.text} maxLength={1200} onChange={(v) => set((x) => { x.text = v; }, 'x')} /></Field>
             <button className="text-xs text-mist hover:text-oxblood" onClick={() => edit((l) => { l.chapters.splice(i, 1); })}>Remove chapter</button>
           </div>); })}</div>

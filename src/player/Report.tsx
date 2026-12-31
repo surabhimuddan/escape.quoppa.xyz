@@ -28,7 +28,7 @@ export function Report({ title, pages, onClose }: { title: string; pages: Page[]
           <h2 className="mt-1 pr-2 font-display text-[26px] leading-tight font-medium text-ivory phone:text-[18px]">{title}</h2>
           <ol ref={list} className="mt-5 min-h-0 flex-1 overflow-y-auto border-t border-ivory/12 pr-3 tall:hidden phone:mt-2">
             {pages.map((p, i) => (
-              <li key={p.id}><button aria-current={i === at} onClick={() => turn(i)} className={`flex w-full items-baseline gap-3 border-b border-ivory/7 py-2.5 text-left font-note text-[19px] leading-tight transition-colors phone:py-2 phone:text-[16px] ${i === at ? 'text-brass-lit' : 'text-ivory/75 hover:text-ivory'}`}>
+              <li key={p.id}><button aria-current={i === at} onClick={() => turn(i)} className={`flex w-full items-baseline gap-3 border-b border-ivory/7 text-left font-note leading-tight transition-colors phone:py-2 phone:text-[16px] ${pages.length > 9 ? 'py-1.5 text-[17px]' : 'py-2.5 text-[19px]'} ${i === at ? 'text-brass-lit' : 'text-ivory/75 hover:text-ivory'}`}>
                 <span className={`font-mono text-[11px] tabular-nums ${i === at ? 'text-brass' : 'text-ivory/35'}`}>{String(i + 1).padStart(2, '0')}</span>{p.heading}</button></li>
             ))}
           </ol>
