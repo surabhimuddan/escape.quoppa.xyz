@@ -47,6 +47,12 @@ export function Player() {
     return () => audio.stopLoops();
   }, [level, assets]);
 
+  const room = view?.id;
+  useEffect(() => {
+    if (!level || !room) return;
+    audio.silence([level.audio.music, ...level.audio.ambience].flatMap((t) => (t?.notIn?.includes(room) ? [assets.resolve(t.src)] : [])));
+  }, [level, assets, room]);
+
   useEffect(() => {
     let last = performance.now();
     const t = window.setInterval(() => { const now = performance.now(); if (!document.hidden) useGameStore.getState().tick(Math.min(1000, now - last)); last = now; }, 200);

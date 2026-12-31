@@ -49,4 +49,11 @@ describe('house map', () => {
     expect(restore({ v: 1, play, elapsed: 0, hintsUsed: {} }, level)?.play.doors).toEqual(['side']);
     const seen: string[] = []; mapAssets(level, (s) => { seen.push(s); return s; }); expect(seen).toContain('plan.png');
   });
+  it('knows where the weather cannot be heard', () => {
+    const wet = (notIn: string[]) => ({ ...raw, audio: { ambience: [{ src: 'rain.mp3', notIn }] } }), here = raw.views[0].id;
+    expect(parseLevel(wet([here])).ok).toBe(true);
+    expect(parseLevel(wet(['attic'])).ok).toBe(false);
+    const l = levelSchema.parse(wet([here])); l.audio.ambience[0].notIn!.push('attic');
+    expect(pruneReferences(l).audio.ambience[0].notIn).toEqual([here]);
+  });
 });

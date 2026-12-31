@@ -281,7 +281,9 @@ export function RoomList() {
       <Section title="Sound">
         <div className="space-y-4">
           <Track label="Music" track={level.audio.music} onChange={(t) => edit((l) => { if (t) l.audio.music = t; else delete l.audio.music; }, 'music')} />
-          {level.audio.ambience.map((a, i) => <Track key={i} label={`Ambience ${i + 1}`} track={a} onChange={(t) => edit((l) => { if (t) l.audio.ambience[i] = t; else l.audio.ambience.splice(i, 1); }, `amb-${i}`)} />)}
+          {level.audio.ambience.map((a, i) => <div key={i}><Track label={`Ambience ${i + 1}`} track={a} onChange={(t) => edit((l) => { if (t) l.audio.ambience[i] = { ...l.audio.ambience[i], ...t }; else l.audio.ambience.splice(i, 1); }, `amb-${i}`)} />
+            <details className="mt-1 text-[13px] text-mist"><summary className="cursor-pointer hover:text-ivory">Silent in {a.notIn?.length ? `${a.notIn.length} ${a.notIn.length === 1 ? 'room' : 'rooms'}` : 'no room'}</summary>
+              <ul className="mt-1 max-h-48 overflow-y-auto">{level.views.map((v) => <li key={v.id}><label className="flex cursor-pointer items-center gap-2 rounded-md px-1.5 py-1 hover:bg-white/6"><input type="checkbox" className="size-4 accent-brass" checked={!!a.notIn?.includes(v.id)} onChange={(e) => edit((l) => { const t = l.audio.ambience[i], left = (t.notIn ?? []).filter((x) => x !== v.id); if (e.target.checked) left.push(v.id); if (left.length) t.notIn = left; else delete t.notIn; })} />{v.name}</label></li>)}</ul></details></div>)}
           {level.audio.ambience.length < 4 && <UploadButton kind="audio" label="Add ambience" onUploaded={(src) => edit((l) => { l.audio.ambience.push({ src, volume: 0.3 }); })} />}
         </div>
       </Section>

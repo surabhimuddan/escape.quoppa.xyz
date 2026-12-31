@@ -338,7 +338,7 @@ export const mapSchema = z.object({
   doors: z.array(z.object({ id, name: z.string().min(1).max(60), x: z.number().min(0).max(100), y: z.number().min(0).max(100) })).max(200).default([]),
 });
 
-const loopSchema = z.object({ src: asset, volume: z.number().min(0).max(1).default(0.4) });
+const loopSchema = z.object({ src: asset, volume: z.number().min(0).max(1).default(0.4), /** Rooms where it cannot be heard, such as rain on a sunny day. */ notIn: z.array(id).max(60).optional() });
 
 const levelShape = z.object({
   schemaVersion: z.literal(1),
@@ -492,6 +492,7 @@ export const levelSchema = levelShape.superRefine((level, ctx) => {
   });
   level.hints.forEach((h, hi) => { conds(h.when, ['hints', hi, 'when']); h.viewIds.forEach((v, k) => !views.has(v) && bad(['hints', hi, 'viewIds', k], `No view called "${v}"`)); });
   unique(level.tasks, ['tasks'], 'task');
+  level.audio.ambience.forEach((a, i) => a.notIn?.forEach((v, k) => !views.has(v) && bad(['audio', 'ambience', i, 'notIn', k], `No view called "${v}"`)));
   level.tasks.forEach((t, i) => {
     conds(t.when, ['tasks', i, 'when']); conds(t.done, ['tasks', i, 'done']);
     t.viewIds.forEach((v, k) => !views.has(v) && bad(['tasks', i, 'viewIds', k], `No view called "${v}"`));
