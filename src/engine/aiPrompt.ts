@@ -34,7 +34,7 @@ PUZZLES
 - place: pieces go into places, such as guests into seats or letters into order. Each place names its answer. Put what the player needs to work it out in notes.
 - tones: 3 to 8 stones to strike in order. Say the order in words or a carving, and set size so thicker ones have a lower hz.
 - sluice: 2 to 5 gates that add or take away steps of water. start, goal and max are whole numbers, and some order of gates must reach goal without passing 0 or max.
-- mirrors: a board of squares where the player turns mirrors to carry light from source to target. A mirror leans like / and like \\\\ once turned. Leave it unlit at the start.
+- mirrors: a board of squares where the player turns mirrors to carry light from source to target. A mirror leans like / and like \\\\ once turned. Leave it unlit at the start. light is "moon" or "lamp".
 - clutter: 5 to 8 targets, each a polygon inside the puzzle image.
 - turn: a picture cut into squares or rings that have been turned round. crop picks the part of the picture, and its height is worked out from the pieces.
 - rub: two pictures of the same place. Rubbing the upper one uncovers the lower one. spots are the things that are only in the upper one.

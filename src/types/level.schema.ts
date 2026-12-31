@@ -196,6 +196,8 @@ export const mirrorsSchema = z.object({
   mirrors: z.array(z.object({ id, ...cell, turned: z.boolean().default(false) })).min(2).max(10),
   /** Said once the light arrives, for rooms where it does not come from the moon. */
   litText: z.string().max(120).optional(),
+  /** What the light comes from: the moon on a far wall, or a lamp that lights a keyhole. */
+  light: z.enum(['moon', 'lamp']).default('moon'),
   walls: z.array(z.object(cell)).max(60).default([]),
 });
 const spot = { x: z.number().min(0).max(100), y: z.number().min(0).max(100) };
