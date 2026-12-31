@@ -449,9 +449,10 @@ export async function handsOn({ page, shot, expect }) {
       { id: 'rub', type: 'rub', title: 'Rubbed', image: art, under: art, spots: [{ id: 'a', x: 30, y: 40, rx: 7, ry: 9, text: 'Gone.' }], onSolve: [set('rubbed'), { type: 'dread', seconds: 2 }] },
       { id: 'tune', type: 'tune', title: 'Tuned', knobs: [{ id: 'k', label: 'Speed', start: 10, answer: 60 }], lines: ['Hello'], onSolve: [set('tuned')] },
       { id: 'tell', type: 'tell', title: 'Told', steps: [{ id: 's1', text: 'Who?', choices: [{ text: 'Nobody', reply: 'There is mud.' }, { text: 'The cook', right: true }] }, { id: 's2', text: 'Why?', choices: [{ text: 'Hunger', right: true, reply: 'Yes.' }, { text: 'Spite' }] }], onSolve: [set('told'), { type: 'addClue', clueId: 'c' }] },
+      { id: 'word', type: 'keypad', mode: 'alphanumeric', finish: 'voice', title: 'Say it', solution: 'MOON', onSolve: [set('said')] },
     ],
     views: [{ id: 'hall', name: 'Hall', nav: { right: 'yard' }, layers: [{ id: 'bg', name: 'bg', depth: 'background', src: art }], hotspots: [open('turn', 25), open('rub', 42), open('tune', 59), open('tell', 42, 66)] },
-      { id: 'yard', name: 'Yard', layers: [{ id: 'bg', name: 'bg', depth: 'background', src: 'assets/images/yard.svg' }], hotspots: [{ id: 'arch', label: 'Arch', signpost: 'Way out', polygon: box(43), rules: [{ id: 'r', then: [{ type: 'winGame' }] }] }] }],
+      { id: 'yard', name: 'Yard', layers: [{ id: 'bg', name: 'bg', depth: 'background', src: 'assets/images/yard.svg' }], hotspots: [{ id: 'arch', label: 'Arch', signpost: 'Way out', polygon: box(43), rules: [{ id: 'r', when: [is('said')], then: [{ type: 'winGame' }] }, { id: 'q', then: [{ type: 'openPuzzle', puzzleId: 'word' }] }] }] }],
   };
   await home(page); await page.getByText('AI Level Architect').click();
   await page.getByLabel('Level JSON').fill(JSON.stringify(room)); await page.getByText('Build this room').click();
@@ -473,7 +474,9 @@ export async function handsOn({ page, shot, expect }) {
   await page.locator('[data-choice="1"]').click(); await shot('tell', 600); await page.getByTestId('tell-next').click(); await page.locator('[data-choice="0"]').click(); await page.getByTestId('tell-next').click(); await gone('tell-puzzle');
   await page.keyboard.press('j'); await page.getByRole('tab', { name: 'So far' }).click(); expect((await page.locator('[data-story]').count()) === 2, 'the story so far has grown'); await shot('story', 500); await page.keyboard.press('Escape'); await gone('journal');
   expect(await page.getByTestId('nav-right').locator('.signpost').count(), 'the arrow to the next place is lit');
-  await page.getByTestId('nav-right').click(); await page.getByText('Way out').waitFor(); await shot('sign', 900); await hot(page, 'arch'); await page.getByTestId('victory').waitFor();
+  await page.getByTestId('nav-right').click(); await page.getByText('Way out').waitFor(); await shot('sign', 900);
+  await hot(page, 'arch'); await page.locator('.plate-voice').waitFor(); expect(!(await page.locator('.plate-voice .screw').count()), 'a word said aloud has no lock'); await page.keyboard.type('moon'); await shot('voice', 500); await page.keyboard.press('Enter'); await page.locator('.plate-voice').waitFor({ state: 'detached' });
+  await hot(page, 'arch'); await page.getByTestId('victory').waitFor();
 }
 export { clickShape };
 

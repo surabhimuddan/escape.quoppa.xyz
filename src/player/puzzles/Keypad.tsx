@@ -10,7 +10,7 @@ export function Keypad({ puzzle, onSolve }: { puzzle: KeypadPuzzle; onSolve: () 
   const [code, setCode] = useState('');
   const [status, setStatus] = useState<'idle' | 'bad' | 'good'>('idle');
   const shake = useAnimationControls();
-  const len = puzzle.solution.length, alpha = puzzle.mode === 'alphanumeric';
+  const len = puzzle.solution.length, alpha = puzzle.mode === 'alphanumeric', voice = puzzle.finish === 'voice';
   const state = useRef({ code, status });
   state.current = { code, status };
 
@@ -45,11 +45,11 @@ export function Keypad({ puzzle, onSolve }: { puzzle: KeypadPuzzle; onSolve: () 
   const color = { idle: '#ffab3d', bad: '#ff5b4a', good: '#7dffa0' }[status];
   return (
     <motion.div animate={shake} className={`plate plate-${puzzle.finish} rounded-2xl p-6 phone:p-4 ${alpha ? 'w-[620px]' : 'w-[340px]'} max-w-full`}>
-      {['top-2.5 left-2.5', 'top-2.5 right-2.5', 'bottom-2.5 left-2.5', 'bottom-2.5 right-2.5'].map((c) => <i key={c} className={`screw absolute ${c}`} />)}
-      <h2 className="mb-3 text-center font-display text-lg font-bold text-[#2a1905]">{puzzle.title}</h2>
+      {!voice && ['top-2.5 left-2.5', 'top-2.5 right-2.5', 'bottom-2.5 left-2.5', 'bottom-2.5 right-2.5'].map((c) => <i key={c} className={`screw absolute ${c}`} />)}
+      <h2 className={`mb-3 text-center font-display text-lg font-bold ${voice ? 'text-[#f3e8d2]' : 'text-[#2a1905]'}`}>{puzzle.title}</h2>
       <div className="flex items-center gap-3 rounded-lg border border-black/60 bg-[#140a03] px-4 py-3 shadow-[inset_0_3px_12px_#000]" aria-live="polite" aria-label={`Code entered: ${code || 'nothing'}`}>
         <i className="size-2.5 rounded-full" style={{ background: color, boxShadow: `0 0 12px 2px ${color}` }} />
-        <div className="flex flex-1 justify-center gap-3 font-mono text-3xl font-semibold" style={{ color, textShadow: `0 0 14px ${color}` }}>
+        <div className={`flex flex-1 justify-center gap-3 text-3xl font-semibold ${voice ? 'font-display italic' : 'font-mono'}`} style={{ color, textShadow: `0 0 14px ${color}` }}>
           {Array.from({ length: len }, (_, i) => <span key={i}>{code[i] ?? '–'}</span>)}
         </div>
       </div>
@@ -57,7 +57,7 @@ export function Keypad({ puzzle, onSolve }: { puzzle: KeypadPuzzle; onSolve: () 
         {(alpha ? ALNUM : NUM).map((k) => <Key key={k} k={k} small={alpha} onPress={press} />)}
         {alpha && <><Key k="clear" small wide onPress={press} /><Key k="enter" small wide onPress={press} /></>}
       </div>
-      {puzzle.prompt && <p className="mt-4 text-center text-[13px] font-medium text-[#38230a]">{puzzle.prompt}</p>}
+      {puzzle.prompt && <p className={`mt-4 text-center text-[13px] font-medium ${voice ? 'text-[#e9dcc4]/80' : 'text-[#38230a]'}`}>{puzzle.prompt}</p>}
     </motion.div>
   );
 }

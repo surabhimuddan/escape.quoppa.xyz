@@ -20,7 +20,7 @@ Flesh out the user's brief prompt into a complete, self-contained escape room de
 - **Views & Navigation:** Design 2 to 4 distinct views (e.g., main room angles + 1–2 close-up inspection views) with clear directional navigation and "Step Back" paths.
 - **Puzzle Chain (3–5 Steps):** Create a logical sequence using the engine's built-in mechanics:
   - At least 1 item pickup or item-combination recipe (`level.combinations`).
-  - At least 2 distinct puzzle types (`keypad`, `dial`, `note`, `clutter`, `place`, `tones`, `sluice`, `mirrors`, `turn`, `rub`, `tune`, `tell`) where clues found in one spot (like a `note` or `clutter` search) logically reveal the solution to a lock (`keypad` or `dial`).
+  - At least 2 distinct puzzle types (`keypad`, `dial`, `note`, `clutter`, `place`, `tones`, `sluice`, `mirrors`, `turn`, `rub`, `tune`, `tell`) where clues found in one spot (like a `note` or `clutter` search) logically reveal the solution to a lock (`keypad` or `dial`). A keypad with `finish: "voice"` is not a lock but a word that somebody says aloud.
   - At least 1 reactive layer state change (e.g., setting a flag opens a secret drawer/door).
   - A clear `winGame` action at the end.
 - **Progressive Hints:** Write state-aware hints (`nudgeText` + `explicitSolutionText`) for every bottleneck so players never get stuck.

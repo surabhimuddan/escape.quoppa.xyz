@@ -124,7 +124,7 @@ export function PuzzlesInspector() {
           {p.type !== 'note' && <Field label="Line under the puzzle"><Text value={p.prompt} maxLength={200} onChange={(v) => set((d) => { if (d.type !== 'note') d.prompt = v; }, 'prompt')} /></Field>}
           {p.type === 'keypad' && <>
             <Field label="Keys"><Select value={p.mode} options={[['numeric', 'Numbers'], ['alphanumeric', 'Letters and numbers']]} onChange={(m) => set((d) => { if (d.type === 'keypad') { d.mode = m; if (m === 'numeric') d.solution = d.solution.replace(/\D/g, '') || '1234'; } })} /></Field>
-            <Field label="Finish"><Select value={p.finish} options={[['brass', 'Brass'], ['steel', 'Steel']]} onChange={(f) => set((d) => { if (d.type === 'keypad') d.finish = f; })} /></Field>
+            <Field label="Finish"><Select value={p.finish} options={[['brass', 'Brass'], ['steel', 'Steel'], ['voice', 'None: a word said aloud']]} onChange={(f) => set((d) => { if (d.type === 'keypad') d.finish = f; })} /></Field>
             <Field label="Code"><Text value={p.solution} maxLength={10} onChange={(v) => set((d) => { if (d.type === 'keypad') d.solution = v.replace(d.mode === 'numeric' ? /\D/g : /[^A-Za-z0-9]/g, '').toUpperCase(); }, 'code')} /></Field>
           </>}
           {p.type === 'dial' && <>

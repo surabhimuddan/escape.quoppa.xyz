@@ -110,7 +110,8 @@ export const keypadSchema = z.object({
   ...puzzleBase,
   type: z.literal('keypad'),
   mode: z.enum(['numeric', 'alphanumeric']).default('numeric'),
-  finish: z.enum(['brass', 'steel']).default('brass'),
+  /** What it is made of. "voice" is no lock at all: a word that is said aloud. */
+  finish: z.enum(['brass', 'steel', 'voice']).default('brass'),
   solution: z.string().min(1).max(10).regex(/^[A-Za-z0-9]+$/, 'Letters and numbers only'),
   prompt: z.string().max(200).default(''),
 });

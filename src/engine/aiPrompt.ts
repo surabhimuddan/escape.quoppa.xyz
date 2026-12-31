@@ -28,7 +28,7 @@ HOW THE ENGINE WORKS
 - Declare every flag in "flags" with its starting value.
 
 PUZZLES
-- keypad: solution has up to 10 characters. mode is "numeric" or "alphanumeric".
+- keypad: solution has up to 10 characters. mode is "numeric" or "alphanumeric". finish is "brass", "steel", or "voice" for a word that is said aloud and has no lock at all.
 - dial: 3 to 5 rings. Built-in engravings: sun, moon, star, hourglass, eye, key, gear, crown, anchor, feather. Any other text is shown as letters.
 - note: 1 to 5 pages of in-world writing. Its onSolve runs when the player puts it down.
 - place: pieces go into places, such as guests into seats or letters into order. Each place names its answer. Put what the player needs to work it out in notes.
