@@ -34,7 +34,7 @@ export function Mirrors({ puzzle: p, onSolve }: { puzzle: MirrorsPuzzle; onSolve
             <g style={{ transform: `rotate(${on ? 45 : -45}deg)`, transformOrigin: `${x}px ${y}px`, transition: 'transform .28s cubic-bezier(.3,1.5,.5,1)' }}><rect x={x - 42} y={y - 8} width={84} height={16} rx={8} fill="#8a5a22" /><rect x={x - 38} y={y - 5} width={76} height={6} rx={3} fill="#ffe3a6" /></g>
           </g>); })}
       </svg>
-      <p className="mt-3 text-center text-[14px] text-ivory/85 phone:mt-2 phone:text-[13px]" role="status">{lit ? 'The moon is on the far wall.' : 'Choose a mirror to turn it.'}</p>
+      <p className="mt-3 text-center text-[14px] text-ivory/85 phone:mt-2 phone:text-[13px]" role="status">{lit ? p.litText ?? 'The moon is on the far wall.' : 'Choose a mirror to turn it.'}</p>
     </div>
   );
 }

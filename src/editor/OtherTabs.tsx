@@ -209,6 +209,7 @@ function MirrorsFields({ p, set }: { p: MirrorsPuzzle; set: (fn: (d: MirrorsPuzz
           <button key={i} aria-label={`Square ${col + 1}, ${row + 1}: ${what}`} onClick={() => click(col, row)} className={`grid aspect-square place-items-center rounded-sm text-sm font-bold ${what === 'light' ? 'bg-[#dfe8f8] text-black' : what === 'goal' ? 'bg-brass text-black' : what === 'wall' ? 'bg-[#756a56]' : 'bg-raised text-brass-lit hover:bg-line'}`}>{what === 'light' ? { up: '↑', right: '→', down: '↓', left: '←' }[p.source.dir] : what === 'goal' ? '★' : m ? (m.turned ? '\\' : '/') : ''}</button>); })}
       </div>
       <Field label="The light is going"><Select value={p.source.dir} options={[['up', 'Up'], ['right', 'Right'], ['down', 'Down'], ['left', 'Left']]} onChange={(v) => set((d) => { d.source.dir = v as MirrorsPuzzle['source']['dir']; })} /></Field>
+      <Field label="Said when the light arrives"><Text value={p.litText ?? ''} maxLength={120} onChange={(v) => set((d) => { if (v) d.litText = v; else delete d.litText; }, 'lit')} /></Field>
       <p className="text-[13px] text-mist">{traceLight(p, start).lit ? 'The light already gets there. Turn a mirror so the player has something to do.' : answer ? `It can be solved. ${p.mirrors.filter((m) => m.turned !== answer.includes(m.id)).length} to turn.` : 'The light can never get there.'}</p>
     </>
   );
@@ -291,7 +292,7 @@ function Track({ label, track, onChange }: { label: string; track?: { src: strin
   return <div className="space-y-1.5"><div className="flex items-center justify-between text-[13px]"><span className="truncate" title={track.src}>{track.src.split('/').pop()}</span><button className="shrink-0 pl-2 text-xs text-mist hover:text-oxblood" onClick={() => onChange(null)}>Remove</button></div><Slider label={`${label} volume`} min={0} max={1} step={0.02} value={track.volume} format={(n) => `${Math.round(n * 100)}%`} onChange={(volume) => onChange({ ...track, volume })} /></div>;
 }
 export function RoomInspector() {
-  const level = useLevel(), edit = useEditorStore((s) => s.edit), flags = allFlags(level);
+  const level = useLevel(), edit = useEditorStore((s) => s.edit), flags = allFlags(level), report = level.victory.report;
   const hint = (i: number, fn: (h: Hint) => void, k?: string) => edit((l) => fn(l.hints[i]), k && `hint-${i}-${k}`);
   const text = (k: 'title' | 'author' | 'subtitle' | 'description' | 'intro') => (v: string) => edit((l) => { l[k] = v; }, k);
   return (
@@ -340,6 +341,18 @@ export function RoomInspector() {
           </div>); })}</div>
       </Section>
       <Section title="Ending"><div className="space-y-3"><Field label="Headline"><Text value={level.victory.title} maxLength={100} onChange={(v) => edit((l) => { l.victory.title = v; }, 'vt')} /></Field><Field label="Text"><Text area value={level.victory.text} maxLength={800} onChange={(v) => edit((l) => { l.victory.text = v; }, 'vx')} /></Field><label className="flex items-center gap-2 text-[13px]"><input type="checkbox" className="size-4 accent-brass" checked={level.victory.toBeContinued} onChange={(e) => edit((l) => { l.victory.toBeContinued = e.target.checked; })} />To be continued: keep the player's place for the next chapter</label></div></Section>
+      <Section title="What really happened" action={<AddButton label="Page" onClick={() => edit((l) => { const r = (l.victory.report ??= { title: 'What really happened', pages: [] }); r.pages.push({ id: uniqueId('page', r.pages.map((p) => p.id)), heading: 'New page', when: [], text: 'Tell this part of the story.' }); })} />}>
+        <p className="mb-2 text-[13px] text-mist">The whole story, for players who want to read it. It is offered on the scorecard once the room is over.</p>
+        {report && <div className="space-y-3">
+          <Field label="Name of the report"><Text value={report.title} maxLength={60} onChange={(v) => edit((l) => { l.victory.report!.title = v; }, 'rt')} /></Field>
+          {report.pages.map((p, i) => { const set = (fn: (x: typeof p) => void, k: string) => edit((l) => fn(l.victory.report!.pages[i]), `report-${i}-${k}`); return (
+            <div key={p.id} className="space-y-2 rounded-lg border border-line bg-raised/60 p-2.5">
+              <Field label={`Page ${i + 1}`}><Text value={p.heading} maxLength={80} onChange={(v) => set((x) => { x.heading = v; }, 'h')} /></Field>
+              <Field label="Text on the page"><Text area rows={4} value={p.text} maxLength={2000} onChange={(v) => set((x) => { x.text = v; }, 'x')} /></Field>
+              <button className="text-xs text-mist hover:text-oxblood" onClick={() => edit((l) => { const r = l.victory.report!; r.pages.splice(i, 1); if (!r.pages.length) delete l.victory.report; })}>Remove page</button>
+            </div>); })}
+        </div>}
+      </Section>
     </>
   );
 }

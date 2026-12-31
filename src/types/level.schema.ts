@@ -194,6 +194,8 @@ export const mirrorsSchema = z.object({
   target: z.object({ ...cell, label: z.string().max(40).default('') }),
   /** Each one leans like a slash, or like a backslash once it is turned. */
   mirrors: z.array(z.object({ id, ...cell, turned: z.boolean().default(false) })).min(2).max(10),
+  /** Said once the light arrives, for rooms where it does not come from the moon. */
+  litText: z.string().max(120).optional(),
   walls: z.array(z.object(cell)).max(60).default([]),
 });
 const spot = { x: z.number().min(0).max(100), y: z.number().min(0).max(100) };
@@ -371,7 +373,9 @@ const levelShape = z.object({
     /** More chapters are coming, so the player's place is kept for them. */
     toBeContinued: z.boolean().default(false),
     /** Other ways it can end. The first one whose conditions all pass is shown in place of the words above. */
-    endings: z.array(z.object({ id, when: z.array(conditionSchema).min(1), title: z.string().min(1).max(100), text: z.string().max(1500).default(''), image: asset.optional() })).max(8).default([]) }).default({ title: 'You escaped', text: '', toBeContinued: false, endings: [] }),
+    endings: z.array(z.object({ id, when: z.array(conditionSchema).min(1), title: z.string().min(1).max(100), text: z.string().max(1500).default(''), image: asset.optional() })).max(8).default([]),
+    /** What really happened, told one part at a time. Offered once the room is over, and only read by players who open it. */
+    report: z.object({ title: z.string().min(1).max(60).default('What really happened'), pages: z.array(z.object({ id, heading: z.string().min(1).max(80), /** Leave empty for a page that is always there. */ when: z.array(conditionSchema).default([]), text: z.string().min(1).max(2000), image: asset.optional() })).min(1, 'A report needs at least one page').max(16) }).optional() }).default({ title: 'You escaped', text: '', toBeContinued: false, endings: [] }),
 });
 
 /** Structure plus cross-references: every id a rule mentions has to exist. */
@@ -495,6 +499,8 @@ export const levelSchema = levelShape.superRefine((level, ctx) => {
   level.journal.people.forEach((p, i) => p.later.forEach((x, k) => conds(x.when, ['journal', 'people', i, 'later', k, 'when'])));
   unique(level.victory.endings, ['victory', 'endings'], 'ending');
   level.victory.endings.forEach((e, i) => conds(e.when, ['victory', 'endings', i, 'when']));
+  unique(level.victory.report?.pages ?? [], ['victory', 'report', 'pages'], 'report page');
+  level.victory.report?.pages.forEach((p, i) => conds(p.when, ['victory', 'report', 'pages', i, 'when']));
 });
 
 export type Point = z.infer<typeof pointSchema>;

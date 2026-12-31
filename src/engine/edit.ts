@@ -30,6 +30,7 @@ export function pruneReferences(level: LevelDefinition): LevelDefinition {
   level.showcase = level.showcase.filter((s) => views.has(s.viewId));
   level.journal.people.forEach((p) => (p.later = p.later.filter((x) => x.when.every(alive))));
   level.victory.endings = level.victory.endings.filter((e) => e.when.every(alive));
+  level.victory.report?.pages.forEach((p) => (p.when = p.when.filter(alive)));
   level.views.forEach((v) => {
     if (v.parentId && !views.has(v.parentId)) delete v.parentId;
     for (const d of ['left', 'right', 'back'] as const) { const t = v.nav[d]; if (t && !views.has(t)) delete v.nav[d]; }
@@ -54,6 +55,7 @@ export function allFlags(level: LevelDefinition): string[] {
   level.hints.forEach((h) => { out.add(h.requiredFlagNotSet); c(h.when); });
   level.tasks.forEach((t) => { c(t.when); c(t.done); });
   level.journal.story.forEach((x) => c(x.when));
+  [...level.victory.endings, ...(level.victory.report?.pages ?? [])].forEach((x) => c(x.when));
   level.views.forEach((v) => { v.onEnter.forEach((r) => { c(r.when); a(r.then); }); v.layers.forEach((l) => l.states.forEach((s) => c(s.when))); v.hotspots.forEach((h) => { c(h.visibleWhen); h.rules.forEach((r) => { c(r.when); a(r.then); }); }); });
   return [...out].filter(Boolean).sort();
 }

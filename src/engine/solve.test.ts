@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { parseLevel, type MirrorsPuzzle } from '../types/level.schema';
-import { applyActions, endingFor, initialPlay, knownPeople } from './logic';
+import { applyActions, endingFor, initialPlay, knownPeople, reportPages } from './logic';
 import { mirrorAnswer, sluiceMoves, traceLight, turnGate } from './solve';
 
 const gates = [{ id: 'fish', label: 'Fish', change: -5 }, { id: 'turtle', label: 'Turtle', change: -3 }, { id: 'croc', label: 'Crocodile', change: 4 }];
@@ -38,9 +38,18 @@ describe('mirrors', () => {
 });
 describe('things the player learns', () => {
   const when = [{ type: 'flagEquals', flag: 'known', value: true }];
-  const r = parseLevel(room(tank(12, 7), { flags: { known: false }, journal: { people: [{ id: 'p', name: 'A stranger', role: 'Guest', later: [{ when, name: 'The heir' }] }] }, victory: { title: 'Out', text: 'x', endings: [{ id: 'e', when, title: 'Out, and wiser' }] } }));
+  const r = parseLevel(room(tank(12, 7), { flags: { known: false }, journal: { people: [{ id: 'p', name: 'A stranger', role: 'Guest', later: [{ when, name: 'The heir' }] }] }, victory: { title: 'Out', text: 'x', endings: [{ id: 'e', when, title: 'Out, and wiser' }], report: { pages: [{ id: 'a', heading: 'How it began', text: 'x' }, { id: 'b', heading: 'What you learnt', when, text: 'y' }] } } }));
   if (!r.ok) throw new Error(JSON.stringify(r.errors));
   const before = initialPlay(r.level), after = applyActions([{ type: 'setFlag', flag: 'known', value: true }], before, r.level).state;
   it('changes a page in the journal', () => { expect(knownPeople(r.level, before)[0].name).toBe('A stranger'); expect(knownPeople(r.level, after)[0]).toMatchObject({ name: 'The heir', role: 'Guest' }); });
   it('changes how it ends', () => { expect(endingFor(r.level, before).title).toBe('Out'); expect(endingFor(r.level, after).title).toBe('Out, and wiser'); });
+  it('only tells the parts of the story that happened', () => {
+    expect(r.level.victory.report?.title).toBe('What really happened');
+    expect(reportPages(r.level, before).map((p) => p.id)).toEqual(['a']); expect(reportPages(r.level, after).map((p) => p.id)).toEqual(['a', 'b']);
+  });
+  it('refuses a report about things that are not in the room', () => {
+    const page = { id: 'a', heading: 'x', text: 'y' }, bad = (pages: object[]) => parseLevel(room(tank(12, 7), { victory: { title: 'Out', report: { pages } } })).ok;
+    expect(bad([page])).toBe(true); expect(bad([])).toBe(false); expect(bad([page, page])).toBe(false);
+    expect(bad([{ ...page, when: [{ type: 'hasItem', itemId: 'nothing' }] }])).toBe(false);
+  });
 });

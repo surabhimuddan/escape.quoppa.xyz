@@ -406,7 +406,7 @@ export async function waterAndLight({ page, shot, expect }) {
   const view = (id, name, hotspots) => ({ id, name, layers: [{ id: 'bg', name: 'bg', depth: 'background', src: `assets/images/${id}.svg` }], hotspots });
   const room = {
     schemaVersion: 1, id: 'water', title: 'Water and light', startView: 'hall',
-    victory: { title: 'Out', endings: [{ id: 'kept', when: [is('kept')], title: 'You kept the lamp' }] },
+    victory: { title: 'Out', endings: [{ id: 'kept', when: [is('kept')], title: 'You kept the lamp' }], report: { title: 'The whole story', pages: [{ id: 'one', heading: 'The water', text: 'Somebody shut the wheels.' }, { id: 'no', heading: 'Never', when: [is('never')], text: 'Not this time.' }, { id: 'two', heading: 'The lamp', when: [is('kept')], text: 'And you kept it.' }] } },
     map: { title: 'The plan', rooms: [{ id: 'a', name: 'Hall', polygon: box(20), viewIds: ['hall'] }, { id: 'b', name: 'Cellar', polygon: box(60), viewIds: ['cellar'], secret: true }] },
     puzzles: [
       { id: 'water', type: 'sluice', title: 'The wheels', start: 5, max: 5, goal: 4, gates: [{ id: 'out', label: 'Out', change: -3 }, { id: 'in', label: 'In', change: 2 }], onSolve: [set('dry')] },
@@ -430,6 +430,12 @@ export async function waterAndLight({ page, shot, expect }) {
   const light = page.getByTestId('mirrors-puzzle'); await light.waitFor(); await page.locator('[data-mirror="one"]').click(); await shot('light', 500); await page.locator('[data-mirror="two"]').click();
   await light.waitFor({ state: 'detached' }); expect((await name('b')) === 'Cellar', 'a secret room has its name once you have been in it');
   await hot(page, 'mirror'); await page.getByText('You kept the lamp').first().waitFor(); await shot('ending', 900);
+  // The whole story waits behind a button, and only tells what happened this time.
+  expect((await page.getByTestId('report').count()) === 0, 'nobody is made to read the story');
+  await page.getByText('The whole story').click(); const report = page.getByTestId('report'); await report.getByText('Somebody shut the wheels.').waitFor(); await shot('report', 700);
+  await report.getByText('1 of 2').waitFor(); await report.getByRole('button', { name: 'Next page' }).click(); await report.getByText('And you kept it.').waitFor();
+  await report.getByRole('button', { name: 'Close the file' }).click(); await page.getByTestId('victory').waitFor();
+  await page.getByText('The whole story').click(); await report.waitFor(); await page.keyboard.press('Escape'); await page.getByTestId('victory').waitFor();
 }
 /** The four puzzles played with the hands, the sign on a way out, and somebody who is suddenly there. */
 export async function handsOn({ page, shot, expect }) {

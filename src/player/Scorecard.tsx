@@ -1,10 +1,12 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, Copy, Download, RotateCcw } from 'lucide-react';
+import { BookOpen, Check, Copy, Download, RotateCcw } from 'lucide-react';
 import { useState } from 'react';
-import { doorTotal, endingFor, formatTime } from '../engine/logic';
+import { audio } from '../audio/AudioManager';
+import { doorTotal, endingFor, formatTime, reportPages } from '../engine/logic';
 import { useGameStore } from '../store/useGameStore';
 import { readyToLeave } from '../store/useLibrary';
 import { Modal } from '../ui/Modal';
+import { Report } from './Report';
 
 function load(src: string) {
   return new Promise<HTMLImageElement | null>((r) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
@@ -12,9 +14,9 @@ function load(src: string) {
 
 export function Scorecard() {
   const { won, level, elapsed, hintsUsed, play, reset, exitToHub, assets } = useGameStore();
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState(false), [reading, setReading] = useState(false);
   if (!level) return null;
-  const ending = endingFor(level, play);
+  const ending = endingFor(level, play), report = level.victory.report, pages = reportPages(level, play);
   const cover = ending.image ?? level.cover ?? level.views.find((v) => v.id === level.startView)?.layers[0].src;
   const puzzles = level.puzzles.filter((p) => p.type !== 'note');
   const solved = puzzles.filter((p) => play.solved.includes(p.id)).length;
@@ -48,9 +50,10 @@ export function Scorecard() {
     c.toBlob((b) => { if (!b) return; const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `${level.id}-scorecard.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); });
   };
   return (
-    <AnimatePresence>
-      {won && (
-        <Modal label="You escaped" closeOnBackdrop={false} className="w-[620px] max-w-full overflow-hidden">
+    <AnimatePresence mode="wait">
+      {won && reading && report && <Report key="report" title={report.title} pages={pages} onClose={() => setReading(false)} />}
+      {won && !reading && (
+        <Modal key="card" label="You escaped" closeOnBackdrop={false} className="w-[620px] max-w-full overflow-hidden">
           <div className="relative h-56 overflow-hidden phone:h-36" data-testid="victory">
             {cover && <motion.img src={assets.resolve(cover)} alt="" initial={{ scale: 1.25 }} animate={{ scale: 1.02 }} transition={{ duration: 5, ease: 'easeOut' }} className="size-full object-cover" />}
             <div className="absolute inset-0 bg-linear-to-t from-[#0f1117] to-transparent" />
@@ -69,6 +72,11 @@ export function Scorecard() {
                 </motion.div>
               ))}
             </dl>
+            {pages.length > 0 && (
+              <button className="group mt-6 flex w-full items-center gap-4 rounded-lg border border-line bg-obsidian/60 px-4 py-3 text-left transition-colors hover:border-brass" onClick={() => { audio.ui('page', 0.4); setReading(true); }}>
+                <BookOpen size={20} className="shrink-0 text-brass-lit" /><span className="min-w-0"><span className="block font-display text-[17px] text-ivory">{report!.title}</span><span className="block text-[13px] text-mist">Everything that happened, page by page. Only if you want to know.</span></span>
+              </button>
+            )}
             <div className="mt-6 flex flex-wrap gap-2">
               <button className="btn-brass" onClick={download}><Download size={16} />Save card</button>
               <button className="btn-line" onClick={copy}>{copied ? <Check size={16} /> : <Copy size={16} />}{copied ? 'Copied' : 'Copy result'}</button>

@@ -24,6 +24,7 @@ Flesh out the user's brief prompt into a complete, self-contained escape room de
   - At least 1 reactive layer state change (e.g., setting a flag opens a secret drawer/door).
   - A clear `winGame` action at the end.
 - **Progressive Hints:** Write state-aware hints (`nudgeText` + `explicitSolutionText`) for every bottleneck so players never get stuck.
+- **The whole story (optional):** If the room has a real plot, tell it page by page in `victory.report`. Players can open it after the end, so nothing in it may be needed to finish.
 - **Atmosphere:** Write moody, immersive lore text, item descriptions, and dialogue feedback matching the user's theme.
 
 ## Step 3: Build the Room Folder & Assets

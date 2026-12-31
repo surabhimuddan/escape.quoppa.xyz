@@ -24,6 +24,7 @@ HOW THE ENGINE WORKS
 - "onEnter" on a view runs each time the player walks in. Use it with flags and layer states for things that change while they were away.
 - {"type":"scare"} turns the screen black for a moment. Use it once or twice at most, and say what the room is about in "contentNote".
 - A person in the journal can have "later": pages that replace theirs once some conditions pass. "victory" can have "endings" in the same way.
+- "victory.report" is optional and suits a room with a real plot. It tells the whole story page by page after the end, for players who choose to open it, so nothing in it may be needed to finish.
 - Declare every flag in "flags" with its starting value.
 
 PUZZLES
