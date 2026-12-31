@@ -9,22 +9,28 @@ The family, the house and everybody in the story are invented.
 Images made for this room, modelled and rendered in Blender: everything in assets/images
 
 Models used in the renders, all CC0, from Poly Haven (https://polyhaven.com):
-  GreenChair_01, Lantern_01, SchoolDesk_01, Ukulele_01, alarm_clock_01, binder_notebook,
-  book_encyclopedia_set_01, boombox, brass_pan_01, brass_pot_01, brass_pot_02,
-  brass_vase_02, brass_vase_04, cassette_player, ceiling_fan, ceramic_pot, clipboard,
-  dirty_football, medical_box, metal_jug, modern_arm_chair_01, modified_thermos,
+  CashRegister_01, GreenChair_01, Lantern_01, SchoolChair_01, SchoolDesk_01, Ukulele_01,
+  alarm_clock_01, binder_notebook, book_encyclopedia_set_01, boombox, brass_pan_01,
+  brass_pot_01, brass_pot_02, brass_vase_02, brass_vase_04, cassette_player, ceiling_fan,
+  ceramic_pot, clipboard, dining_chair_02, dirty_football, hanging_industrial_lamp,
+  mantel_clock_01, medical_box, metal_jug, modern_arm_chair_01, modified_thermos,
   ornate_mirror_01, painted_wooden_bench, painted_wooden_cabinet, painted_wooden_chair_01,
-  planter_pot_clay, postcard_set_01, potted_plant_02, potted_plant_04, round_spectacles,
-  rubber_boots, tea_set_01, throw_pillows_01, vintage_suitcase,
-  vintage_telephone_wall_clock, vintage_wooden_drawer_01, wall_clock, watering_can_metal_01,
-  wicker_basket_01, wicker_basket_02, wooden_bookshelf_worn, wooden_broom, wooden_bucket_01,
-  wooden_stool_01, yellow_onion
+  planter_pot_clay, portable_cassette_player, postcard_set_01, potted_plant_02,
+  potted_plant_04, round_spectacles, rubber_boots, side_table_01, small_wooden_table_01,
+  tea_set_01, throw_pillows_01, vintage_flashlight, vintage_grandfather_clock_01,
+  vintage_suitcase, vintage_telephone_wall_clock, vintage_wooden_drawer_01, wall_clock,
+  watering_can_metal_01, wicker_basket_01, wicker_basket_02, wooden_bookshelf_worn,
+  wooden_broom, wooden_bucket_01, wooden_stool_01, yellow_onion
 
 Textures used in the renders, all CC0, from Poly Haven:
-  blue_plaster_weathered, brown_leather, brown_mud, brown_mud_03, brown_mud_leaves_01,
-  clay_plaster, clay_roof_tiles, concrete_floor_painted, damaged_plaster, dark_wood,
-  old_wood_floor, painted_plaster_wall, plastered_wall_04, red_plaster_weathered,
-  rough_linen, rustic_stone_wall, stair_planks, weathered_planks, white_plaster_02,
-  wood_table_worn, worn_plaster_wall
+  blue_metal_plate, blue_plaster_weathered, brown_leather, brown_mud, brown_mud_03,
+  brown_mud_leaves_01, clay_plaster, clay_roof_tiles, concrete_floor_painted,
+  concrete_wall_008, damaged_plaster, dark_wood, green_metal_rust, interior_tiles,
+  metal_plate, old_wood_floor, painted_plaster_wall, plastered_wall_04,
+  red_plaster_weathered, rough_linen, rustic_stone_wall, stair_planks, weathered_planks,
+  white_plaster_02, wood_table_worn, worn_asphalt, worn_plaster_wall
+
+The people are built on the base body of MakeHuman (http://www.makehumancommunity.org), CC0. Their
+clothes, hair and poses were made for this room.
 
 Sounds made for this room, computed from sine waves and noise: everything in assets/audio
