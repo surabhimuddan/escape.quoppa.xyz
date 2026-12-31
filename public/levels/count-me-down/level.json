@@ -27385,7 +27385,7 @@
    {
     "id": "no-shadow",
     "title": "Two lies",
-    "text": "The bus ticket and the broken lock wiped off the desk like wet paint. Somebody told Tara about them. She never saw them.",
+    "text": "The bus ticket and the broken lock wiped off the desk like wet paint. They had no shadow. What Tara really saw has a shadow, and what she was only told about has none.",
     "image": "assets/images/clues/no-shadow.webp"
    },
    {
@@ -29098,7 +29098,7 @@
    "viewIds": [
     "dining"
    ],
-   "nudgeText": "There are five plates in the dining room, and four people in the family.",
+   "nudgeText": "There are five plates in the dining room, and four people in the family. A shadow with no chair means that somebody was taken out of her memory.",
    "explicitSolutionText": "In the dining room, click the table. The plates belong to Raghav, Vikram, Tara, Meera, and somebody she has forgotten, in that order."
   },
   {
@@ -29197,8 +29197,8 @@
    "viewIds": [
     "vikram"
    ],
-   "nudgeText": "In Vikram's room, everything near the torch has a long shadow, except two things.",
-   "explicitSolutionText": "In Vikram's room, click the desk. Press and rub over the bus ticket on the right, then over the padlock on the far left."
+   "nudgeText": "Everything that Tara really saw has a shadow. Things that somebody only told her about have none. Look at the desk in Vikram's room.",
+   "explicitSolutionText": "The bus ticket and the padlock have no shadow, so they are not real. In Vikram's room, click the desk. Press and rub over the ticket on the right, then over the padlock on the far left."
   },
   {
    "id": "h-has-mix",
@@ -29573,7 +29573,7 @@
    "viewIds": [
     "secret"
    ],
-   "nudgeText": "Things that are not real can be rubbed out. One thing in this room will stay.",
+   "nudgeText": "What has no shadow is not real, and can be rubbed out. One thing in this room will stay.",
    "explicitSolutionText": "In the hidden room, click the desk. Rub over the telephone, the certificates, the shelf and the green box. Then read the letter to the end."
   },
   {
