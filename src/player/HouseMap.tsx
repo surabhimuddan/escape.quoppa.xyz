@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { MapPin } from 'lucide-react';
 import { useEffect, useRef, type ReactNode } from 'react';
 import type { AssetStore } from '../engine/assets';
-import { doorTotal, travelTo } from '../engine/logic';
+import { doorTotal, planRooms, travelTo } from '../engine/logic';
 import { useGameStore } from '../store/useGameStore';
 import type { HousePlan, Point } from '../types/level.schema';
 import { Modal } from '../ui/Modal';
@@ -53,10 +53,10 @@ export function Plan({ map, doors, viewId, visited, assets, selected, children }
 
 export function HouseMap() {
   const { level, play, assets, mapOpen, closeMap, navigate } = useGameStore();
-  const map = level?.map, here = map?.rooms.find((r) => r.viewIds.includes(play.viewId));
+  const plan = level?.map, map = plan && { ...plan, rooms: planRooms(level, play) }, here = map?.rooms.find((r) => r.viewIds.includes(play.viewId));
   const frame = useRef<HTMLDivElement>(null);
   // Upright on a phone the plan is wider than the screen, so start at the room you are in.
-  useEffect(() => { const el = frame.current; if (mapOpen && el && here) el.scrollLeft = (middle(here.polygon).x / 100) * el.scrollWidth - el.clientWidth / 2; }, [mapOpen, here]);
+  useEffect(() => { const el = frame.current; if (mapOpen && el && here) el.scrollLeft = (middle(here.polygon).x / 100) * el.scrollWidth - el.clientWidth / 2; }, [mapOpen, here?.id]);
   const found = map?.doors.filter((d) => play.doors.includes(d.id)) ?? [];
   return (
     <AnimatePresence>

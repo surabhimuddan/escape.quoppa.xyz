@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { levelSchema, parseLevel } from '../types/level.schema';
 import { pruneReferences } from './edit';
-import { applyActions, check, doorTotal, goTo, initialPlay, travelTo } from './logic';
+import { applyActions, check, doorTotal, goTo, hasPlan, initialPlay, planRooms, travelTo } from './logic';
 import { hasStarted, restore } from './progress';
 import { mapAssets } from './refs';
 
@@ -26,6 +26,12 @@ describe('house map', () => {
     const two = levelSchema.parse({ ...raw, views: [raw.views[0], { ...raw.views[0], id: 'b' }], map: { ...raw.map, travel: true } }), at = initialPlay(two), away = goTo(at, 'b');
     expect([travelTo(two, at, ['b']), travelTo(two, at, ['a']), travelTo(two, away, ['a']), travelTo(level, away, ['a'])]).toEqual([undefined, undefined, 'a', undefined]);
     expect(restore({ v: 1, play: { ...away, visited: ['b', 'gone'] }, elapsed: 0, hintsUsed: {} }, two)?.play.visited).toEqual(['a', 'b']);
+  });
+  it('changes the plan with the story', () => {
+    const l = levelSchema.parse({ ...raw, map: { ...raw.map, rooms: [{ ...raw.map.rooms[0], when: [{ type: 'doorFound', doorId: 'side' }] }] } }), later = applyActions([{ type: 'markDoor', doorId: 'side' }], initialPlay(l)).state;
+    expect([planRooms(l, initialPlay(l)).length, hasPlan(l, initialPlay(l)), planRooms(l, later).length, hasPlan(l, later), hasPlan(level, start)]).toEqual([0, false, 1, true, true]);
+    expect(pruneReferences({ ...structuredClone(l), map: { ...structuredClone(l.map!), doors: [] } }).map!.rooms[0].when).toEqual([]);
+    expect(parseLevel({ ...raw, map: { ...raw.map, rooms: [{ ...raw.map.rooms[0], when: [{ type: 'doorFound', doorId: 'gone' }] }] } }).ok).toBe(false);
   });
   it('explains broken references', () => {
     const r = parseLevel({ ...raw, map: { ...raw.map, doors: [raw.map.doors[0]], rooms: [{ ...raw.map.rooms[0], viewIds: ['attic'] }] } });

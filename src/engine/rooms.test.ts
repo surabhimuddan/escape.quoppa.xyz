@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { applyActions, checkAll, findCombination, goTo, initialPlay, matchRule, travelTo, type PlayState } from './logic';
+import { applyActions, checkAll, findCombination, goTo, initialPlay, matchRule, planRooms, travelTo, type PlayState } from './logic';
 import { extOf, mimeOf } from './assets';
 import { mapAssets } from './refs';
 import { importZip } from './bundle';
@@ -61,7 +61,7 @@ describe.each(slugs)('%s', (slug) => {
     };
     const walk = (v: string) => { if (level.views.find((x) => x.id === v)?.onEnter.length) act([{ type: 'navigateToView', viewId: v }], s); else states.push(goTo(s, v)); };
     for (const v of [view.nav.left, view.nav.right, view.nav.back, view.parentId]) if (v) walk(v);
-    for (const r of level.map?.rooms ?? []) { const v = travelTo(level, s, r.viewIds); if (v) walk(v); }
+    for (const r of planRooms(level, s)) { const v = travelTo(level, s, r.viewIds); if (v) walk(v); }
     for (const i of s.inventory) {
       if (held.has(i)) states.push({ ...s, equipped: s.equipped === i ? null : i });
       for (const j of s.inventory) { const c = i < j && findCombination(level, i, j); if (c) act([{ type: 'consumeItem', itemId: i }, { type: 'consumeItem', itemId: j }, { type: 'giveItem', itemId: c.result }, ...c.actions], s); }

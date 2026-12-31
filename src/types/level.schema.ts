@@ -328,8 +328,8 @@ export const mapSchema = z.object({
   paper: z.enum(['aged', 'spiral']).default('aged'),
   /** How many doors people say there are, which need not be true. */
   doorTotal: z.number().int().min(1).max(200).optional(),
-  /** A secret room shows a question mark until the player has been in it. */
-  rooms: z.array(z.object({ id, name: z.string().min(1).max(40), polygon: z.array(pointSchema).min(3, 'A room outline needs at least 3 points').max(64), viewIds: z.array(id).default([]), secret: z.boolean().default(false) })).max(40).default([]),
+  /** A secret room shows a question mark until the player has been in it. A room is only on the plan while its conditions pass, so the plan can change with the story. */
+  rooms: z.array(z.object({ id, name: z.string().min(1).max(40), when: z.array(conditionSchema).default([]), polygon: z.array(pointSchema).min(3, 'A room outline needs at least 3 points').max(64), viewIds: z.array(id).default([]), secret: z.boolean().default(false) })).max(40).default([]),
   /** Lets the player click a room they have been to and go straight there. */
   travel: z.boolean().default(false),
   /** Numbered in this order. Each stays hidden until a rule marks it. */
@@ -414,6 +414,7 @@ export const levelSchema = levelShape.superRefine((level, ctx) => {
   });
   unique(level.map?.doors ?? [], ['map', 'doors'], 'door');
   unique(level.map?.rooms ?? [], ['map', 'rooms'], 'map room');
+  level.map?.rooms.forEach((r, i) => conds(r.when, ['map', 'rooms', i, 'when']));
   level.map?.rooms.forEach((r, i) => r.viewIds.forEach((v, k) => !views.has(v) && bad(['map', 'rooms', i, 'viewIds', k], `No view called "${v}"`)));
   unique(level.chapters, ['chapters'], 'chapter');
   unique(level.views, ['views'], 'view');

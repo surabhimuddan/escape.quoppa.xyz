@@ -61,6 +61,10 @@ export function resolveLayer(layer: Layer, s: PlayState) {
 
 export const goTo = (s: PlayState, viewId: string): PlayState => ({ ...s, viewId, visited: s.visited.includes(viewId) ? s.visited : [...s.visited, viewId] });
 /** Where clicking this room on the map leads, if anywhere. */
+/** The rooms on the plan at this point in the story. */
+export const planRooms = (level: LevelDefinition, s: PlayState) => (level.map?.rooms ?? []).filter((r) => checkAll(r.when, s));
+/** Whether there is a plan to look at. A plan whose rooms are all gone for now is not offered. */
+export const hasPlan = (level: LevelDefinition, s: PlayState) => !!level.map && (!level.map.rooms.length || planRooms(level, s).length > 0);
 export const travelTo = (level: LevelDefinition, s: PlayState, viewIds: string[]) => (level.map?.travel && !viewIds.includes(s.viewId) ? viewIds.find((v) => s.visited.includes(v)) : undefined);
 
 /** Give the level too, and walking into another view also runs what that view does when somebody comes in. */

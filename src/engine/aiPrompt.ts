@@ -20,7 +20,7 @@ HOW THE ENGINE WORKS
 - To use an item on something, test {"type":"itemEquipped","itemId":"..."}. Add a second rule with hasItem that tells the player to take it in hand.
 - When an item is picked up, give the item, set a flag, and hide the hotspot with visibleWhen: [{"type":"flagEquals","flag":"...","value":false}].
 - "journal" is optional. For a mystery with suspects, list the people and clues there and write each clue down with {"type":"addClue","clueId":"..."}. Set said to true when the text is a person's own words.
-- "map" is optional and suits buildings with several rooms. Draw each room as a polygon, link it to its views, and mark doors with {"type":"markDoor","doorId":"..."}. Give a room "secret": true to show a question mark until the player has been in it.
+- "map" is optional and suits buildings with several rooms. Draw each room as a polygon, link it to its views, and mark doors with {"type":"markDoor","doorId":"..."}. Give a room "secret": true to show a question mark until the player has been in it, and "when" conditions if it is only on the plan in one part of the story.
 - "onEnter" on a view runs each time the player walks in. Use it with flags and layer states for things that change while they were away.
 - {"type":"scare"} turns the screen black for a moment. Use it once or twice at most, and say what the room is about in "contentNote".
 - A person in the journal can have "later": pages that replace theirs once some conditions pass. "victory" can have "endings" in the same way.

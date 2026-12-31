@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, DoorOpen, NotebookPen, Undo2 } from 'lucide-react';
 import { forwardRef, useEffect, useRef, type ReactNode } from 'react';
 import { audio } from '../audio/AudioManager';
-import { doorTotal, hasJournal, resolveLayer, scareWord, taskList, wayTo } from '../engine/logic';
+import { doorTotal, hasJournal, hasPlan, resolveLayer, scareWord, taskList, wayTo } from '../engine/logic';
 import { useGameStore } from '../store/useGameStore';
 import { Modal } from '../ui/Modal';
 import { usePhone, useTall } from '../ui/phone';
@@ -67,7 +67,7 @@ export function Player() {
       if (e.key === 'Escape') { if (s.dialogue.length) s.dismissDialogue(); else if (back) s.navigate(back, 'out'); }
       if (e.key.toLowerCase() === 'h') s.toggleHint();
       if (e.key.toLowerCase() === 'j' && s.level && hasJournal(s.level)) s.openJournal();
-      if (e.key.toLowerCase() === 'm' && s.level?.map) s.openMap();
+      if (e.key.toLowerCase() === 'm' && s.level && hasPlan(s.level, s.play)) s.openMap();
       if (e.key.toLowerCase() === 't' && s.level?.tasks.length) s.toggleTasks();
       const n = Number(e.key);
       if (n >= 1 && s.play.inventory[n - 1]) s.equip(s.play.inventory[n - 1]);
