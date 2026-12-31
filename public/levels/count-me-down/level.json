@@ -81,6 +81,13 @@
    "description": "Vikram's. Far too long.",
    "lore": "From the back, in the rain, you could be anybody.",
    "icon": "assets/images/items/raincoat.svg"
+  },
+  {
+   "id": "first-sunday",
+   "name": "The tape of the first Sunday",
+   "description": "\"Tara, first Sunday. 19 July 1998.\"",
+   "lore": "His voice, your handwriting.",
+   "icon": "assets/images/items/cassette.svg"
   }
  ],
  "combinations": [],
@@ -2771,180 +2778,11 @@
     },
     {
      "type": "showDialogue",
-     "text": "So you did what he had asked you to do. Look at the recorder."
-    }
-   ]
-  },
-  {
-   "id": "what-you-did",
-   "type": "tell",
-   "title": "What you did next",
-   "prompt": "Tara asks, and you hear yourself answer.",
-   "steps": [
-    {
-     "id": "w1",
-     "label": "Sunday, 19 July",
-     "text": "\"The doctor has a girl in his chair, and the door is shut. You are outside, writing labels. What do you do?\"",
-     "choices": [
-      {
-       "text": "I ask him where Vikram is",
-       "right": false,
-       "reply": "No. You would have been in that chair within a minute."
-      },
-      {
-       "text": "When he has gone, I listen to the tape",
-       "right": true,
-       "reply": "Yes. Vikram had asked you to."
-      },
-      {
-       "text": "Nothing",
-       "right": false,
-       "reply": "No. If you had done nothing, there would be no gap on the shelf."
-      }
-     ],
-     "image": "assets/images/waiting-x.webp",
-     "focus": {
-      "x": 70,
-      "y": 50,
-      "zoom": 1.5
-     }
-    },
-    {
-     "id": "w2",
-     "label": "The tape",
-     "text": "\"What do you hear?\"",
-     "choices": [
-      {
-       "text": "A girl who tells him her dreams",
-       "right": false,
-       "reply": "No. She hardly speaks. He does all the talking."
-      },
-      {
-       "text": "Nothing. It is empty",
-       "right": false,
-       "reply": "No. He never kept an empty tape."
-      },
-      {
-       "text": "Everything that he orders her to forget",
-       "right": true,
-       "reply": "\"I was never in your house. You did not see me open my bag.\" To make her forget it all, he had to say it all."
-      }
-     ],
-     "image": "assets/images/records-x.webp",
-     "focus": {
-      "x": 61,
-      "y": 46,
-      "zoom": 2
-     }
-    },
-    {
-     "id": "w3",
-     "label": "That night",
-     "text": "\"You take the tape with you. Where do you hide it?\"",
-     "choices": [
-      {
-       "text": "In the sixth drawer",
-       "right": false,
-       "reply": "No. He has a key to all the drawers."
-      },
-      {
-       "text": "In the pot, under the plant",
-       "right": true,
-       "reply": "He gave you that plant himself. It is the last place where he would look."
-      },
-      {
-       "text": "Under the cushion",
-       "right": false,
-       "reply": "No. Somebody sits on it every day."
-      }
-     ],
-     "image": "assets/images/surgery-night.webp",
-     "focus": {
-      "x": 89,
-      "y": 73,
-      "zoom": 2.4
-     }
-    },
-    {
-     "id": "w4",
-     "label": "The next Sunday",
-     "text": "\"He finds the gap on his shelf. What does he do with you?\"",
-     "choices": [
-      {
-       "text": "He sends you away",
-       "right": false,
-       "reply": "No. He likes to keep people where he can see them."
-      },
-      {
-       "text": "He calls the police",
-       "right": false,
-       "reply": "No. What would he say that he had lost?"
-      },
-      {
-       "text": "He makes tea, and counts me down from ten",
-       "right": true,
-       "reply": "Yes. He asked you where the tape was. But by then you had forgotten it, and so you could not tell him."
-      }
-     ],
-     "image": "assets/images/tea-x.webp",
-     "focus": {
-      "x": 48,
-      "y": 50,
-      "zoom": 1.5
-     }
-    },
-    {
-     "id": "w5",
-     "label": "Today",
-     "text": "\"Then why does he still come to see you?\"",
-     "choices": [
-      {
-       "text": "To make me forget again",
-       "right": true,
-       "reply": "Every Sunday, for twelve years. He even sold you this room, so that he would always know where you were."
-      },
-      {
-       "text": "We are old friends",
-       "right": false,
-       "reply": "No. That is what he told you to think."
-      },
-      {
-       "text": "To help me with my patients",
-       "right": false,
-       "reply": "No. But he did like to hear about Tara."
-      }
-     ],
-     "image": "assets/images/chair-x.webp",
-     "focus": {
-      "x": 24,
-      "y": 70,
-      "zoom": 1.8
-     }
-    }
-   ],
-   "onSolve": [
-    {
-     "type": "setFlag",
-     "flag": "hidden_done",
-     "value": true
-    },
-    {
-     "type": "addClue",
-     "clueId": "hidden-tape"
+     "text": "Then it is Sunday evening, five days later. The doctor had a girl in that chair all afternoon, with the door shut."
     },
     {
      "type": "showDialogue",
-     "speaker": "You",
-     "text": "It is in the pot. It has been in the corner of my room for twelve years."
-    },
-    {
-     "type": "showDialogue",
-     "speaker": "Tara",
-     "text": "Doctor. Open your eyes. There is somebody outside."
-    },
-    {
-     "type": "navigateToView",
-     "viewId": "nine"
+     "text": "Now he has gone home. And you have a key to his cupboard."
     }
    ]
   },
@@ -2952,7 +2790,7 @@
    "id": "stay-awake",
    "type": "tell",
    "title": "Stay awake",
-   "prompt": "With every number he tells you a lie. Answer it with the truth, or you will fall asleep.",
+   "prompt": "With every number he tells you a lie, and comes a little closer. Answer it with the truth.",
    "steps": [
     {
      "id": "a1",
@@ -2967,7 +2805,7 @@
       {
        "text": "No. I was your assistant in 1998",
        "right": true,
-       "reply": "He stops for a moment. \"What a strange idea\", he says. \"Nine.\""
+       "reply": "He stops for a moment. \"What a strange idea\", he says. \"Seven.\""
       },
       {
        "text": "I am so tired",
@@ -2975,44 +2813,16 @@
        "reply": "\"I know\", he says. Do not listen. You have seen the photograph."
       }
      ],
-     "image": "assets/images/staffpic-x.webp",
+     "image": "assets/images/him-dark.webp",
      "focus": {
-      "x": 70,
-      "y": 30,
-      "zoom": 1.5
+      "x": 44,
+      "y": 48,
+      "zoom": 1.15
      }
     },
     {
      "id": "a2",
-     "label": "Eight",
-     "text": "\"Vikram took the money, poor boy. He left on the 9.40 bus.\"",
-     "choices": [
-      {
-       "text": "There was no 9.40 bus. The last one left at 8.40",
-       "right": true,
-       "reply": "\"Seven\", he says. A little too fast."
-      },
-      {
-       "text": "Yes. Everybody saw him",
-       "right": false,
-       "reply": "They saw a coat. You are sinking. Think of the bus times."
-      },
-      {
-       "text": "Which money?",
-       "right": false,
-       "reply": "\"There, you see\", he says. \"It is going already.\" Think of the bus."
-      }
-     ],
-     "image": "assets/images/road-x.webp",
-     "focus": {
-      "x": 20,
-      "y": 45,
-      "zoom": 2.2
-     }
-    },
-    {
-     "id": "a3",
-     "label": "Six",
+     "label": "Seven",
      "text": "\"It was his mother. She pulled, and he fell. It was a very sad accident.\"",
      "choices": [
       {
@@ -3023,7 +2833,7 @@
       {
        "text": "He was alive after he fell. You used the needle",
        "right": true,
-       "reply": "He puts the teacup down. It rattles. \"Who told you that?\""
+       "reply": "You can hear him breathe. \"Who told you that?\" he says. \"Four.\""
       },
       {
        "text": "He is not dead",
@@ -3031,55 +2841,27 @@
        "reply": "He is. You know where he was found. Think of the hand."
       }
      ],
-     "image": "assets/images/window-closed.webp",
+     "image": "assets/images/him-dark.webp",
      "focus": {
-      "x": 75,
-      "y": 48,
+      "x": 41,
+      "y": 44,
       "zoom": 1.6
      }
     },
     {
-     "id": "a4",
+     "id": "a3",
      "label": "Four",
-     "text": "\"My bag was stolen that summer. I told the police.\"",
-     "choices": [
-      {
-       "text": "Then I am sorry",
-       "right": false,
-       "reply": "The room goes soft at the edges. Think of the steel boxes."
-      },
-      {
-       "text": "Who stole it?",
-       "right": false,
-       "reply": "\"We will never know\", he says. But you do. Think of box 31."
-      },
-      {
-       "text": "You put the needle in Joseph's box, because he was dead on paper",
-       "right": true,
-       "reply": "\"Three\", says Dr. Anant. His voice is not so soft any more."
-      }
-     ],
-     "image": "assets/images/boxin-x.webp",
-     "focus": {
-      "x": 45,
-      "y": 40,
-      "zoom": 1.5
-     }
-    },
-    {
-     "id": "a5",
-     "label": "Two",
      "text": "\"There is no tape. You looked for it, and it is gone. Sleep now.\"",
      "choices": [
       {
        "text": "It is in the pot. You gave me that plant yourself",
        "right": true,
-       "reply": "He turns round, and looks at the corner. He looks at it for a long time."
+       "reply": "He turns his head, and looks at the corner. He looks at it for a long time. \"One.\""
       },
       {
        "text": "Yes. It is gone",
        "right": false,
-       "reply": "No. You hid it so well that you forgot it yourself. Where was it?"
+       "reply": "No. You hid it five minutes ago, and twelve years ago. Where?"
       },
       {
        "text": "You have it",
@@ -3087,15 +2869,15 @@
        "reply": "If he had it, he would not be here. Where did you hide it?"
       }
      ],
-     "image": "assets/images/surgery-night.webp",
+     "image": "assets/images/him-dark.webp",
      "focus": {
-      "x": 89,
-      "y": 73,
-      "zoom": 2.4
+      "x": 39,
+      "y": 42,
+      "zoom": 2.2
      }
     },
     {
-     "id": "a6",
+     "id": "a4",
      "label": "One",
      "text": "\"One. You are asleep.\"",
      "choices": [
@@ -3112,53 +2894,80 @@
       {
        "text": "Ten. I am awake",
        "right": true,
-       "reply": "And you stand up."
+       "reply": "He leans back. His chair creaks."
       }
      ],
-     "image": "assets/images/chair-in.webp",
+     "image": "assets/images/him-dark.webp",
      "focus": {
-      "x": 44,
-      "y": 45,
-      "zoom": 1.8
+      "x": 38,
+      "y": 40,
+      "zoom": 3
      }
     }
    ],
    "onSolve": [
     {
      "type": "setFlag",
-     "flag": "awake",
+     "flag": "stayed",
      "value": true
     },
     {
-     "type": "addClue",
-     "clueId": "awake"
+     "type": "setFlag",
+     "flag": "nine",
+     "value": "sleep"
     },
     {
      "type": "showDialogue",
      "speaker": "Dr. Anant",
-     "text": "Nobody will believe you. Two people who had a bad dream."
+     "text": "How interesting. She has taught you that. Then we shall begin with her."
     },
     {
      "type": "showDialogue",
-     "text": "Tara takes hold of the lamp, and turns it round, so that it shines on him."
+     "text": "He turns his head, and looks at Tara."
+    },
+    {
+     "type": "showDialogue",
+     "speaker": "Dr. Anant",
+     "text": "Little sparrow."
+    },
+    {
+     "type": "showDialogue",
+     "text": "Her finger stops tapping. Her head sinks down."
+    }
+   ]
+  },
+  {
+   "id": "wake-tara",
+   "type": "keypad",
+   "mode": "alphanumeric",
+   "finish": "voice",
+   "title": "Say one word",
+   "prompt": "He has a name for her, and it puts her to sleep. Somebody else had a name for her, too. Five letters.",
+   "solution": "TORCH",
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "tara_awake",
+     "value": true
+    },
+    {
+     "type": "setFlag",
+     "flag": "nine",
+     "value": "awake"
+    },
+    {
+     "type": "showDialogue",
+     "speaker": "You",
+     "text": "Torch."
     },
     {
      "type": "showDialogue",
      "speaker": "Tara",
-     "text": "It has been recording since you came in. You taught us that."
+     "text": "Nobody else calls me that."
     },
     {
      "type": "showDialogue",
-     "text": "There are two police officers on the stairs. Tara rang them before she counted you down."
-    },
-    {
-     "type": "playSound",
-     "src": "assets/audio/rewind.mp3",
-     "volume": 0.5
-    },
-    {
-     "type": "navigateToView",
-     "viewId": "office"
+     "text": "One finger, very lightly. Then her whole hand, on the lamp."
     }
    ]
   },
@@ -3174,6 +2983,10 @@
      "type": "setFlag",
      "flag": "has_proof",
      "value": true
+    },
+    {
+     "type": "openPuzzle",
+     "puzzleId": "muddy-photo"
     }
    ],
    "pages": [
@@ -3182,8 +2995,114 @@
      "body": "The label is in your own writing. It is twelve years younger than you are.\n\n\"Tara, first Sunday. 19 July 1998.\"\n\nYou play the first minute. It is his voice, and this time it is not a memory.\n\n\"There were four of you at the table, Tara. I was never in your house. You did not hear anybody fall. You did not see me open my bag.\""
     },
     {
-     "heading": "What is left",
-     "body": "The police have his voice now. They do not need Tara's.\n\nSo nobody needs your second tape any more: the window, the hand, and the ten seconds when she stood there and watched. She still does not know that she saw it.\n\nIt belongs to her. It will hurt.\n\nPlay it to her, or cut the ten seconds out. You have to decide."
+     "heading": "Something else",
+     "body": "\"Now give me that photograph\", says the voice on the tape. \"You do not need it any more.\"\n\nHe had put it into the case with the tape. So when you hid the one, you hid the other.\n\nIt is black with earth."
+    }
+   ]
+  },
+  {
+   "id": "muddy-photo",
+   "type": "rub",
+   "title": "A photograph out of the earth",
+   "prompt": "Tara gives you the corner of her sleeve. Rub off the earth, very gently.",
+   "image": "assets/images/photo98-mud.webp",
+   "under": "assets/images/photo98.webp",
+   "brush": 6,
+   "spots": [
+    {
+     "id": "face",
+     "x": 38.4,
+     "y": 26.5,
+     "rx": 8,
+     "ry": 15,
+     "text": "A young man. He is trying not to laugh."
+    },
+    {
+     "id": "girl",
+     "x": 71.6,
+     "y": 47.4,
+     "rx": 8,
+     "ry": 13,
+     "text": "\"That is me\", says Tara. \"I would not stand still.\""
+    },
+    {
+     "id": "thumb",
+     "x": 17.6,
+     "y": 85.3,
+     "rx": 5,
+     "ry": 8,
+     "text": "A thumb. Somebody was holding the camera, and has never been good at it."
+    }
+   ],
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "photo_clean",
+     "value": true
+    },
+    {
+     "type": "addClue",
+     "clueId": "vikram-face"
+    },
+    {
+     "type": "showDialogue",
+     "text": "So this is Vikram."
+    },
+    {
+     "type": "showDialogue",
+     "speaker": "Tara",
+     "text": "I could not remember his face. I thought that this was just what happens, after twelve years."
+    },
+    {
+     "type": "showDialogue",
+     "speaker": "Tara",
+     "text": "People used to say that he and I looked alike."
+    },
+    {
+     "type": "showDialogue",
+     "text": "You look at the photograph, and then at her. They were right."
+    },
+    {
+     "type": "openPuzzle",
+     "puzzleId": "photo-back"
+    }
+   ]
+  },
+  {
+   "id": "photo-back",
+   "type": "note",
+   "title": "The photograph",
+   "style": "parchment",
+   "paper": "aged",
+   "ink": "green",
+   "onSolve": [
+    {
+     "type": "setFlag",
+     "flag": "has_photo",
+     "value": true
+    },
+    {
+     "type": "showDialogue",
+     "text": "The police have the doctor's own voice now. They do not need Tara's."
+    },
+    {
+     "type": "showDialogue",
+     "text": "So nobody needs your second tape any more: the window, the hand, and the ten seconds when she stood there and watched. She still does not know that she saw it."
+    },
+    {
+     "type": "showDialogue",
+     "text": "Play it to her, or cut the ten seconds out. You have to decide."
+    }
+   ],
+   "pages": [
+    {
+     "heading": "Vikram",
+     "body": "The last picture that anybody took of him.",
+     "image": "assets/images/photo98-near.webp"
+    },
+    {
+     "heading": "On the back, in green ink",
+     "body": "Torch and me, June 1998.\n\nShe would not stand still. She never does.\n\nAmma took this one. The thumb is hers."
     }
    ]
   }
@@ -16857,7 +16776,7 @@
        "when": [
         {
          "type": "flagEquals",
-         "flag": "has_proof",
+         "flag": "has_photo",
          "value": false
         }
        ],
@@ -18490,7 +18409,13 @@
      "rules": [
       {
        "id": "r1",
-       "when": [],
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "has_proof",
+         "value": false
+        }
+       ],
        "then": [
         {
          "type": "addClue",
@@ -18499,6 +18424,32 @@
         {
          "type": "openPuzzle",
          "puzzleId": "old-tape"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "photo_clean",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "muddy-photo"
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [],
+       "then": [
+        {
+         "type": "openPuzzle",
+         "puzzleId": "photo-back"
         }
        ]
       }
@@ -19486,14 +19437,14 @@
        "when": [
         {
          "type": "flagEquals",
-         "flag": "has_proof",
+         "flag": "has_photo",
          "value": false
         }
        ],
        "then": [
         {
          "type": "showDialogue",
-         "text": "Tape two. The window is on it. Open the tin first."
+         "text": "Tape two. The window is on it. Look into the tin first."
         }
        ]
       },
@@ -19579,7 +19530,7 @@
       },
       {
        "type": "showDialogue",
-       "text": "He is gone. It is ten o'clock, and you are wide awake."
+       "text": "He goes down the stairs between them, and he does not look back. It is ten o'clock, and you are wide awake."
       },
       {
        "type": "showDialogue",
@@ -19696,7 +19647,7 @@
         },
         {
          "type": "showDialogue",
-         "text": "Under the umbrella, where his face should be, there is nothing. She cannot remember it. He made sure of that."
+         "text": "Under the umbrella, where his face should be, there is nothing. This one he did not forget to take."
         },
         {
          "type": "showDialogue",
@@ -20062,34 +20013,12 @@
        "then": [
         {
          "type": "setFlag",
-         "flag": "met_raghav",
+         "flag": "raghav_near",
          "value": true
         },
         {
-         "type": "addClue",
-         "clueId": "father-road"
-        },
-        {
-         "type": "showDialogue",
-         "text": "Her father. He is out looking for the lights to come back. He has seen the coat."
-        },
-        {
-         "type": "showDialogue",
-         "speaker": "Raghav",
-         "text": "Vikram?"
-        },
-        {
-         "type": "showDialogue",
-         "text": "Tara does not answer. Her mother told her not to."
-        },
-        {
-         "type": "showDialogue",
-         "text": "He lifts his hand. Then he lets it fall, and walks home. For twelve years he will say: I saw my son leave."
-        },
-        {
-         "type": "showDialogue",
-         "speaker": "Tara",
-         "text": "There is somebody else out here."
+         "type": "navigateToView",
+         "viewId": "raghav"
         }
        ]
       }
@@ -20250,6 +20179,209 @@
    "onEnter": [],
    "lighting": {
     "vignette": 0.2,
+    "warmth": 0,
+    "dust": 0
+   }
+  },
+  {
+   "id": "raghav",
+   "name": "One: face to face",
+   "kind": "room",
+   "nav": {
+    "back": "road"
+   },
+   "layers": [
+    {
+     "id": "room",
+     "name": "room",
+     "depth": "background",
+     "src": "assets/images/raghav-x.webp",
+     "parallax": 0,
+     "states": []
+    },
+    {
+     "id": "rain",
+     "name": "rain",
+     "depth": "foreground",
+     "src": "assets/images/motion/rain-road.svg",
+     "parallax": 0,
+     "opacity": 0.55
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "father",
+     "label": "Raghav",
+     "polygon": [
+      {
+       "x": 1.79,
+       "y": 100
+      },
+      {
+       "x": 33.77,
+       "y": 14.82
+      },
+      {
+       "x": 38.81,
+       "y": 11.33
+      },
+      {
+       "x": 41.05,
+       "y": 11.8
+      },
+      {
+       "x": 43.97,
+       "y": 13.49
+      },
+      {
+       "x": 45.62,
+       "y": 14.62
+      },
+      {
+       "x": 64.41,
+       "y": 68.17
+      },
+      {
+       "x": 65.71,
+       "y": 72.69
+      },
+      {
+       "x": 66.49,
+       "y": 76.34
+      },
+      {
+       "x": 66.89,
+       "y": 78.62
+      },
+      {
+       "x": 68.51,
+       "y": 100
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "raghav_talk",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "raghav_talk",
+         "value": true
+        },
+        {
+         "type": "showDialogue",
+         "speaker": "You",
+         "text": "Tara. He has a face."
+        },
+        {
+         "type": "showDialogue",
+         "speaker": "You",
+         "text": "Your mother, your brother, the guest. In here none of them has ever had one."
+        },
+        {
+         "type": "showDialogue",
+         "speaker": "Tara",
+         "text": "I lost them all. After those Sundays."
+        },
+        {
+         "type": "showDialogue",
+         "speaker": "You",
+         "text": "Then why do you still have his?"
+        },
+        {
+         "type": "showDialogue",
+         "speaker": "Tara",
+         "text": "Because I never told the doctor that I met Appa out here."
+        },
+        {
+         "type": "showDialogue",
+         "text": "So that is how it works. He can only take away what somebody has told him about."
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "met_raghav",
+         "value": true
+        },
+        {
+         "type": "addClue",
+         "clueId": "father-road"
+        },
+        {
+         "type": "navigateToView",
+         "viewId": "road"
+        },
+        {
+         "type": "showDialogue",
+         "text": "Tara does not answer. Her mother told her not to."
+        },
+        {
+         "type": "showDialogue",
+         "speaker": "Raghav",
+         "text": "Go, then. I will not stop you."
+        },
+        {
+         "type": "showDialogue",
+         "text": "He walks home. For twelve years he will say: I saw my son leave."
+        },
+        {
+         "type": "showDialogue",
+         "speaker": "Tara",
+         "text": "There is somebody else out here."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "onEnter": [
+    {
+     "id": "m1",
+     "when": [
+      {
+       "type": "flagEquals",
+       "flag": "raghav_in",
+       "value": false
+      }
+     ],
+     "then": [
+      {
+       "type": "setFlag",
+       "flag": "raghav_in",
+       "value": true
+      },
+      {
+       "type": "showDialogue",
+       "speaker": "Raghav",
+       "text": "Vikram?"
+      },
+      {
+       "type": "showDialogue",
+       "text": "It is her father. He has come out to see why there is no light in the whole street."
+      },
+      {
+       "type": "showDialogue",
+       "text": "He is looking at the coat, and not at who is in it."
+      }
+     ]
+    }
+   ],
+   "lighting": {
+    "vignette": 0.25,
     "warmth": 0,
     "dust": 0
    }
@@ -24717,7 +24849,18 @@
      "depth": "background",
      "src": "assets/images/surgery-night.webp",
      "parallax": 0,
-     "states": []
+     "states": [
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "night",
+         "value": "man"
+        }
+       ],
+       "src": "assets/images/surgery-tea.webp"
+      }
+     ]
     },
     {
      "id": "rain",
@@ -24798,10 +24941,91 @@
      ],
      "cursor": "inspect",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "hid_it",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "heard_first",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "hid_it",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Back on the shelf? Then nobody will ever hear it."
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "took_first",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "There is a gap on the shelf now. He will see it."
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "call_done",
+         "value": true
+        }
+       ],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "took_first",
+         "value": true
+        },
+        {
+         "type": "playSound",
+         "src": "assets/audio/key.mp3",
+         "volume": 0.6
+        },
+        {
+         "type": "giveItem",
+         "itemId": "first-sunday"
+        },
+        {
+         "type": "showDialogue",
+         "text": "You are not allowed in there. You go in all the same."
+        },
+        {
+         "type": "showDialogue",
+         "text": "\"Tara, first Sunday. 19 July 1998.\" You wrote that label for him yourself, this evening."
+        },
+        {
+         "type": "showDialogue",
+         "text": "There is something else in the case, something flat. You do not stop to look at it."
+        }
+       ]
+      },
+      {
+       "id": "r4",
        "when": [],
        "then": [
         {
@@ -24835,15 +25059,140 @@
      ],
      "cursor": "inspect",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "hid_it",
+       "value": false
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "heard_first",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "hid_it",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Out into the rain? It would not last until the morning."
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Rain. On the other side of town, a house is about to go dark."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "man",
+     "label": "He has no face",
+     "polygon": [
+      {
+       "x": 55.16,
+       "y": 62.74
+      },
+      {
+       "x": 55.85,
+       "y": 54.39
+      },
+      {
+       "x": 56.16,
+       "y": 52.81
+      },
+      {
+       "x": 61.52,
+       "y": 39.88
+      },
+      {
+       "x": 63.28,
+       "y": 39.1
+      },
+      {
+       "x": 64.8,
+       "y": 40.95
+      },
+      {
+       "x": 69.03,
+       "y": 53.48
+      },
+      {
+       "x": 70.76,
+       "y": 61.61
+      },
+      {
+       "x": 70.94,
+       "y": 63.13
+      },
+      {
+       "x": 70.64,
+       "y": 86.89
+      },
+      {
+       "x": 70.33,
+       "y": 100
+      },
+      {
+       "x": 56.55,
+       "y": 100
+      },
+      {
+       "x": 56.36,
+       "y": 100
+      },
+      {
+       "x": 55.83,
+       "y": 88.78
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "night",
+       "value": "man"
+      }
+     ],
      "rules": [
       {
        "id": "r1",
        "when": [],
        "then": [
         {
+         "type": "setFlag",
+         "flag": "faced_him",
+         "value": true
+        },
+        {
          "type": "showDialogue",
-         "text": "Rain. On the other side of town, a house is about to go dark."
+         "text": "You look straight at him, and there is nothing there. You worked for this man for two years, and you do not know what he looks like."
+        },
+        {
+         "type": "showDialogue",
+         "speaker": "You",
+         "text": "He took it from me as well."
+        },
+        {
+         "type": "showDialogue",
+         "speaker": "Dr. Anant",
+         "text": "You do not know where it is? Then we will look for it together. Drink your tea. Ten. Nine."
         }
        ]
       }
@@ -24912,10 +25261,37 @@
      ],
      "cursor": "inspect",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "hid_it",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "heard_first",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "hid_it",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Under the cushion? He sits there."
+        }
+       ]
+      },
+      {
+       "id": "r2",
        "when": [],
        "then": [
         {
@@ -24989,10 +25365,37 @@
      ],
      "cursor": "inspect",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "hid_it",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "heard_first",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "hid_it",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "In a teacup? He will be holding it in two minutes."
+        }
+       ]
+      },
+      {
+       "id": "r2",
        "when": [],
        "then": [
         {
@@ -25066,10 +25469,70 @@
      ],
      "cursor": "inspect",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "hid_it",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "heard_first",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "hid_it",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "hid_it",
+         "value": true
+        },
+        {
+         "type": "consumeItem",
+         "itemId": "first-sunday"
+        },
+        {
+         "type": "setFlag",
+         "flag": "night",
+         "value": "man"
+        },
+        {
+         "type": "dread",
+         "sound": "assets/audio/presence.mp3",
+         "seconds": 9
+        },
+        {
+         "type": "showDialogue",
+         "text": "You push it down into the earth, right under the roots. He gave you this plant himself. It is the last place where he would look."
+        },
+        {
+         "type": "showDialogue",
+         "text": "Then you turn round."
+        },
+        {
+         "type": "showDialogue",
+         "speaker": "Dr. Anant",
+         "text": "You are working late, my young friend."
+        },
+        {
+         "type": "showDialogue",
+         "speaker": "Dr. Anant",
+         "text": "There is a tape missing from my shelf."
+        }
+       ]
+      },
+      {
+       "id": "r2",
        "when": [],
        "then": [
         {
@@ -25143,7 +25606,13 @@
      ],
      "cursor": "inspect",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "hid_it",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -25168,6 +25637,233 @@
         {
          "type": "openPuzzle",
          "puzzleId": "last-call"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tea",
+     "label": "Your tea",
+     "polygon": [
+      {
+       "x": 57.81,
+       "y": 86.0
+      },
+      {
+       "x": 59.36,
+       "y": 87.14
+      },
+      {
+       "x": 60.0,
+       "y": 89.9
+      },
+      {
+       "x": 60.0,
+       "y": 95.1
+      },
+      {
+       "x": 59.36,
+       "y": 97.86
+      },
+      {
+       "x": 57.81,
+       "y": 99.0
+      },
+      {
+       "x": 51.19,
+       "y": 99.0
+      },
+      {
+       "x": 49.64,
+       "y": 97.86
+      },
+      {
+       "x": 49.0,
+       "y": 95.1
+      },
+      {
+       "x": 49.0,
+       "y": 89.9
+      },
+      {
+       "x": 49.64,
+       "y": 87.14
+      },
+      {
+       "x": 51.19,
+       "y": 86.0
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "night",
+       "value": "man"
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "faced_him",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "It is still too hot. And he is waiting for you to look at him."
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "hidden_done",
+         "value": true
+        },
+        {
+         "type": "addClue",
+         "clueId": "hidden-tape"
+        },
+        {
+         "type": "playSound",
+         "src": "assets/audio/metronome.mp3",
+         "volume": 0.5
+        },
+        {
+         "type": "navigateToView",
+         "viewId": "nine"
+        },
+        {
+         "type": "showDialogue",
+         "text": "You drank it. By the time that he asked you where the tape was, you had forgotten it yourself."
+        },
+        {
+         "type": "showDialogue",
+         "text": "So he comes back every Sunday, with two cups, to make sure that you still do not know."
+        },
+        {
+         "type": "showDialogue",
+         "speaker": "You",
+         "text": "It is in the pot. It has been in the corner of my room for twelve years."
+        },
+        {
+         "type": "showDialogue",
+         "speaker": "Tara",
+         "text": "Doctor. Open your eyes. There is somebody outside."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "blotter",
+     "label": "His papers",
+     "polygon": [
+      {
+       "x": 21.4,
+       "y": 96.79
+      },
+      {
+       "x": 23.01,
+       "y": 88.48
+      },
+      {
+       "x": 23.04,
+       "y": 88.33
+      },
+      {
+       "x": 23.15,
+       "y": 88.25
+      },
+      {
+       "x": 35.65,
+       "y": 87.19
+      },
+      {
+       "x": 35.73,
+       "y": 87.22
+      },
+      {
+       "x": 35.77,
+       "y": 87.4
+      },
+      {
+       "x": 35.78,
+       "y": 87.79
+      },
+      {
+       "x": 35.33,
+       "y": 95.9
+      },
+      {
+       "x": 35.27,
+       "y": 96.11
+      },
+      {
+       "x": 35.2,
+       "y": 96.16
+      },
+      {
+       "x": 21.55,
+       "y": 97.46
+      },
+      {
+       "x": 21.48,
+       "y": 97.41
+      },
+      {
+       "x": 21.42,
+       "y": 97.23
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "hid_it",
+       "value": false
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "heard_first",
+         "value": true
+        },
+        {
+         "type": "flagEquals",
+         "flag": "hid_it",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Under his papers? He reads those first."
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "Tomorrow's patients, in his neat handwriting."
         }
        ]
       }
@@ -25236,7 +25932,13 @@
      ],
      "cursor": "inspect",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "hid_it",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -25250,7 +25952,7 @@
        "then": [
         {
          "type": "showDialogue",
-         "text": "His recorder. You write the labels for him. You have never listened to one."
+         "text": "His recorder. You write the labels for him. You have never listened to a tape."
         },
         {
          "type": "showDialogue",
@@ -25260,11 +25962,77 @@
       },
       {
        "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "took_first",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "It is empty. He keeps all his tapes in the cupboard."
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "heard_first",
+         "value": false
+        }
+       ],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "heard_first",
+         "value": true
+        },
+        {
+         "type": "playSound",
+         "src": "assets/audio/voice.mp3",
+         "volume": 0.6
+        },
+        {
+         "type": "showDialogue",
+         "speaker": "Dr. Anant",
+         "text": "There were four of you at the table, Tara. I was never in your house. You did not hear anybody fall."
+        },
+        {
+         "type": "showDialogue",
+         "speaker": "Dr. Anant",
+         "text": "You did not see me open my bag. Now give me that photograph. You do not need it any more."
+        },
+        {
+         "type": "showDialogue",
+         "text": "To make her forget it all, he has to say it all. And he has said it on to a tape."
+        },
+        {
+         "type": "playSound",
+         "src": "assets/audio/steps.mp3",
+         "volume": 0.9
+        },
+        {
+         "type": "showDialogue",
+         "text": "Footsteps on the stairs. He has come back."
+        },
+        {
+         "type": "showDialogue",
+         "speaker": "You",
+         "text": "Where can I hide it?"
+        }
+       ]
+      },
+      {
+       "id": "r4",
        "when": [],
        "then": [
         {
-         "type": "openPuzzle",
-         "puzzleId": "what-you-did"
+         "type": "showDialogue",
+         "text": "You have heard enough. He is on the stairs. Hide it."
         }
        ]
       }
@@ -25322,6 +26090,36 @@
         {
          "type": "flagEquals",
          "flag": "nine",
+         "value": "cold"
+        }
+       ],
+       "src": "assets/images/him-cold.webp"
+      },
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "nine",
+         "value": "lit"
+        }
+       ],
+       "src": "assets/images/him-lit.webp"
+      },
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "close9",
+         "value": true
+        }
+       ],
+       "src": "assets/images/him-dark.webp"
+      },
+      {
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "nine",
          "value": "in"
         }
        ],
@@ -25331,6 +26129,280 @@
     }
    ],
    "hotspots": [
+    {
+     "id": "man-near",
+     "label": "He is counting",
+     "polygon": [
+      {
+       "x": 0,
+       "y": 100
+      },
+      {
+       "x": 30.56,
+       "y": 15.16
+      },
+      {
+       "x": 31.0,
+       "y": 14.23
+      },
+      {
+       "x": 36.04,
+       "y": 8.63
+      },
+      {
+       "x": 38.69,
+       "y": 8.83
+      },
+      {
+       "x": 43.69,
+       "y": 13.64
+      },
+      {
+       "x": 65.28,
+       "y": 78.12
+      },
+      {
+       "x": 66.18,
+       "y": 80.99
+      },
+      {
+       "x": 70.46,
+       "y": 100
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "close9",
+       "value": true
+      },
+      {
+       "type": "flagEquals",
+       "flag": "saw_face",
+       "value": false
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "nine",
+         "value": "near"
+        }
+       ],
+       "then": [
+        {
+         "type": "playSound",
+         "src": "assets/audio/metronome.mp3",
+         "volume": 0.5
+        },
+        {
+         "type": "openPuzzle",
+         "puzzleId": "stay-awake"
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "nine",
+         "value": "sleep"
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "He is looking at Tara, and not at you. You have a few seconds."
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "He turns back to you. He has not seen her hand."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "man-lit",
+     "label": "Dr. Anant",
+     "polygon": [
+      {
+       "x": 0,
+       "y": 100
+      },
+      {
+       "x": 30.56,
+       "y": 15.16
+      },
+      {
+       "x": 31.0,
+       "y": 14.23
+      },
+      {
+       "x": 36.04,
+       "y": 8.63
+      },
+      {
+       "x": 38.69,
+       "y": 8.83
+      },
+      {
+       "x": 43.69,
+       "y": 13.64
+      },
+      {
+       "x": 65.28,
+       "y": 78.12
+      },
+      {
+       "x": 66.18,
+       "y": 80.99
+      },
+      {
+       "x": 70.46,
+       "y": 100
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "nine",
+       "value": "lit"
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "cold9",
+         "value": true
+        },
+        {
+         "type": "setFlag",
+         "flag": "nine",
+         "value": "cold"
+        },
+        {
+         "type": "dread",
+         "sound": "assets/audio/presence.mp3",
+         "seconds": 5
+        },
+        {
+         "type": "showDialogue",
+         "speaker": "Dr. Anant",
+         "text": "Nobody will believe you. Two people who had a bad dream."
+        },
+        {
+         "type": "showDialogue",
+         "speaker": "Tara",
+         "text": "It has been recording since you came in. You taught us that."
+        },
+        {
+         "type": "showDialogue",
+         "text": "He stops smiling. It goes out like a light, and there is nobody behind it."
+        },
+        {
+         "type": "showDialogue",
+         "text": "There are two police officers on the stairs. Tara rang them before she counted you down."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "man-cold",
+     "label": "Dr. Anant",
+     "polygon": [
+      {
+       "x": 0,
+       "y": 100
+      },
+      {
+       "x": 30.56,
+       "y": 15.16
+      },
+      {
+       "x": 31.0,
+       "y": 14.23
+      },
+      {
+       "x": 36.04,
+       "y": 8.63
+      },
+      {
+       "x": 38.69,
+       "y": 8.83
+      },
+      {
+       "x": 43.69,
+       "y": 13.64
+      },
+      {
+       "x": 65.28,
+       "y": 78.12
+      },
+      {
+       "x": 66.18,
+       "y": 80.99
+      },
+      {
+       "x": 70.46,
+       "y": 100
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "nine",
+       "value": "cold"
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "awake",
+         "value": true
+        },
+        {
+         "type": "addClue",
+         "clueId": "awake"
+        },
+        {
+         "type": "playSound",
+         "src": "assets/audio/rewind.mp3",
+         "volume": 0.5
+        },
+        {
+         "type": "navigateToView",
+         "viewId": "office"
+        }
+       ]
+      }
+     ]
+    },
     {
      "id": "door",
      "label": "The door",
@@ -25439,11 +26511,6 @@
         {
          "type": "showDialogue",
          "text": "Tara does not move. She looks as if she were asleep."
-        },
-        {
-         "type": "showDialogue",
-         "speaker": "Dr. Anant",
-         "text": "Good. Then we can begin. Ten."
         }
        ]
       }
@@ -25451,7 +26518,7 @@
     },
     {
      "id": "man",
-     "label": "He is counting",
+     "label": "Dr. Anant",
      "polygon": [
       {
        "x": 37,
@@ -25485,13 +26552,148 @@
        "when": [],
        "then": [
         {
-         "type": "playSound",
-         "src": "assets/audio/metronome.mp3",
-         "volume": 0.5
+         "type": "setFlag",
+         "flag": "close9",
+         "value": true
         },
         {
+         "type": "setFlag",
+         "flag": "nine",
+         "value": "near"
+        },
+        {
+         "type": "dread",
+         "sound": "assets/audio/presence.mp3",
+         "seconds": 8
+        },
+        {
+         "type": "showDialogue",
+         "text": "He takes a chair, and puts it right in front of yours. The lamp is behind him, and his face is in the dark."
+        },
+        {
+         "type": "showDialogue",
+         "text": "It is always in the dark."
+        },
+        {
+         "type": "showDialogue",
+         "speaker": "Dr. Anant",
+         "text": "Then we can begin. Ten."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tara-near",
+     "label": "Tara",
+     "polygon": [
+      {
+       "x": 64.28,
+       "y": 68.12
+      },
+      {
+       "x": 64.68,
+       "y": 64.64
+      },
+      {
+       "x": 65.83,
+       "y": 53.33
+      },
+      {
+       "x": 73.7,
+       "y": 31.68
+      },
+      {
+       "x": 75.48,
+       "y": 30.21
+      },
+      {
+       "x": 76.39,
+       "y": 30.12
+      },
+      {
+       "x": 77.57,
+       "y": 30.86
+      },
+      {
+       "x": 78.74,
+       "y": 32.37
+      },
+      {
+       "x": 88.34,
+       "y": 62.82
+      },
+      {
+       "x": 88.5,
+       "y": 63.43
+      },
+      {
+       "x": 88.59,
+       "y": 63.82
+      },
+      {
+       "x": 88.8,
+       "y": 65.31
+      },
+      {
+       "x": 90.73,
+       "y": 68.16
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "close9",
+       "value": true
+      },
+      {
+       "type": "flagEquals",
+       "flag": "saw_face",
+       "value": false
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "nine",
+         "value": "near"
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "One finger, tapping on the desk. She is waiting for something."
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "nine",
+         "value": "sleep"
+        }
+       ],
+       "then": [
+        {
          "type": "openPuzzle",
-         "puzzleId": "stay-awake"
+         "puzzleId": "wake-tara"
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "She has one hand on the lamp. She is waiting for you to look into the light."
         }
        ]
       }
@@ -25560,7 +26762,13 @@
      ],
      "cursor": "inspect",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "close9",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -25569,6 +26777,146 @@
         {
          "type": "showDialogue",
          "text": "Her hands are folded on the desk. One finger is tapping, very lightly. She is awake."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lamp-near",
+     "label": "The lamp",
+     "polygon": [
+      {
+       "x": 69.57,
+       "y": 30.7
+      },
+      {
+       "x": 70.12,
+       "y": 26.94
+      },
+      {
+       "x": 71.31,
+       "y": 23.62
+      },
+      {
+       "x": 73.81,
+       "y": 20.13
+      },
+      {
+       "x": 74.78,
+       "y": 19.36
+      },
+      {
+       "x": 76.81,
+       "y": 18.46
+      },
+      {
+       "x": 77.86,
+       "y": 18.35
+      },
+      {
+       "x": 72.82,
+       "y": 43.38
+      },
+      {
+       "x": 71.31,
+       "y": 40.89
+      },
+      {
+       "x": 70.23,
+       "y": 37.85
+      },
+      {
+       "x": 69.87,
+       "y": 36.16
+      }
+     ],
+     "cursor": "inspect",
+     "layerId": "room",
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "close9",
+       "value": true
+      },
+      {
+       "type": "flagEquals",
+       "flag": "saw_face",
+       "value": false
+      }
+     ],
+     "rules": [
+      {
+       "id": "r1",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "nine",
+         "value": "near"
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "It shines straight into your eyes. That is how he wants it."
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "when": [
+        {
+         "type": "flagEquals",
+         "flag": "nine",
+         "value": "sleep"
+        }
+       ],
+       "then": [
+        {
+         "type": "showDialogue",
+         "text": "You cannot reach it from here. Tara can. But she is asleep."
+        }
+       ]
+      },
+      {
+       "id": "r3",
+       "when": [],
+       "then": [
+        {
+         "type": "setFlag",
+         "flag": "saw_face",
+         "value": true
+        },
+        {
+         "type": "setFlag",
+         "flag": "nine",
+         "value": "lit"
+        },
+        {
+         "type": "playSound",
+         "src": "assets/audio/lamp-slide.mp3",
+         "volume": 0.9
+        },
+        {
+         "type": "addClue",
+         "clueId": "his-face"
+        },
+        {
+         "type": "showDialogue",
+         "text": "Tara turns the lamp round."
+        },
+        {
+         "type": "showDialogue",
+         "text": "So this is what he looks like."
+        },
+        {
+         "type": "showDialogue",
+         "text": "It is a kind face. You would ask this man the way. You would give him your keys."
+        },
+        {
+         "type": "showDialogue",
+         "speaker": "Tara",
+         "text": "There were five plates. You sat next to me. You asked me to pass you the salt."
         }
        ]
       }
@@ -25637,7 +26985,13 @@
      ],
      "cursor": "inspect",
      "layerId": "room",
-     "visibleWhen": [],
+     "visibleWhen": [
+      {
+       "type": "flagEquals",
+       "flag": "close9",
+       "value": false
+      }
+     ],
      "rules": [
       {
        "id": "r1",
@@ -25701,14 +27055,40 @@
     "name": "Vikram",
     "role": "Her brother",
     "about": "Twenty-four when he vanished. Left-handed, green ink, and by all accounts a thief.",
-    "portrait": "assets/images/people/vikram.webp"
+    "portrait": "assets/images/people/vikram.webp",
+    "later": [
+     {
+      "when": [
+       {
+        "type": "flagEquals",
+        "flag": "photo_clean",
+        "value": true
+       }
+      ],
+      "about": "Left-handed. Wrote in green ink, and called his sister Torch. She has his face back now.",
+      "portrait": "assets/images/people/vikram-face.webp"
+     }
+    ]
    },
    {
     "id": "raghav",
     "name": "Raghav",
     "role": "Her father",
     "about": "He looked after the savings of half the town.",
-    "portrait": "assets/images/people/raghav.webp"
+    "portrait": "assets/images/people/raghav.webp",
+    "later": [
+     {
+      "when": [
+       {
+        "type": "flagEquals",
+        "flag": "raghav_in",
+        "value": true
+       }
+      ],
+      "about": "He said for twelve years that he saw his son leave. He saw a coat. His is the only face that Tara still had.",
+      "portrait": "assets/images/people/raghav-face.webp"
+     }
+    ]
    },
    {
     "id": "meera",
@@ -25739,6 +27119,19 @@
     "about": "He carries a leather bag and eats with a spoon. Somebody has taken him out of her memory.",
     "known": false,
     "later": [
+     {
+      "when": [
+       {
+        "type": "flagEquals",
+        "flag": "saw_face",
+        "value": true
+       }
+      ],
+      "about": "A kind face. He took it out of everybody's memory, because he knew that people would trust it.",
+      "portrait": "assets/images/people/anant-face.webp",
+      "name": "Dr. Anant",
+      "role": "The fifth guest"
+     },
      {
       "when": [
        {
@@ -26196,7 +27589,7 @@
    {
     "id": "father-road",
     "title": "Raghav on the road",
-    "text": "He called Tara by her brother's name. That is why he always said that he saw his son leave.",
+    "text": "He called Tara by her brother's name. She never told the doctor about it. That is why she still has her father's face.",
     "image": "assets/images/clues/father-road.webp",
     "personId": "raghav"
    },
@@ -26308,9 +27701,16 @@
    {
     "id": "hidden-tape",
     "title": "Where it is",
-    "text": "You took the tape of the first Sunday, and hid it in the plant that he gave you. Then he made you forget it.",
+    "text": "You took the tape of the first Sunday, and hid it in the plant that he gave you. Then you drank his tea.",
     "image": "assets/images/clues/hidden-tape.webp",
     "personId": "you"
+   },
+   {
+    "id": "his-face",
+    "title": "His face",
+    "text": "He always sat with his back to the light. Tara turned the lamp round.",
+    "image": "assets/images/clues/his-face.webp",
+    "personId": "guest"
    },
    {
     "id": "awake",
@@ -26318,6 +27718,13 @@
     "text": "He counted you down in front of Tara, with the recorder running.",
     "image": "assets/images/clues/awake.webp",
     "personId": "guest"
+   },
+   {
+    "id": "vikram-face",
+    "title": "Vikram, June 1998",
+    "text": "He took this photograph from Tara on her first Sunday. You hid it together with the tape.",
+    "image": "assets/images/clues/vikram-face.webp",
+    "personId": "vikram"
    },
    {
     "id": "real-tape",
@@ -26500,6 +27907,17 @@
     "text": "Raghav called Tara by her brother's name. It was Tara whom everybody saw leaving."
    },
    {
+    "id": "s-faces",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "met_raghav",
+      "value": true
+     }
+    ],
+    "text": "Nobody in Tara's memory has a face, except her father. The doctor can only take away what he has been told about."
+   },
+   {
     "id": "s-society",
     "when": [
      {
@@ -26610,15 +28028,26 @@
     "text": "I took the missing tape. It is in the pot, under the plant."
    },
    {
+    "id": "s-face",
+    "when": [
+     {
+      "type": "flagEquals",
+      "flag": "saw_face",
+      "value": true
+     }
+    ],
+    "text": "I have seen his face. He always sat with his back to the light, until Tara turned the lamp round."
+   },
+   {
     "id": "s-proof",
     "when": [
      {
       "type": "flagEquals",
-      "flag": "has_proof",
+      "flag": "has_photo",
       "value": true
      }
     ],
-    "text": "He is gone, and the tape is real. There is one thing that Tara still does not know."
+    "text": "He is gone, the tape is real, and Vikram has a face again. There is one thing that Tara still does not know."
    }
   ]
  },
@@ -27168,7 +28597,8 @@
      }
     ],
     "viewIds": [
-     "road"
+     "road",
+     "raghav"
     ],
     "when": [
      {
@@ -28264,8 +29694,8 @@
    "explicitSolutionText": "In your clinic, click the recorder."
   },
   {
-   "id": "h-met-raghav",
-   "requiredFlagNotSet": "met_raghav",
+   "id": "h-raghav-near",
+   "requiredFlagNotSet": "raghav_near",
    "when": [
     {
      "type": "flagEquals",
@@ -28283,6 +29713,58 @@
    ],
    "nudgeText": "There is somebody a long way down the road.",
    "explicitSolutionText": "On the road, click the figure with the umbrella."
+  },
+  {
+   "id": "h-raghav-talk",
+   "requiredFlagNotSet": "raghav_talk",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "tape3_in",
+     "value": true
+    },
+    {
+     "type": "flagEquals",
+     "flag": "needle_done",
+     "value": false
+    },
+    {
+     "type": "flagEquals",
+     "flag": "raghav_near",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "raghav"
+   ],
+   "nudgeText": "There is something about him that nobody else here has had.",
+   "explicitSolutionText": "On the road, face to face, click Raghav."
+  },
+  {
+   "id": "h-met-raghav",
+   "requiredFlagNotSet": "met_raghav",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "tape3_in",
+     "value": true
+    },
+    {
+     "type": "flagEquals",
+     "flag": "needle_done",
+     "value": false
+    },
+    {
+     "type": "flagEquals",
+     "flag": "raghav_talk",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "raghav"
+   ],
+   "nudgeText": "He is not going to stop her.",
+   "explicitSolutionText": "On the road, face to face, click Raghav again."
   },
   {
    "id": "h-pool-done",
@@ -29039,8 +30521,8 @@
    "explicitSolutionText": "In the room in 1998, click the telephone. Put Tone at about 74, Volume at about 54 and Line at about 40."
   },
   {
-   "id": "h-hidden-done",
-   "requiredFlagNotSet": "hidden_done",
+   "id": "h-took-first",
+   "requiredFlagNotSet": "took_first",
    "when": [
     {
      "type": "flagEquals",
@@ -29061,8 +30543,112 @@
    "viewIds": [
     "night"
    ],
-   "nudgeText": "He told you to listen to the tapes. Did you?",
-   "explicitSolutionText": "In the room in 1998, click the recorder. You listened to the tape, you heard everything that he ordered her to forget, you hid it under the plant, he counted you down, and he still comes to make you forget again."
+   "nudgeText": "\"Listen to his tapes.\" They are all in one place, and you have a key.",
+   "explicitSolutionText": "In the room in 1998, click the cupboard on the left."
+  },
+  {
+   "id": "h-heard-first",
+   "requiredFlagNotSet": "heard_first",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "room_known",
+     "value": true
+    },
+    {
+     "type": "flagEquals",
+     "flag": "awake",
+     "value": false
+    },
+    {
+     "type": "flagEquals",
+     "flag": "took_first",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "night"
+   ],
+   "nudgeText": "You have the tape. What do you play it on?",
+   "explicitSolutionText": "In the room in 1998, click the recorder on the desk."
+  },
+  {
+   "id": "h-hid-it",
+   "requiredFlagNotSet": "hid_it",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "room_known",
+     "value": true
+    },
+    {
+     "type": "flagEquals",
+     "flag": "awake",
+     "value": false
+    },
+    {
+     "type": "flagEquals",
+     "flag": "heard_first",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "night"
+   ],
+   "nudgeText": "He knows every place in this room. Which of these things did he give away himself?",
+   "explicitSolutionText": "In the room in 1998, click the small plant on the right."
+  },
+  {
+   "id": "h-faced-him",
+   "requiredFlagNotSet": "faced_him",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "room_known",
+     "value": true
+    },
+    {
+     "type": "flagEquals",
+     "flag": "awake",
+     "value": false
+    },
+    {
+     "type": "flagEquals",
+     "flag": "hid_it",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "night"
+   ],
+   "nudgeText": "He is sitting in the armchair.",
+   "explicitSolutionText": "In the room in 1998, click the man."
+  },
+  {
+   "id": "h-hidden-done",
+   "requiredFlagNotSet": "hidden_done",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "room_known",
+     "value": true
+    },
+    {
+     "type": "flagEquals",
+     "flag": "awake",
+     "value": false
+    },
+    {
+     "type": "flagEquals",
+     "flag": "faced_him",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "night"
+   ],
+   "nudgeText": "You know how this evening ended. You drank it.",
+   "explicitSolutionText": "In the room in 1998, click the cup of tea in front of you, in the middle."
   },
   {
    "id": "h-door-open9",
@@ -29091,8 +30677,8 @@
    "explicitSolutionText": "Click the door."
   },
   {
-   "id": "h-awake",
-   "requiredFlagNotSet": "awake",
+   "id": "h-close9",
+   "requiredFlagNotSet": "close9",
    "when": [
     {
      "type": "flagEquals",
@@ -29113,8 +30699,138 @@
    "viewIds": [
     "nine"
    ],
+   "nudgeText": "He is not going to stay at the door.",
+   "explicitSolutionText": "Click the man at the door."
+  },
+  {
+   "id": "h-stayed",
+   "requiredFlagNotSet": "stayed",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "room_known",
+     "value": true
+    },
+    {
+     "type": "flagEquals",
+     "flag": "awake",
+     "value": false
+    },
+    {
+     "type": "flagEquals",
+     "flag": "close9",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "nine"
+   ],
    "nudgeText": "He can only count you down if you agree with him.",
-   "explicitSolutionText": "Click him. Say: I was your assistant. There was no 9.40 bus. You used the needle. You put it in Joseph's box. The tape is in the pot. Ten, I am awake."
+   "explicitSolutionText": "Click him. Say: I was your assistant. You used the needle. The tape is in the pot. Ten, I am awake."
+  },
+  {
+   "id": "h-tara-awake",
+   "requiredFlagNotSet": "tara_awake",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "room_known",
+     "value": true
+    },
+    {
+     "type": "flagEquals",
+     "flag": "awake",
+     "value": false
+    },
+    {
+     "type": "flagEquals",
+     "flag": "stayed",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "nine"
+   ],
+   "nudgeText": "\"Little sparrow\" puts her to sleep. Her brother called her something else. It opened her diary.",
+   "explicitSolutionText": "Click Tara, behind the desk, and say TORCH."
+  },
+  {
+   "id": "h-saw-face",
+   "requiredFlagNotSet": "saw_face",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "room_known",
+     "value": true
+    },
+    {
+     "type": "flagEquals",
+     "flag": "awake",
+     "value": false
+    },
+    {
+     "type": "flagEquals",
+     "flag": "tara_awake",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "nine"
+   ],
+   "nudgeText": "She has her hand on the lamp.",
+   "explicitSolutionText": "Click the lamp."
+  },
+  {
+   "id": "h-cold9",
+   "requiredFlagNotSet": "cold9",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "room_known",
+     "value": true
+    },
+    {
+     "type": "flagEquals",
+     "flag": "awake",
+     "value": false
+    },
+    {
+     "type": "flagEquals",
+     "flag": "saw_face",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "nine"
+   ],
+   "nudgeText": "Now you know what he looks like.",
+   "explicitSolutionText": "Click Dr. Anant."
+  },
+  {
+   "id": "h-awake",
+   "requiredFlagNotSet": "awake",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "room_known",
+     "value": true
+    },
+    {
+     "type": "flagEquals",
+     "flag": "awake",
+     "value": false
+    },
+    {
+     "type": "flagEquals",
+     "flag": "cold9",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "nine"
+   ],
+   "nudgeText": "He has stopped smiling. It is over.",
+   "explicitSolutionText": "Click Dr. Anant again."
   },
   {
    "id": "h-has-proof",
@@ -29133,6 +30849,27 @@
    "explicitSolutionText": "In your clinic, click the tin on the desk, and turn the page."
   },
   {
+   "id": "h-has-photo",
+   "requiredFlagNotSet": "has_photo",
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "awake",
+     "value": true
+    },
+    {
+     "type": "flagEquals",
+     "flag": "has_proof",
+     "value": true
+    }
+   ],
+   "viewIds": [
+    "office"
+   ],
+   "nudgeText": "There is something else in the tin, and it is black with earth.",
+   "explicitSolutionText": "In your clinic, click the tin. Rub the photograph on the left at the top, on the right, and in the bottom left corner. Then turn it over."
+  },
+  {
    "id": "h-finished",
    "requiredFlagNotSet": "finished",
    "when": [
@@ -29143,7 +30880,7 @@
     },
     {
      "type": "flagEquals",
-     "flag": "has_proof",
+     "flag": "has_photo",
      "value": true
     }
    ],
@@ -29169,8 +30906,8 @@
      }
     ],
     "title": "All of it",
-    "image": "assets/images/office-last.webp",
-    "text": "Dr. Anant is arrested on a Sunday, without an appointment. A judge listens to him, twelve years younger, telling a girl what she did not see.\n\nRaghav tells the police about the money. Meera comes home. It takes her a long time to believe that she did not kill her son.\n\nTara does not sleep for a while. She knows now that she stood at that window. Then, one night, she does sleep. Nobody counts for her.\n\nThe next July, no postcard comes."
+    "image": "assets/images/photo98-end.webp",
+    "text": "Dr. Anant is arrested on a Sunday, without an appointment. A judge listens to him, twelve years younger, telling a girl what she did not see.\n\nRaghav tells the police about the money. Meera comes home. It takes her a long time to believe that she did not kill her son.\n\nTara does not sleep for a while. She knows now that she stood at that window. Then, one night, she does sleep. Nobody counts for her.\n\nThe next July, no postcard comes. She has put his photograph on the wall instead. When people ask, she says: that is my brother. He called me Torch."
    },
    {
     "id": "cut",
@@ -29194,7 +30931,7 @@
      "heading": "Before the tapes: Raghav's money",
      "when": [],
      "text": "In 1998, Dr. Anant was the only doctor in a small town. Raghav, Tara's father, looked after the money in the savings society.\n\nThe doctor signed papers saying that six living people were dead. Raghav closed their accounts. The two of them kept the money.\n\nVikram, Tara's brother, was left-handed and curious, and wrote everything in green ink. In July he found the false papers in his father's book.",
-     "image": "assets/images/passbooks-x.webp"
+     "image": "assets/images/photo98.webp"
     },
     {
      "id": "r1",
@@ -29222,7 +30959,7 @@
      "heading": "Tape three: the walk",
      "when": [],
      "text": "Meera put Vikram's long raincoat on Tara, and sent her along the road, so that people would see \"Vikram\" leave.\n\nRaghav saw her, and called his son's name. He believed it for twelve years.\n\nDr. Anant followed her. Then he drove her to the savings society. He had taken Raghav's keys.",
-     "image": "assets/images/road-man.webp"
+     "image": "assets/images/raghav-x.webp"
     },
     {
      "id": "r3b",
@@ -29249,15 +30986,22 @@
      "id": "r5",
      "heading": "Tape five: you",
      "when": [],
-     "text": "It was you. In 1998 you were his assistant.\n\nOn the night he died, Vikram rang you, and asked you to listen to the doctor's tapes. So you did. You heard Tara's first Sunday, you took the tape, and you hid it in the pot of a plant that the doctor had given you.",
+     "text": "It was you. In 1998 you were his assistant.\n\nOn the night he died, Vikram rang you, and asked you to listen to the doctor's tapes. So you did. You heard Tara's first Sunday, and then you heard him on the stairs. You hid the tape in the pot of a plant that he had given you himself.",
      "image": "assets/images/surgery-night.webp"
     },
     {
      "id": "r5b",
      "heading": "Tape five: the tea",
      "when": [],
-     "text": "He noticed that the tape was gone. He gave you tea with pills in it, and counted you down, and you forgot everything, even where you had hidden it.\n\nHe came back every Sunday for twelve years. He even sold you his practice, to keep an eye on you. That is why two cups were always missing from your flask.\n\nThis time you stayed awake.",
-     "image": "assets/images/tea-x.webp"
+     "text": "He saw the gap on his shelf. He gave you tea with pills in it, and counted you down, and you forgot everything, even where you had hidden it.\n\nHe came back every Sunday for twelve years. He even sold you his practice, to keep an eye on you. That is why two cups were always missing from your flask.\n\nThis time you stayed awake.",
+     "image": "assets/images/surgery-tea.webp"
+    },
+    {
+     "id": "r5c",
+     "heading": "Why nobody had a face",
+     "when": [],
+     "text": "Dr. Anant did not want to be recognised. So he took his own face out of everybody's memory, yours too. That is why he always sat with his back to the light.\n\nHe took Vikram's face as well. A brother without a face is easier to stop looking for.\n\nBut he could only take what he had been told about. Tara never told him that she had met her father on the road. So Raghav still had his face, and that is how you found out.\n\nVikram's was in the tin, under the plant.",
+     "image": "assets/images/him-lit.webp"
     },
     {
      "id": "r6",
@@ -30405,7 +32149,7 @@
    ]
   },
   {
-   "id": "t-met-raghav",
+   "id": "t-raghav-near",
    "text": "Somebody is on the road. Click him.",
    "viewIds": [
     "road"
@@ -30420,6 +32164,63 @@
      "type": "flagEquals",
      "flag": "needle_done",
      "value": false
+    }
+   ],
+   "done": [
+    {
+     "type": "flagEquals",
+     "flag": "raghav_near",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "t-raghav-talk",
+   "text": "Look him in the face. Click him.",
+   "viewIds": [
+    "raghav"
+   ],
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "tape3_in",
+     "value": true
+    },
+    {
+     "type": "flagEquals",
+     "flag": "needle_done",
+     "value": false
+    }
+   ],
+   "done": [
+    {
+     "type": "flagEquals",
+     "flag": "raghav_talk",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "t-met-raghav",
+   "text": "Click him again, and let him go home.",
+   "viewIds": [
+    "raghav"
+   ],
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "tape3_in",
+     "value": true
+    },
+    {
+     "type": "flagEquals",
+     "flag": "needle_done",
+     "value": false
+    },
+    {
+     "type": "flagEquals",
+     "flag": "raghav_talk",
+     "value": true
     }
    ],
    "done": [
@@ -31239,8 +33040,8 @@
    ]
   },
   {
-   "id": "t-hidden-done",
-   "text": "Look at the recorder. What did you do next?",
+   "id": "t-took-first",
+   "text": "You have a key. Take the tape out of the cupboard.",
    "viewIds": [
     "night"
    ],
@@ -31258,6 +33059,130 @@
     {
      "type": "flagEquals",
      "flag": "call_done",
+     "value": true
+    }
+   ],
+   "done": [
+    {
+     "type": "flagEquals",
+     "flag": "took_first",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "t-heard-first",
+   "text": "Play it on the recorder.",
+   "viewIds": [
+    "night"
+   ],
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "room_known",
+     "value": true
+    },
+    {
+     "type": "flagEquals",
+     "flag": "awake",
+     "value": false
+    },
+    {
+     "type": "flagEquals",
+     "flag": "took_first",
+     "value": true
+    }
+   ],
+   "done": [
+    {
+     "type": "flagEquals",
+     "flag": "heard_first",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "t-hid-it",
+   "text": "He is on the stairs. Hide the tape where he would never look.",
+   "viewIds": [
+    "night"
+   ],
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "room_known",
+     "value": true
+    },
+    {
+     "type": "flagEquals",
+     "flag": "awake",
+     "value": false
+    },
+    {
+     "type": "flagEquals",
+     "flag": "heard_first",
+     "value": true
+    }
+   ],
+   "done": [
+    {
+     "type": "flagEquals",
+     "flag": "hid_it",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "t-faced-him",
+   "text": "He is sitting there. Click him.",
+   "viewIds": [
+    "night"
+   ],
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "room_known",
+     "value": true
+    },
+    {
+     "type": "flagEquals",
+     "flag": "awake",
+     "value": false
+    },
+    {
+     "type": "flagEquals",
+     "flag": "hid_it",
+     "value": true
+    }
+   ],
+   "done": [
+    {
+     "type": "flagEquals",
+     "flag": "faced_him",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "t-hidden-done",
+   "text": "He is waiting for you to drink your tea.",
+   "viewIds": [
+    "night"
+   ],
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "room_known",
+     "value": true
+    },
+    {
+     "type": "flagEquals",
+     "flag": "awake",
+     "value": false
+    },
+    {
+     "type": "flagEquals",
+     "flag": "faced_him",
      "value": true
     }
    ],
@@ -31296,8 +33221,8 @@
    ]
   },
   {
-   "id": "t-awake",
-   "text": "Do not fall asleep. Click him, and answer with the truth.",
+   "id": "t-close9",
+   "text": "He is standing at the door. Click him.",
    "viewIds": [
     "nine"
    ],
@@ -31315,6 +33240,161 @@
     {
      "type": "flagEquals",
      "flag": "door_open9",
+     "value": true
+    }
+   ],
+   "done": [
+    {
+     "type": "flagEquals",
+     "flag": "close9",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "t-stayed",
+   "text": "Do not fall asleep. Click him, and answer with the truth.",
+   "viewIds": [
+    "nine"
+   ],
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "room_known",
+     "value": true
+    },
+    {
+     "type": "flagEquals",
+     "flag": "awake",
+     "value": false
+    },
+    {
+     "type": "flagEquals",
+     "flag": "close9",
+     "value": true
+    }
+   ],
+   "done": [
+    {
+     "type": "flagEquals",
+     "flag": "stayed",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "t-tara-awake",
+   "text": "Tara is asleep. Click her, and wake her up.",
+   "viewIds": [
+    "nine"
+   ],
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "room_known",
+     "value": true
+    },
+    {
+     "type": "flagEquals",
+     "flag": "awake",
+     "value": false
+    },
+    {
+     "type": "flagEquals",
+     "flag": "stayed",
+     "value": true
+    }
+   ],
+   "done": [
+    {
+     "type": "flagEquals",
+     "flag": "tara_awake",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "t-saw-face",
+   "text": "Look into the lamp. Click it.",
+   "viewIds": [
+    "nine"
+   ],
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "room_known",
+     "value": true
+    },
+    {
+     "type": "flagEquals",
+     "flag": "awake",
+     "value": false
+    },
+    {
+     "type": "flagEquals",
+     "flag": "tara_awake",
+     "value": true
+    }
+   ],
+   "done": [
+    {
+     "type": "flagEquals",
+     "flag": "saw_face",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "t-cold9",
+   "text": "That is him. Click him.",
+   "viewIds": [
+    "nine"
+   ],
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "room_known",
+     "value": true
+    },
+    {
+     "type": "flagEquals",
+     "flag": "awake",
+     "value": false
+    },
+    {
+     "type": "flagEquals",
+     "flag": "saw_face",
+     "value": true
+    }
+   ],
+   "done": [
+    {
+     "type": "flagEquals",
+     "flag": "cold9",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "t-awake",
+   "text": "Click him once more. It is over.",
+   "viewIds": [
+    "nine"
+   ],
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "room_known",
+     "value": true
+    },
+    {
+     "type": "flagEquals",
+     "flag": "awake",
+     "value": false
+    },
+    {
+     "type": "flagEquals",
+     "flag": "cold9",
      "value": true
     }
    ],
@@ -31348,6 +33428,32 @@
    ]
   },
   {
+   "id": "t-has-photo",
+   "text": "There is a photograph in the tin. Rub off the earth.",
+   "viewIds": [
+    "office"
+   ],
+   "when": [
+    {
+     "type": "flagEquals",
+     "flag": "awake",
+     "value": true
+    },
+    {
+     "type": "flagEquals",
+     "flag": "has_proof",
+     "value": true
+    }
+   ],
+   "done": [
+    {
+     "type": "flagEquals",
+     "flag": "has_photo",
+     "value": true
+    }
+   ]
+  },
+  {
    "id": "t-finished",
    "text": "Decide: play Tara the second tape, or cut it.",
    "viewIds": [
@@ -31361,7 +33467,7 @@
     },
     {
      "type": "flagEquals",
-     "flag": "has_proof",
+     "flag": "has_photo",
      "value": true
     }
    ],

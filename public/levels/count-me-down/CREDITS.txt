@@ -30,7 +30,8 @@ Textures used in the renders, all CC0, from Poly Haven:
   red_plaster_weathered, rough_linen, rustic_stone_wall, stair_planks, weathered_planks,
   white_plaster_02, wood_table_worn, worn_asphalt, worn_plaster_wall
 
-The people are built on the base body of MakeHuman (http://www.makehumancommunity.org), CC0. Their
-clothes, hair and poses were made for this room.
+The people are built on the base body of MakeHuman (http://www.makehumancommunity.org), CC0. Their faces
+use skins, eyes and eyelashes from its CC0 asset packs, mixed and changed. Nobody in these pictures is a
+real person. Their clothes, hair and poses were made for this room.
 
 Sounds made for this room, computed from sine waves and noise: everything in assets/audio
