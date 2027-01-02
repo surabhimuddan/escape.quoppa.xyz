@@ -609,6 +609,60 @@ export async function captionsLeave({ page, shot, expect }) {
   await home(page); await page.getByRole('button', { name: 'Settings', exact: true }).click(); expect(await isOn(page, name), 'the choice is remembered, and is the same on the home page');
 }
 
+/** Everything told or shown is kept in the journal: in order, once, with its place, and never before it has been seen. */
+export async function logPages({ page, shot, expect }) {
+  const spot = (id, x, then) => ({ id, label: id, polygon: [[x, 35], [x + 12, 35], [x + 12, 60], [x, 60]].map(([a, b]) => ({ x: a, y: b })), rules: [{ id: 'r', then }] });
+  const say = (text, speaker) => ({ type: 'showDialogue', text, speaker }), layers = [{ id: 'bg', name: 'bg', depth: 'background', src: 'assets/images/hall.svg' }];
+  const room = (title, more) => ({ schemaVersion: 1, id: 'try', title, startView: 'hall', items: [{ id: 'coin', name: 'Old coin', icon: 'assets/images/coin.svg' }],
+    puzzles: [{ id: 'letter', type: 'note', title: 'The letter', pages: [{ heading: 'Monday', body: 'The first page.' }, { body: 'The second page.' }] }],
+    views: [{ id: 'hall', name: 'Hall', nav: { right: 'cellar' }, layers, hotspots: [spot('ada', 25, [say('First thing.', 'Ada'), say('Second thing.', 'Ada'), say('Third thing.', 'Ada')]), spot('desk', 44, [{ type: 'openPuzzle', puzzleId: 'letter' }]), spot('floor', 63, [{ type: 'giveItem', itemId: 'coin' }, say('A coin.')])] },
+      { id: 'cellar', name: 'Cellar', nav: { left: 'hall' }, layers, hotspots: [spot('damp', 44, [say('It is damp here.')])] }], ...more });
+  const build = async (r) => { await home(page); await page.getByText('AI Level Architect').click(); await page.getByLabel('Level JSON').fill(JSON.stringify(r)); await page.getByText('Build this room').click(); await page.getByRole('heading', { name: r.title }).waitFor(); await page.getByRole('button', { name: 'Play', exact: true }).click(); await page.waitForTimeout(900); };
+  const book = page.getByTestId('journal'), log = page.getByTestId('log'), entries = async () => (await log.locator('[data-seen]').allInnerTexts()).map((t) => t.replace(/\s+/g, ' ').trim());
+  const open = async () => { if (onPhone(page)) await page.getByRole('button', { name: /^Journal/ }).tap(); else await page.keyboard.press('j'); await book.waitFor(); };
+  const close = async () => { await page.keyboard.press('Escape'); await book.waitFor({ state: 'detached' }); };
+  const same = (a, b, msg) => expect(JSON.stringify(a) === JSON.stringify(b), `${msg} (${JSON.stringify(a)})`);
+
+  await build(room('Plain room'));
+  await open(); same(await book.getByRole('tab').allInnerTexts(), ['Log'], 'a room without clues has a log and nothing else'); await book.getByText('Nothing yet.').waitFor(); await close();
+  await hot(page, 'ada'); await page.getByTestId('dialogue').getByText('First thing.').waitFor();
+  await open(); same(await entries(), ['Ada: First thing.'], 'only the line that has been on show'); await close();
+  await page.getByTestId('dialogue').click(); await page.getByTestId('dialogue').getByText('Second thing.').waitFor();
+  // Walk away before the third line.
+  await page.getByTestId('nav-right').click(); await page.waitForTimeout(700); await act(page, 'damp'); await page.getByText('It is damp here.').waitFor();
+  await page.getByTestId('nav-left').click(); await page.waitForTimeout(700);
+  await act(page, 'desk'); await page.getByText('The first page.').waitFor(); await page.waitForTimeout(600); await page.getByText('Put it down').click(); await page.getByText('Put it down').waitFor({ state: 'detached' });
+  await act(page, 'floor'); await page.getByTestId('dialogue').getByText('A coin.').waitFor(); await act(page, 'ada'); await page.getByTestId('dialogue').getByText('First thing.').waitFor();
+  const all = ['Ada: First thing.', 'Ada: Second thing.', 'It is damp here.', 'The letter Monday The first page.', 'A coin.', 'Picked up: Old coin'];
+  await open(); same(await entries(), all, 'in order, each once, and nothing unseen'); await shot('notebook', 600);
+  same(await log.locator('h3').allInnerTexts(), ['Hall', 'Cellar', 'Hall'], 'with the place each came from');
+  await book.locator('[data-stretch-link="0"]').click(); expect((await book.locator('[data-stretch-link="0"]').getAttribute('aria-current')) === 'true', 'a place can be picked');
+  const size = page.viewportSize(), b = await book.boundingBox(); expect(b.x >= 0 && b.y >= 0 && b.x + b.width <= size.width && b.y + b.height <= size.height, 'the log fits the screen'); await close();
+  await home(page); await page.getByRole('button', { name: 'Plain room', exact: true }).click(); await page.getByRole('button', { name: 'Continue', exact: true }).click(); await page.waitForTimeout(900);
+  await open(); same(await entries(), all, 'saved with the progress'); await close();
+
+  // A long log opens at the end, and a place in the list leads back to its start.
+  const many = Array.from({ length: 14 }, (_, i) => say(`Line ${i + 1}. ${'The rain went on. '.repeat(5)}`.trim()));
+  // The case file has the same page, and a line about a clue leads to the clue.
+  const r = room('Case room', { journal: { look: 'casefile', clues: [{ id: 'mark', title: 'A mark', text: 'Scratched into the wood.' }] } }); r.views[0].hotspots[0].rules[0].then = [say('First thing.', 'Ada'), { type: 'addClue', clueId: 'mark' }];
+  r.intro = 'You came in from the rain.';
+  r.puzzles.push({ id: 'who', type: 'tell', title: 'Who was it?', steps: [{ id: 's1', text: 'Who was here?', choices: [{ text: 'Ada', right: true, reply: 'Yes. Her mark.' }, { text: 'Bo', right: false, reply: 'No. Bo was away.' }] }, { id: 's2', text: 'And who else?', choices: [{ text: 'Cy', right: true }, { text: 'Di', right: false }] }] });
+  r.views[0].hotspots[1].rules[0].then = [{ type: 'openPuzzle', puzzleId: 'who' }]; r.views[1].hotspots[0].rules[0].then = many;
+  await build(r); await page.getByRole('button', { name: 'Look around' }).click(); await page.waitForTimeout(500); await hot(page, 'ada'); await page.waitForTimeout(400); await open(); await book.getByRole('tab', { name: 'Log' }).click();
+  same(await entries(), ['You came in from the rain.', 'Ada: First thing.', 'Written in your journal: A mark'], 'the case file keeps a log too'); await shot('casefile', 600);
+  const inside = async (el, msg) => { const o = await book.boundingBox(), i = await el.boundingBox(); expect(i && i.y >= o.y - 1 && i.y + i.height <= o.y + o.height + 1, msg); };
+  await inside(book.getByRole('tab').first(), 'opening the log leaves the cover where it is');
+  await log.getByRole('button', { name: 'A mark' }).click(); await page.getByTestId('journal-page').getByText('Scratched into the wood.').waitFor(); await close();
+  await act(page, 'desk'); await page.locator('[data-choice="1"]').click(); await page.getByText('No. Bo was away.').waitFor(); await page.locator('[data-choice="0"]').click(); await page.getByText('Yes. Her mark.').waitFor(); await page.keyboard.press('Escape'); await page.waitForTimeout(500);
+  await page.getByTestId('nav-right').click(); await page.waitForTimeout(700); await act(page, 'damp');
+  for (const m of many) await page.getByTestId('dialogue').filter({ hasText: m.text }).click();
+  await open(); await book.getByRole('tab', { name: 'Log' }).click(); await page.waitForTimeout(500);
+  same((await entries())[3], 'Who was here? Ada Yes. Her mark.', 'only what was worked out, without the wrong guess or the next question');
+  await inside(log.locator('[data-seen]').last(), 'opens at the newest'); await inside(book.locator('[data-stretch-link]').last(), 'and so does the list'); await inside(book.getByRole('tab').first(), 'with the cover still in place'); await shot('long');
+  same(await book.evaluate((b) => [b.scrollTop, b.scrollLeft]), [0, 0], 'nothing moves the cover');
+  await book.locator('[data-stretch-link="0"]').click(); await page.waitForTimeout(200); await inside(log.locator('h3').first(), 'goes back to the start'); await close();
+}
+
 /** Tab stays in a puzzle after the focused button is disabled or removed. */
 export async function trappedFocus({ page, expect }) {
   await tryOut(page, [

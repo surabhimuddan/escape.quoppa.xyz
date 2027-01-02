@@ -1,15 +1,16 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { audio } from '../audio/AudioManager';
-import { knownPeople } from '../engine/logic';
+import { hasJournal, knownPeople } from '../engine/logic';
 import { useGameStore } from '../store/useGameStore';
 import type { Clue, Person } from '../types/level.schema';
 import { Modal } from '../ui/Modal';
 import { stains } from '../ui/stains';
 import { CaseFile } from './CaseFile';
 import { Face, Scrawl } from './journalParts';
+import { LogLink, LogSheet, useLog } from './LogPages';
 
-type Tab = 'clues' | 'people';
+type Tab = 'clues' | 'people' | 'log';
 
 export function Journal() {
   const { journalOpen, closeJournal, level } = useGameStore();
@@ -19,7 +20,9 @@ export function Journal() {
 function Notebook() {
   const { level, play, assets, unread, readClue } = useGameStore();
   const clues = play.journal.flatMap((id) => level!.journal.clues.find((c) => c.id === id) ?? []), people = knownPeople(level!, play);
-  const [tab, setTab] = useState<Tab>(clues.length || !people.length ? 'clues' : 'people');
+  // Every room keeps a log. The other pages are only for rooms that have something to put on them.
+  const log = useLog(), pages = hasJournal(level!);
+  const [tab, setTab] = useState<Tab>(!pages ? 'log' : clues.length || !people.length ? 'clues' : 'people');
   const [clueId, setClue] = useState(clues.at(-1)?.id), [personId, setPerson] = useState(people[0]?.id);
   const clue = clues.find((c) => c.id === clueId), person = people.find((p) => p.id === personId);
   const who = (id?: string) => people.find((p) => p.id === id);
@@ -33,15 +36,17 @@ function Notebook() {
   return (
     <div className="w-[min(1000px,calc(100vw-130px))] tall:w-[calc(100vw-16px)]" data-testid="journal">
       <div className="flex gap-1 pl-8 phone:pl-3" role="tablist" aria-label="Journal pages">
-        {([['clues', 'Clues'], ['people', 'People']] as const).map(([t, label]) => (
+        {([...(pages ? [['clues', 'Clues'], ['people', 'People']] as const : []), ['log', 'Log']] as const).map(([t, label]) => (
           <button key={t} role="tab" aria-selected={tab === t} onClick={() => tab !== t && turn(() => setTab(t))}
             className={`rounded-t-lg px-6 pt-2 pb-1.5 font-hand text-[20px] text-[#3b2110] ${tab === t ? 'bg-[#ecd9ae]' : 'bg-[#b39461] hover:bg-[#c9ac78]'}`}>{label}</button>
         ))}
       </div>
       <div className="grid h-[min(600px,calc(100vh-170px))] grid-cols-[2fr_3fr] font-hand wide:h-[calc(100dvh-60px)] tall:h-[calc(100dvh-130px)] tall:grid-cols-1 tall:grid-rows-[2fr_3fr] text-[#40281a]">
-        <section style={stains(tab, false)} className="paper min-h-0 overflow-y-auto rounded-l-md px-6 py-7 phone:px-3 phone:py-4" aria-label={tab === 'clues' ? 'Clues found' : 'People you know about'}>
+        <section style={stains(tab, false)} className="paper min-h-0 overflow-y-auto rounded-l-md px-6 py-7 phone:px-3 phone:py-4" aria-label={tab === 'log' ? 'Where you have been' : tab === 'clues' ? 'Clues found' : 'People you know about'}>
           <ul ref={list} className="space-y-0.5">
-            {tab === 'clues' ? clues.map((c) => (
+            {tab === 'log' ? log.parts.map((_, i) => (
+              <li key={i}><LogLink log={log} i={i} className={row(i === log.at)} small="text-[17px] opacity-70" /></li>
+            )) : tab === 'clues' ? clues.map((c) => (
               <li key={c.id}><button aria-current={c.id === clueId} data-clue={c.id} className={row(c.id === clueId)} onClick={() => openClue(c.id)}>
                 <span className="flex-1">{c.title}</span>{unread.includes(c.id) && <span className="size-2.5 shrink-0 rounded-full bg-oxblood" role="img" aria-label="New" />}</button></li>
             )) : people.map((p) => (
@@ -52,8 +57,9 @@ function Notebook() {
           {tab === 'people' && !people.length && <p className="px-3 text-[20px] leading-snug">You have not met anyone yet.</p>}
         </section>
         <AnimatePresence mode="wait" initial={false}>
-          <motion.section key={tab === 'clues' ? clueId : `p-${personId}`} initial={{ opacity: 0.4 }} animate={{ opacity: 1 }} exit={{ opacity: 0.4 }} transition={{ duration: 0.12 }}
-            style={stains(String(tab === 'clues' ? clueId : personId))} className="paper min-h-0 overflow-y-auto rounded-r-md px-11 py-9 phone:px-6 phone:py-5" aria-live="polite" data-testid="journal-page">
+          <motion.section key={tab === 'log' ? 'log' : tab === 'clues' ? clueId : `p-${personId}`} tabIndex={tab === 'log' ? 0 : undefined} initial={{ opacity: 0.4 }} animate={{ opacity: 1 }} exit={{ opacity: 0.4 }} transition={{ duration: 0.12 }}
+            style={stains(String(tab === 'log' ? 'log' : tab === 'clues' ? clueId : personId), tab !== 'log')} className="paper min-h-0 overflow-y-auto rounded-r-md px-11 py-9 phone:px-6 phone:py-5" aria-live="polite" data-testid="journal-page">
+            {tab === 'log' && <div className="text-[21px] leading-[1.35]"><LogSheet {...log} accent="text-[#7a3a1c]" onClue={openClue} /></div>}
             {tab === 'clues' && clue && <CluePage clue={clue} by={who(clue.personId)} image={clue.image && assets.resolve(clue.image)} />}
             {tab === 'people' && person && <PersonPage person={person} src={person.portrait && assets.resolve(person.portrait)} clues={clues.filter((c) => c.personId === person.id)} onClue={openClue} />}
           </motion.section>

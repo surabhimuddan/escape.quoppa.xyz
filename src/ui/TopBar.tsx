@@ -1,6 +1,6 @@
 import { ArrowLeft, Ellipsis, Flashlight, Ghost, Lightbulb, ListChecks, Map as MapIcon, Maximize, NotebookPen, Pencil, Play, RotateCcw, Settings, Timer, Volume2, VolumeX } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
-import { formatTime, hasJournal, hasPlan, scareWord } from '../engine/logic';
+import { formatTime, hasPlan, scareWord } from '../engine/logic';
 import { hasStarted } from '../engine/progress';
 import { audio } from '../audio/AudioManager';
 import { useGameStore } from '../store/useGameStore';
@@ -36,7 +36,7 @@ export function TopBar({ children }: { children?: ReactNode }) {
           <p className="flex gap-2 text-xs text-mist"><span className="truncate wide:sr-only">{view?.name}</span>{g.showTimer && <time className="font-mono font-semibold text-ivory tabular-nums wide:text-[11px]" data-testid="timer">{formatTime(g.elapsed)}</time>}</p>
         </div>
         {!!g.level?.tasks.length && <button className={`${main} ${g.tasksOpen ? '!text-brass-lit' : ''}`} aria-expanded={g.tasksOpen} onClick={g.toggleTasks} aria-label="Checklist"><ListChecks size={20} /></button>}
-        {g.level && hasJournal(g.level) && <button className={`${main} relative`} onClick={g.openJournal} aria-label={newClues ? `Journal, ${g.unread.length} new` : 'Journal'}><NotebookPen size={20} />{newClues && <span className="absolute top-1.5 right-1.5 size-3 rounded-full border-2 border-obsidian bg-brass-lit" data-testid="journal-new" />}</button>}
+        {g.level && <button className={`${main} relative`} onClick={g.openJournal} aria-label={newClues ? `Journal, ${g.unread.length} new` : 'Journal'}><NotebookPen size={20} />{newClues && <span className="absolute top-1.5 right-1.5 size-3 rounded-full border-2 border-obsidian bg-brass-lit" data-testid="journal-new" />}</button>}
         {plan && <button className={main} onClick={g.openMap} aria-label="Map"><MapIcon size={20} /></button>}
         <button className={`${main} ${g.hintOpen ? '!text-brass-lit' : ''}`} aria-expanded={g.hintOpen} onClick={g.toggleHint} aria-label="Hint"><Lightbulb size={20} /></button>
         <button className={main} aria-expanded={more} onClick={() => setMore(!more)} aria-label="More"><Ellipsis size={20} /></button>
@@ -89,7 +89,7 @@ export function TopBar({ children }: { children?: ReactNode }) {
             {scary && <button className={`icon-btn ${g.calm ? 'opacity-45' : ''}`} onClick={g.toggleCalm} aria-pressed={!g.calm} aria-label={`${scary[0].toUpperCase()}${scary.slice(1)}`} title={`${scary[0].toUpperCase()}${scary.slice(1)} are ${g.calm ? 'off' : 'on'}`}><Ghost size={18} /></button>}
             <button className="icon-btn" onClick={fullScreen} aria-label="Full screen" title="Full screen"><Maximize size={17} /></button>
             <button className="icon-btn" onClick={openSettings} aria-label="Settings" title="Settings"><Settings size={17} /></button>
-            {g.level && hasJournal(g.level) && <button className="btn relative ml-1 h-9 bg-white/6 hover:bg-white/12" onClick={g.openJournal} aria-label={g.unread.length ? `Journal, ${g.unread.length} new` : 'Journal'}><NotebookPen size={16} />Journal{g.unread.length > 0 && <span className="absolute -top-1 -right-1 size-3 rounded-full border-2 border-obsidian bg-brass-lit" data-testid="journal-new" />}</button>}
+            {g.level && <button className="btn relative ml-1 h-9 bg-white/6 hover:bg-white/12" onClick={g.openJournal} aria-label={g.unread.length ? `Journal, ${g.unread.length} new` : 'Journal'}><NotebookPen size={16} />Journal{g.unread.length > 0 && <span className="absolute -top-1 -right-1 size-3 rounded-full border-2 border-obsidian bg-brass-lit" data-testid="journal-new" />}</button>}
             {plan && <button className="btn ml-1 h-9 bg-white/6 hover:bg-white/12" onClick={g.openMap}><MapIcon size={16} />Map</button>}
             <button className={`btn ml-1 h-9 ${g.hintOpen ? 'bg-brass/25 text-brass-lit' : 'bg-white/6 hover:bg-white/12'}`} aria-expanded={g.hintOpen} onClick={g.toggleHint}><Lightbulb size={16} />Hint</button>
           </>

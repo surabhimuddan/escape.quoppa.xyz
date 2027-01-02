@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { NotePuzzle } from '../../types/level.schema';
 import { audio } from '../../audio/AudioManager';
 import type { AssetStore } from '../../engine/assets';
@@ -10,7 +10,7 @@ import { stains } from '../../ui/stains';
 
 const INKS = { brown: '#40281a', black: '#26262c', blue: '#24407c', green: '#1f5a41', red: '#8c2320' };
 
-export function Note({ puzzle, assets, onDone }: { puzzle: NotePuzzle; assets: AssetStore; onDone: () => void }) {
+export function Note({ puzzle, assets, onPage, onDone }: { puzzle: NotePuzzle; assets: AssetStore; /** Called for each page that comes into view. */ onPage: (page: number) => void; onDone: () => void }) {
   const [[page, dir], setPage] = useState([0, 1]);
   const last = puzzle.pages.length - 1;
   const go = (d: number) => setPage(([p]) => { const n = Math.min(last, Math.max(0, p + d)); if (n !== p) audio.ui('page'); return [n, d]; });
@@ -19,6 +19,9 @@ export function Note({ puzzle, assets, onDone }: { puzzle: NotePuzzle; assets: A
     window.addEventListener('keydown', on);
     return () => window.removeEventListener('keydown', on);
   });
+  const seen = useRef(onPage);
+  seen.current = onPage;
+  useEffect(() => seen.current(page), [page]);
   const p = puzzle.pages[page], typed = puzzle.style === 'typewriter';
   return (
     <div className="flex flex-col items-center gap-4 phone:gap-2">

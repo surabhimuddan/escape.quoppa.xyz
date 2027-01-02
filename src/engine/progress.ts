@@ -1,4 +1,5 @@
 import type { LevelDefinition } from '../types/level.schema';
+import { restoreLog, type Seen } from './log';
 import { initialPlay, type PlayState } from './logic';
 
 /** Where a player got to in one room. */
@@ -8,6 +9,8 @@ export interface Progress {
   hintsUsed: Record<string, 1 | 2>;
   /** Clues written down but not read yet. */
   unread: string[];
+  /** Everything the player has been told or shown, oldest first. */
+  log: Seen[];
 }
 
 const VERSION = 1, name = (key: string) => `quoppa-progress:${key}`;
@@ -45,6 +48,7 @@ export function restore(raw: unknown, level: LevelDefinition): Progress | null {
     elapsed: typeof saved.elapsed === 'number' && saved.elapsed >= 0 ? saved.elapsed : 0,
     hintsUsed: Object.fromEntries(Object.entries(obj(saved.hintsUsed)).filter(([id, v]) => hintIds.has(id) && (v === 1 || v === 2))) as Progress['hintsUsed'],
     unread: list(saved.unread).filter((id) => journal.includes(id)),
+    log: restoreLog(saved.log, level),
   };
 }
 

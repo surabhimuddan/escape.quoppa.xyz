@@ -1,13 +1,14 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { audio } from '../audio/AudioManager';
-import { knownPeople, storySoFar, taskList } from '../engine/logic';
+import { hasJournal, knownPeople, storySoFar, taskList } from '../engine/logic';
 import { useGameStore } from '../store/useGameStore';
 import type { Clue, Person } from '../types/level.schema';
 import { SpiralPad, SpiralSheet, Taped } from '../ui/Spiral';
 import { Scrawl } from './journalParts';
+import { LogLink, LogSheet, useLog } from './LogPages';
 
-type Tab = 'story' | 'clues' | 'people';
+type Tab = 'story' | 'clues' | 'people' | 'log';
 const no = (n: number) => String(n).padStart(2, '0');
 
 /** The journal as a case file under a lamp: an index in the dark, and one torn page in the light. What is still missing is blacked out. */
@@ -16,7 +17,8 @@ export function CaseFile() {
   const every = level!.journal.clues, clues = play.journal.flatMap((id) => every.find((c) => c.id === id) ?? []), people = knownPeople(level!, play);
   const story = storySoFar(level!, play), { here, nextTask } = taskList(level!, play), todo = here.filter((t) => !t.done).map((t) => t.task);
   // Whoever has just found something wants to read it. Anybody else has come to look up where they are.
-  const [tab, setTab] = useState<Tab>(story.length && !unread.length ? 'story' : clues.length || !people.length ? 'clues' : 'people');
+  const log = useLog(), pages = hasJournal(level!);
+  const [tab, setTab] = useState<Tab>(!pages && !level!.journal.story.length ? 'log' : story.length && !unread.length ? 'story' : clues.length || !people.length ? 'clues' : 'people');
   const [clueId, setClue] = useState(clues.at(-1)?.id), [personId, setPerson] = useState(people[0]?.id);
   const clue = clues.find((c) => c.id === clueId), person = people.find((p) => p.id === personId);
   const list = useRef<HTMLUListElement>(null), box = useRef<HTMLDivElement>(null);
@@ -30,18 +32,20 @@ export function CaseFile() {
 
   return (
     <div ref={box} onPointerMove={lamp} data-testid="journal" className="casefile grid h-[min(720px,calc(100vh-72px))] w-[min(1120px,calc(100vw-130px))] grid-cols-[minmax(0,5fr)_minmax(0,7fr)] rounded-xl wide:h-[calc(100dvh-16px)] wide:w-[calc(100vw-76px)] tall:h-[calc(100dvh-80px)] tall:w-[calc(100vw-16px)] tall:grid-cols-1 tall:grid-rows-[minmax(0,5fr)_minmax(0,7fr)]">
-      <section className="relative z-10 flex min-h-0 flex-col py-8 pr-3 pl-9 phone:py-5 phone:pl-6" aria-label={tab === 'story' ? 'What to do now' : tab === 'clues' ? 'Clues found' : 'People you know about'}>
+      <section className="relative z-10 flex min-h-0 flex-col py-8 pr-3 pl-9 phone:py-5 phone:pl-6" aria-label={tab === 'log' ? 'Where you have been' : tab === 'story' ? 'What to do now' : tab === 'clues' ? 'Clues found' : 'People you know about'}>
         <p className="font-display text-[11px] tracking-[.42em] text-brass/80 uppercase phone:hidden">Case file</p>
         <h2 className="mt-1 font-display text-[26px] leading-tight font-medium text-ivory phone:hidden">{level!.title}</h2>
         <div className="mt-4 mb-3 flex items-end gap-6 border-b border-ivory/12 phone:mt-0 phone:gap-4 phone:pr-10" role="tablist" aria-label="Journal pages">
-          {([...(level!.journal.story.length ? [['story', 'So far'] as const] : []), ['clues', 'Clues'], ['people', 'People']] as const).map(([t, label]) => (
+          {([...(level!.journal.story.length ? [['story', 'So far'] as const] : []), ...(pages ? [['clues', 'Clues'], ['people', 'People']] as const : []), ['log', 'Log']] as const).map(([t, label]) => (
             <button key={t} role="tab" aria-selected={tab === t} onClick={() => tab !== t && turn(() => setTab(t))}
               className={`-mb-px border-b-2 pb-2 font-display text-[13px] tracking-[.18em] uppercase transition-colors phone:min-h-10 ${tab === t ? 'border-brass text-ivory' : 'border-transparent text-ivory/45 hover:text-ivory/80'}`}>{label}</button>
           ))}
           {every.length > 0 && <span className="ml-auto pb-2 font-mono text-[12px] text-ivory/55 tabular-nums">{clues.length} of {every.length}</span>}
         </div>
         <ul ref={list} className={`min-h-0 flex-1 overflow-y-auto pr-3 pb-6 ${tab === 'people' ? '-ml-2 grid grid-cols-2 content-start gap-x-5 gap-y-6 pt-3 pl-2 wide:grid-cols-3' : ''}`}>
-          {tab === 'story' ? <>
+          {tab === 'log' ? log.parts.map((_, i) => (
+            <li key={i}><LogLink log={log} i={i} className={`block w-full border-b border-ivory/7 py-2 text-left font-note text-[18.5px] leading-tight transition-colors ${i === log.at ? 'text-brass-lit' : 'text-ivory/80 hover:text-ivory'}`} small="text-[15.5px] opacity-60" /></li>
+          )) : tab === 'story' ? <>
             <li className="pt-1 pb-2 font-display text-[12px] tracking-[.18em] text-brass uppercase">What to do now</li>
             {[...todo, ...(nextTask ? [nextTask] : [])].map((t, i) => <li key={t.id} className="flex gap-3 border-b border-ivory/7 py-2.5 font-note text-[19px] leading-snug text-ivory/90"><span className="font-mono text-[11px] leading-[26px] text-brass tabular-nums">{no(i + 1)}</span><span>{t.text}{!todo.includes(t) && <span className="block text-[16px] text-ivory/55">{level!.views.find((v) => v.id === t.viewIds[0])?.name}</span>}</span></li>)}
             {!todo.length && !nextTask && <li className="font-note text-[19px] text-ivory/60">Nothing is left to do.</li>}
@@ -64,9 +68,10 @@ export function CaseFile() {
       <div className="relative m-7 ml-12 min-h-0 min-w-0 phone:m-2 wide:mr-12">
         <SpiralPad className="brightness-[.72] phone:hidden" />
         <AnimatePresence mode="popLayout" initial={false}>
-          <motion.section key={tab === 'story' ? 'story' : tab === 'clues' ? clueId ?? 'none' : `p-${personId}`} data-testid="journal-page" aria-live="polite" className="absolute inset-0"
+          <motion.section key={tab === 'log' ? 'log' : tab === 'story' ? 'story' : tab === 'clues' ? clueId ?? 'none' : `p-${personId}`} data-testid="journal-page" aria-live="polite" className="absolute inset-0"
             initial={{ opacity: 0, x: 26, rotate: 2.4 }} animate={{ opacity: 1, x: 0, rotate: 0.7 }} exit={{ opacity: 0, x: -18, rotate: -1.5 }} transition={{ duration: 0.3, ease: [0.2, 0.7, 0.2, 1] }}>
-            <SpiralSheet className="pt-7 pr-9 pb-8 pl-7 font-hand text-[21px] text-[#2b2a33] phone:pt-4 phone:pr-5 phone:pl-5">
+            <SpiralSheet tabIndex={tab === 'log' ? 0 : undefined} className="pt-7 pr-9 pb-8 pl-7 font-hand text-[21px] text-[#2b2a33] phone:pt-4 phone:pr-5 phone:pl-5">
+              {tab === 'log' && <LogSheet {...log} accent="text-[#9c2b26]" onClue={openClue} />}
               {tab === 'story' && <><h2 className="mb-[var(--rule)] text-[28px]">What I know so far</h2><ul>{story.map((s, i) => <li key={s.id} data-story={s.id} ref={i === story.length - 1 ? (el) => el?.scrollIntoView({ block: 'nearest' }) : undefined} className={`relative pl-5 ${i === story.length - 1 ? 'text-[#9c2b26]' : ''}`}><span aria-hidden className="absolute left-0">–</span>{s.text}</li>)}</ul></>}
               {tab === 'clues' && (clue ? <CluePage n={clues.indexOf(clue) + 1} clue={clue} by={people.find((p) => p.id === clue.personId)} image={clue.image && assets.resolve(clue.image)} onPerson={openPerson} /> : <p className="mt-[var(--rule)]">Nothing yet. What you find out will be written here.</p>)}
               {tab === 'people' && person && <PersonPage person={person} src={person.portrait && assets.resolve(person.portrait)} clues={clues.filter((c) => c.personId === person.id)} onClue={openClue} />}

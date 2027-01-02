@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import type { Action, LevelDefinition } from '../types/level.schema';
 import { applyActions, currentHint, findCombination, placePiece, initialPlay, matchRule, type Effects, type PlayState } from '../engine/logic';
 import { AssetStore } from '../engine/assets';
+import { remember, type Seen } from '../engine/log';
 import { clearProgress, hasStarted, writeProgress, type Progress } from '../engine/progress';
 import { audio } from '../audio/AudioManager';
 import { useSettings } from './useSettings';
@@ -41,6 +42,8 @@ interface GameStore {
   chapterOpen: string | null;
   /** Clues the player has not looked at yet. */
   unread: string[];
+  /** Everything the player has been told or shown in this room, oldest first. */
+  log: Seen[];
   lantern: boolean;
   /** What a sudden scare is showing. */
   scare: Effects['scare'];
@@ -75,6 +78,8 @@ interface GameStore {
   openJournal: () => void;
   closeJournal: () => void;
   readClue: (clueId: string) => void;
+  /** A page of a note is in front of the player. */
+  readPage: (puzzleId: string, page: number) => void;
   toggleHint: () => void;
   toggleTasks: () => void;
   revealHint: () => void;
@@ -90,9 +95,10 @@ const readCalm = () => { try { const v = localStorage.getItem('quoppa-calm'); re
 const session = {
   captionHigh: false,
   elapsed: 0, scare: null, dread: null, hintsUsed: {}, hintOpen: false, won: false, activePuzzle: null, inspecting: null,
-  dialogue: [], toasts: [], journalOpen: false, mapOpen: false, chapterOpen: null, unread: [], zoom: { x: 50, y: 50, dir: 'turn' as const },
+  dialogue: [], toasts: [], journalOpen: false, mapOpen: false, chapterOpen: null, unread: [], log: [], zoom: { x: 50, y: 50, dir: 'turn' as const },
 };
 const emptyPlay: PlayState = { viewId: '', inventory: [], equipped: null, flags: {}, solved: [], found: {}, journal: [], doors: [], placed: {}, chapter: null, visited: [] };
+const said = (d: Dialogue) => ({ kind: 'said' as const, ...d });
 let toastId = 0;
 let winTimer = 0;
 
@@ -117,8 +123,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
     clearTimeout(winTimer); audio.stopLoops(); set({ mode: 'hub', ...session });
   },
   saveProgress: () => {
-    const { mode, level, progressKey, play, elapsed, hintsUsed, unread, won } = get();
-    if (mode === 'play' && level && progressKey && !won && hasStarted(play, level)) writeProgress(progressKey, { play, elapsed, hintsUsed, unread });
+    const { mode, level, progressKey, play, elapsed, hintsUsed, unread, log, won } = get();
+    if (mode === 'play' && level && progressKey && !won && hasStarted(play, level)) writeProgress(progressKey, { play, elapsed, hintsUsed, unread, log });
   },
   reset: () => {
     const { level, progressKey } = get();
@@ -126,7 +132,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
     if (progressKey) clearProgress(progressKey);
     if (level) set({ play: initialPlay(level), ...session });
   },
-  beginPlay: () => set({ introOpen: false }),
+  beginPlay: () => set((g) => ({ introOpen: false, log: g.level?.intro ? remember(g.log, g.play.viewId, [said({ text: g.level.intro })]) : g.log })),
 
   run: (actions, origin) => {
     const { play, level, assets } = get();
@@ -145,6 +151,11 @@ export const useGameStore = create<GameStore>((set, get) => ({
       dialogue: effects.dialogue.length ? effects.dialogue : moved ? [] : g.dialogue,
       toasts: [...g.toasts, ...effects.gained.map((of) => ({ id: ++toastId, kind: 'item' as const, of })), ...told.map((c) => ({ id: ++toastId, kind: 'clue' as const, of: c.id })), ...effects.doors.map((of) => ({ id: ++toastId, kind: 'door' as const, of }))],
       unread: [...g.unread, ...effects.clues.map((c) => c.id)],
+      // Only the first line is on show yet. The others are written down once the player gets to them.
+      log: remember(g.log, state.viewId, [
+        ...(effects.chapter ? [{ kind: 'chapter' as const, of: effects.chapter }] : []), ...effects.dialogue.slice(0, 1).map(said),
+        ...effects.gained.map((of) => ({ kind: 'item' as const, of })), ...told.map((c) => ({ kind: 'clue' as const, of: c.id })), ...effects.doors.map((of) => ({ kind: 'door' as const, of })),
+      ]),
       scare: effects.scare ?? g.scare,
       dread: effects.dread ?? g.dread,
       chapterOpen: effects.chapter ?? g.chapterOpen,
@@ -193,22 +204,24 @@ export const useGameStore = create<GameStore>((set, get) => ({
     if (!p) return;
     const first = !play.solved.includes(puzzleId);
     if (first) set({ play: { ...play, solved: [...play.solved, puzzleId] } });
-    set({ activePuzzle: null });
+    set((g) => ({ activePuzzle: null, log: p.type === 'tune' ? remember(g.log, play.viewId, [{ kind: 'tape', of: p.id }]) : g.log }));
     if (first) run(p.onSolve);
   },
   closePuzzle: () => set({ activePuzzle: null }),
-  markFound: (puzzleId, targetId) => set((g) => ({
-    play: { ...g.play, found: { ...g.play.found, [puzzleId]: [...new Set([...(g.play.found[puzzleId] ?? []), targetId])] } },
-  })),
+  markFound: (puzzleId, targetId) => set((g) => {
+    const p = g.level?.puzzles.find((x) => x.id === puzzleId), text = p?.type === 'rub' && p.spots.find((s) => s.id === targetId)?.text, step = p?.type === 'tell' ? p.steps.findIndex((s) => s.id === targetId) : -1;
+    return { play: { ...g.play, found: { ...g.play.found, [puzzleId]: [...new Set([...(g.play.found[puzzleId] ?? []), targetId])] } }, log: text ? remember(g.log, g.play.viewId, [said({ text })]) : step >= 0 ? remember(g.log, g.play.viewId, [{ kind: 'page', of: puzzleId, page: step }]) : g.log };
+  }),
   place: (puzzleId, piece, to) => set((g) => ({ play: { ...g.play, placed: { ...g.play.placed, [puzzleId]: placePiece(g.play.placed[puzzleId] ?? {}, piece, to) } } })),
   closeChapter: () => set({ chapterOpen: null }),
-  dismissDialogue: () => set((g) => ({ dialogue: g.dialogue.slice(1) })),
+  dismissDialogue: () => set((g) => { const dialogue = g.dialogue.slice(1); return { dialogue, log: remember(g.log, g.play.viewId, dialogue.slice(0, 1).map(said)) }; }),
   dismissToast: (id) => set((g) => ({ toasts: g.toasts.filter((t) => t.id !== id) })),
   openMap: () => { audio.ui('page', 0.4); set({ mapOpen: true, hintOpen: false, toasts: [] }); },
   closeMap: () => set({ mapOpen: false }),
   openJournal: () => { audio.ui('page', 0.4); set({ journalOpen: true, hintOpen: false, toasts: [] }); },
   closeJournal: () => set({ journalOpen: false }),
   readClue: (id) => { if (get().unread.includes(id)) set((g) => ({ unread: g.unread.filter((x) => x !== id) })); },
+  readPage: (of, page) => set((g) => ({ log: remember(g.log, g.play.viewId, [{ kind: 'page', of, page }]) })),
   toggleHint: () => {
     const { level, play, hintOpen, hintsUsed } = get();
     if (!level) return;

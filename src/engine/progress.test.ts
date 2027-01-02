@@ -14,7 +14,7 @@ const parsed = parseLevel({
   ],
 });
 const level = (parsed as { level: LevelDefinition }).level;
-const saved = { v: 1, elapsed: 61_000, hintsUsed: { h: 2 }, unread: ['ink'], play: { viewId: 'b', inventory: ['key'], equipped: 'key', flags: { open: true }, solved: ['desk'], found: { desk: ['pen'] }, journal: ['ink'], doors: [], placed: {}, chapter: null } };
+const saved = { v: 1, elapsed: 61_000, hintsUsed: { h: 2 }, unread: ['ink'], log: [{ kind: 'clue', of: 'ink', viewId: 'b' }], play: { viewId: 'b', inventory: ['key'], equipped: 'key', flags: { open: true }, solved: ['desk'], found: { desk: ['pen'] }, journal: ['ink'], doors: [], placed: {}, chapter: null } };
 
 describe('saved progress', () => {
   it('drops retired hints but keeps the hint history for completed and pending steps', () => {
@@ -26,7 +26,7 @@ describe('saved progress', () => {
     expect(restore({ ...saved, hintsUsed: { h: 3, next: '2' } }, level)?.hintsUsed).toEqual({});
     expect(restore({ v: 1, play: saved.play }, level)?.hintsUsed).toEqual({});
   });
-  it('comes back as it was', () => expect(restore(JSON.parse(JSON.stringify(saved)), level)).toEqual({ elapsed: 61_000, hintsUsed: { h: 2 }, unread: ['ink'], play: { ...saved.play, visited: ['a', 'b'], flags: { open: true, added_later: 'new' } } }));
+  it('comes back as it was', () => expect(restore(JSON.parse(JSON.stringify(saved)), level)).toEqual({ elapsed: 61_000, hintsUsed: { h: 2 }, unread: ['ink'], log: [{ kind: 'clue', of: 'ink', viewId: 'b' }], play: { ...saved.play, visited: ['a', 'b'], flags: { open: true, added_later: 'new' } } }));
   it('drops what the room no longer has and keeps the rest', () => {
     const old = { ...saved, play: { ...saved.play, viewId: 'cellar', inventory: ['key', 'lamp'], equipped: 'lamp', solved: ['desk', 'safe'], found: { desk: ['pen', 'cup'], safe: ['x'] } } };
     expect(restore(old, level)?.play).toMatchObject({ viewId: 'a', inventory: ['key'], equipped: null, solved: ['desk'], found: { desk: ['pen'] } });
@@ -34,7 +34,7 @@ describe('saved progress', () => {
   it('drops clues that are gone, and copes with progress saved before journals', () => {
     expect(restore({ ...saved, unread: ['ink', 'ghost'], play: { ...saved.play, journal: ['ghost', 'ink'] } }, level)).toMatchObject({ unread: ['ink'], play: { journal: ['ink'] } });
     const { journal: _, ...before } = saved.play;
-    expect(restore({ v: 1, elapsed: 5, hintsUsed: {}, play: before }, level)).toMatchObject({ unread: [], play: { journal: [], solved: ['desk'] } });
+    expect(restore({ v: 1, elapsed: 5, hintsUsed: {}, play: before }, level)).toMatchObject({ unread: [], log: [], play: { journal: [], solved: ['desk'] } });
   });
   it('ignores anything it cannot read', () => { for (const x of [null, 3, 'x', [], {}, { v: 9, play: saved.play }, { v: 1 }, { v: 1, play: { viewId: 4 } }]) expect(restore(x, level)).toBeNull(); });
   it('knows a room that has only been looked at', () => {
